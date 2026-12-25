@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correlation Analysis (Numerical) - Short Revision</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+/* ---------- short revision sheet: compact ---------- */
+html{font-size:14px}
+main{padding:28px 34px 60px}
+.cover{padding-bottom:8px;margin-bottom:12px;border-bottom-width:2px}
+.cover h1{font-size:1.6rem;margin:2px 0 4px}
+.cover .sub{font-size:.9rem}
+h2{font-size:1.2rem;margin:20px 0 6px;padding-bottom:3px}
+h2 .num{font-size:.85rem;padding:1px 5px;margin-right:8px;vertical-align:2px}
+h3{font-size:1rem;margin:12px 0 4px}
+p{margin:5px 0} ul,ol{margin:5px 0;padding-left:20px} li{margin:1px 0}
+.box{padding:7px 12px;margin:8px 0;border-radius:8px}
+.eq{margin:6px 0;padding:2px 0}
+.tw{margin:7px 0} table{font-size:.86rem;margin:7px 0} th,td{padding:3px 7px}
+figure{margin:8px 0} figcaption{font-size:.8rem;margin-top:3px}
+.ex{border:1px solid var(--q-line);border-left:4px solid #d98324;border-radius:8px;background:#fffaf3;padding:7px 12px;margin:8px 0;break-inside:avoid}
+.ex>.lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--q);margin-bottom:2px}
+.ex .ans{margin:5px 0 2px;padding:4px 10px}
+.row2{gap:12px} .row2>*>:first-child{margin-top:0}
+@media print{
+  @page{size:A4;margin:12mm 12mm 13mm}
+  html{font-size:12.5px} main{padding:0}
+  h2{break-before:auto;break-after:avoid;margin-top:16px}
+  h3,.lbl{break-after:avoid}
+  .eq,.tw,tr,li,figure,.ex{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
+@media(max-width:640px){main{padding:18px 14px 50px}.row2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="cover"><div class="course">Data Science · Short revision</div><h1>Correlation Analysis (Numerical)</h1><p class="sub">Lectures 12–13</p></div>
+
+<h2><span class="num">1</span>Which method for which data?</h2>
+<p>Correlation analysis is one of the common EDA techniques, with summary statistics, data visualization, distribution analysis and outlier detection. <b>Find the data types first:</b></p>
+<ul>
+<li><b>Categorical (qualitative):</b> nominal = no order (blood group); ordinal = ordered (poor &lt; fair &lt; good).</li>
+<li><b>Numerical (quantitative):</b> discrete = counted (children); continuous = interval (no true zero, °C) or ratio (true zero, income).</li>
+</ul>
+<div class="tw"><table class="wide">
+<tr><th>Pair</th><th>Method</th><th>What it measures</th></tr>
+<tr><td rowspan="4" style="white-space:nowrap"><b>Numerical ↔ Numerical</b></td><td>R² (coeff. of determination)</td><td>Proportion of variation in the dependent variable explained by a regression</td></tr>
+<tr><td>Pearson r</td><td>Strength and direction of a <b>linear</b> relationship</td></tr>
+<tr><td class="hl">Spearman ρ</td><td>Strength and direction of a <b>monotonic</b> relationship</td></tr>
+<tr><td class="hl">Mutual Information (MI)</td><td><b>Any</b> statistical dependency, also non-linear and non-monotonic; no direction</td></tr>
+<tr><td style="white-space:nowrap"><b>Categorical ↔ Categorical</b></td><td>Chi-Square test</td><td>Association between categorical variables</td></tr>
+<tr><td rowspan="2"><b>Categorical ↔ Numerical</b></td><td>ANOVA</td><td>Differences in means across groups</td></tr>
+<tr><td>Kendall’s τ</td><td>Strength and direction of association, two <b>ranked</b> variables (ordered)</td></tr>
+</table></div>
+
+<h2><span class="num">2</span>Linear, monotonic, non-monotonic</h2>
+<div class="box def"><span class="lbl">Definition</span><b>Monotonic:</b> as one variable changes, the other consistently moves in one direction. Both rise = positive (experience → income). One rises, the other falls = negative (exercise → body fat). It need not be a straight line.</div>
+<figure><svg viewBox="0 0 840 150" role="img" aria-label="Linear, monotonic and non-monotonic shapes"><text x="135" y="16" text-anchor="middle" font-size="14" fill="#1f4e8c" font-weight="700">Linear</text><path d="M20 26V126H250" fill="none" stroke="#5b6475" stroke-width="1.4"/><polyline fill="none" stroke="#d98324" stroke-width="2" points="58.3,109.3 96.7,92.7 135.0,76.0 173.3,59.3 211.7,42.7"/><circle cx="58.3" cy="109.3" r="4" fill="#1f4e8c"/><circle cx="96.7" cy="92.7" r="4" fill="#1f4e8c"/><circle cx="135.0" cy="76.0" r="4" fill="#1f4e8c"/><circle cx="173.3" cy="59.3" r="4" fill="#1f4e8c"/><circle cx="211.7" cy="42.7" r="4" fill="#1f4e8c"/><text x="135" y="145" text-anchor="middle" font-size="13.5" fill="#5b6475" font-weight="400">equal steps, one direction</text><text x="420" y="16" text-anchor="middle" font-size="14" fill="#1d6b3a" font-weight="700">Monotonic, not linear</text><path d="M305 26V126H535" fill="none" stroke="#5b6475" stroke-width="1.4"/><polyline fill="none" stroke="#d98324" stroke-width="2" points="343.3,122.4 381.7,111.7 420.0,93.9 458.3,68.9 496.7,36.7"/><circle cx="343.3" cy="122.4" r="4" fill="#1f4e8c"/><circle cx="381.7" cy="111.7" r="4" fill="#1f4e8c"/><circle cx="420.0" cy="93.9" r="4" fill="#1f4e8c"/><circle cx="458.3" cy="68.9" r="4" fill="#1f4e8c"/><circle cx="496.7" cy="36.7" r="4" fill="#1f4e8c"/><text x="420" y="145" text-anchor="middle" font-size="13.5" fill="#5b6475" font-weight="400">Y = X², X &gt; 0: +3, +5, +7, +9</text><text x="705" y="16" text-anchor="middle" font-size="14" fill="#9b1c1c" font-weight="700">Non-monotonic</text><path d="M590 26V126H820" fill="none" stroke="#5b6475" stroke-width="1.4"/><polyline fill="none" stroke="#d98324" stroke-width="2" points="616.5,38.2 660.8,99.5 705.0,119.9 749.2,99.5 793.5,38.2"/><circle cx="616.5" cy="38.2" r="4" fill="#1f4e8c"/><circle cx="660.8" cy="99.5" r="4" fill="#1f4e8c"/><circle cx="705.0" cy="119.9" r="4" fill="#1f4e8c"/><circle cx="749.2" cy="99.5" r="4" fill="#1f4e8c"/><circle cx="793.5" cy="38.2" r="4" fill="#1f4e8c"/><text x="705" y="145" text-anchor="middle" font-size="13.5" fill="#5b6475" font-weight="400">Y = X², X from −2 to 2: down, then up</text></svg></figure>
+<ul>
+<li><b>Linear = constant rate. Monotonic = constant direction.</b> Every (non-flat) linear relationship is monotonic; the reverse is not always true.</li>
+<li><b>Quick test:</b> sort by X and look at the signs of the changes in Y. All + is positive monotonic, all − is negative monotonic, mixed is not perfectly monotonic.</li>
+<li><b>Non-monotonic patterns on the slide:</b> sinusoid, quadratic, concentric circles, blobs, symmetric log, bell curve, circle, step function, absolute value (V).</li>
+</ul>
+
+<h2><span class="num">3</span>Spearman rank correlation (ρ)</h2>
+<div class="box def"><span class="lbl">Definition</span>Replace the values by their <b>ranks</b> (smallest = rank 1) and measure the correlation between the ranks. Ranks keep the order, not the exact differences.</div>
+<div class="eq">ρ = 1 − <span class="frac"><span>6 Σ d<sub>i</sub>²</span><span>n(n² − 1)</span></span> &nbsp;&nbsp;(no tied ranks), &nbsp;&nbsp; −1 ≤ ρ ≤ 1</div>
+<p><span class="m">d<sub>i</sub></span> = difference between the two ranks of observation i (here rank of Y − rank of X); <span class="m">n</span> = number of observations.</p>
+<div class="row2">
+<div class="box recipe"><span class="lbl">Steps</span><ol>
+<li>Rank each column separately, 1 = smallest.</li>
+<li>d = rank Y − rank X. Check <b>Σd = 0</b>.</li>
+<li>Square each d and add: Σd².</li>
+<li>Put Σd² and n in the formula.</li>
+<li>Interpret the sign and the size |ρ|.</li></ol></div>
+<div class="tw"><table class="wide"><tr><th>ρ</th><th>Monotonic relationship</th></tr>
+<tr><td>+1 / −1</td><td>Perfect positive / perfect negative</td></tr>
+<tr><td>Close to +1 / −1</td><td>Strong positive / strong negative</td></tr>
+<tr><td>Close to 0</td><td>Weak or none</td></tr>
+<tr><td>0</td><td>None</td></tr>
+<tr><td colspan="2"><b>Sign = direction, |ρ| = strength.</b> So −0.88 is stronger than +0.60.</td></tr></table></div>
+</div>
+
+<div class="ex"><span class="lbl">Example 1 · slide data, stress (X) and performance (Y), 9 rows</span>
+<div class="tw"><table><tr><th>Stress (= its rank)</th><td class="c">5</td><td class="c">1</td><td class="c">9</td><td class="c">3</td><td class="c">7</td><td class="c">2</td><td class="c">8</td><td class="c">4</td><td class="c">6</td><th>Σ</th></tr><tr><th>Performance</th><td class="c">80</td><td class="c">30</td><td class="c">25</td><td class="c">60</td><td class="c">58</td><td class="c">45</td><td class="c">40</td><td class="c">72</td><td class="c">75</td><td></td></tr><tr><th>Rank of Y</th><td class="c">9</td><td class="c">2</td><td class="c">1</td><td class="c">6</td><td class="c">5</td><td class="c">4</td><td class="c">3</td><td class="c">7</td><td class="c">8</td><td></td></tr><tr><th>d</th><td class="c">4</td><td class="c">1</td><td class="c">−8</td><td class="c">3</td><td class="c">−2</td><td class="c">2</td><td class="c">−5</td><td class="c">3</td><td class="c">2</td><td class="c hl">0</td></tr><tr><th>d²</th><td class="c">16</td><td class="c">1</td><td class="c">64</td><td class="c">9</td><td class="c">4</td><td class="c">4</td><td class="c">25</td><td class="c">9</td><td class="c">4</td><td class="c hl">136</td></tr></table></div>
+<div class="eq">ρ = 1 − <span class="frac"><span>6 × 136</span><span>9(81 − 1)</span></span> = 1 − <span class="frac"><span>816</span><span>720</span></span> = −0.133</div>
+<div class="ans">Answer: ρ ≈ −0.13, almost no monotonic relationship.</div></div>
+
+<div class="row2">
+<figure><svg viewBox="0 0 420 190" role="img" aria-label="Stress versus performance, an inverted U"><text x="220" y="18" text-anchor="middle" font-size="14" fill="#1f4e8c" font-weight="700">ρ = −0.13, yet the pattern is strong</text><path d="M50 28V158H390" fill="none" stroke="#5b6475" stroke-width="1.4"/><polyline fill="none" stroke="#d98324" stroke-width="2" points="84.0,125.5 118.0,101.1 152.0,76.8 186.0,57.2 220.0,44.2 254.0,52.4 288.0,80.0 322.0,109.2 356.0,133.6"/><circle cx="84.0" cy="125.5" r="4" fill="#1f4e8c"/><circle cx="118.0" cy="101.1" r="4" fill="#1f4e8c"/><circle cx="152.0" cy="76.8" r="4" fill="#1f4e8c"/><circle cx="186.0" cy="57.2" r="4" fill="#1f4e8c"/><circle cx="220.0" cy="44.2" r="4" fill="#1f4e8c"/><circle cx="254.0" cy="52.4" r="4" fill="#1f4e8c"/><circle cx="288.0" cy="80.0" r="4" fill="#1f4e8c"/><circle cx="322.0" cy="109.2" r="4" fill="#1f4e8c"/><circle cx="356.0" cy="133.6" r="4" fill="#1f4e8c"/><text x="220" y="177" text-anchor="middle" font-size="13.5" fill="#5b6475" font-weight="400">Stress (1 to 9)</text><text x="34" y="95" text-anchor="middle" font-size="14" fill="#5b6475" transform="rotate(-90 34 95)">Performance</text><text x="100" y="62" text-anchor="middle" font-size="14" fill="#1d6b3a" font-weight="700">rising</text><text x="345" y="62" text-anchor="middle" font-size="14" fill="#9b1c1c" font-weight="700">falling</text></svg><figcaption>Performance rises with stress, then falls: the two halves cancel.</figcaption></figure>
+<div><div class="box trap"><span class="lbl">Near 0 is not “no relationship”</span>ρ ≈ 0 means no <b>monotonic</b> relationship. Here the relationship is strong but non-monotonic, so Pearson and Spearman can both miss it. Plot the data and use MI.</div>
+<p><b>Perfect order:</b> ad spend 50, 10, 80, 30, 70, 20 and clicks 200, 50, 210, 130, 205, 90 both have ranks 4, 1, 6, 3, 5, 2. All d = 0, so <b>ρ = +1</b>, although the raw data bend.</p></div>
+</div>
+
+<div class="row2">
+<div class="box tip"><span class="lbl">Ties: use the average rank</span>10, 20, 20, 35 take places 1, 2, 3, 4. Each 20 gets (2&nbsp;+&nbsp;3)/2 = 2.5, so the ranks are <b>1, 2.5, 2.5, 4</b>. With ties the d² formula is only approximate; the exact ρ is the correlation of the two rank columns.</div>
+<div class="box tip"><span class="lbl">Outliers: Spearman is robust</span>Clicks of 210 wrongly typed as 2100 still have the last rank (6), so ρ stays 1. Pearson uses the actual values and drops from 0.94 to 0.69.</div>
+</div>
+<div class="tw"><table class="wide"><tr><th>Why Spearman is useful in EDA</th><th>Limitations</th></tr>
+<tr><td>Catches non-linear but consistent trends<br>Works with ordinal data (needs only order)<br>Robust to outliers<br>Feature screening</td>
+<td>Detects only monotonic relationships<br>Loses information (sizes of the gaps)<br>Less powerful with small samples<br>Ties need careful handling; does not imply causation</td></tr></table></div>
+
+<h2><span class="num">4</span>Mutual Information (MI)</h2>
+<div class="box def"><span class="lbl">Definition</span>How much knowing one variable <b>reduces uncertainty</b> about another. It comes from Information Theory and detects linear, monotonic, curved, U-shaped and more complex relationships.</div>
+<div class="eq">MI(X; Y) = Σ<sub>x</sub> Σ<sub>y</sub> P(x, y) · log ( <span class="frac"><span>P(x, y)</span><span>P(x) P(y)</span></span> )</div>
+<p><span class="m">P(x, y)</span> = joint probability (cell ÷ n); <span class="m">P(x), P(y)</span> = marginal probabilities (row total ÷ n, column total ÷ n). The fraction is the <b>joint-to-marginal probability ratio</b>: observed compared with expected under independence.</p>
+<div class="row2">
+<div class="box recipe"><span class="lbl">MI algorithm</span><ol>
+<li>Select X and Y.</li><li>Discretize numerical variables (cut into bins).</li><li>Make the joint-frequency table.</li><li>Joint probabilities P(x, y).</li><li>Marginal probabilities P(x), P(y).</li><li>Contribution of each cell.</li><li>Sum all contributions.</li><li>Interpret.</li></ol></div>
+<div class="tw"><table class="wide"><tr><th>Ratio in a cell</th><th>Contribution</th></tr>
+<tr><td>= 1 (as if independent)</td><td>0, because log 1 = 0</td></tr>
+<tr><td>&gt; 1 (more often)</td><td>positive</td></tr>
+<tr><td>&lt; 1 (less often)</td><td>negative (a cell can be, the total cannot)</td></tr>
+<tr><td>P(x, y) = 0</td><td>take 0; never compute log 0</td></tr>
+<tr><td colspan="2"><b>MI = 0: independent. Larger MI: stronger dependency.</b><br>log<sub>2</sub> gives <b>bits</b>, ln gives <b>nats</b>; nats = bits × 0.6931.<br>log<sub>2</sub> a = ln a / ln 2.</td></tr></table></div>
+</div>
+
+<div class="ex"><span class="lbl">Example 2 · slide data, study hours (X) and stress (Y), 9 students</span>
+<p>X = 1, 2, 3, 4, 5, 6, 7, 8, 9 and Y = 8, 6, 4, 2, 1, 2, 4, 6, 8. Bins for X: Low 1–3, Medium 4–6, High 7–9. Bins for Y: Minimum 1–3, Moderate 4–6, Excessive 7–8.</p>
+<div class="row2">
+<div class="tw"><table class="wide"><tr><th>Count</th><th class="c">Min.</th><th class="c">Mod.</th><th class="c">Exc.</th><th class="c">Total</th></tr>
+<tr><th>Low</th><td class="c">0</td><td class="c">2</td><td class="c">1</td><td class="c">3</td></tr>
+<tr><th>Medium</th><td class="c">3</td><td class="c">0</td><td class="c">0</td><td class="c">3</td></tr>
+<tr><th>High</th><td class="c">0</td><td class="c">2</td><td class="c">1</td><td class="c">3</td></tr>
+<tr><th>Total</th><td class="c">3</td><td class="c">4</td><td class="c">2</td><td class="c"><b>9</b></td></tr></table></div>
+<div class="tw"><table class="wide"><tr><th>Bits</th><th class="c">Min.</th><th class="c">Mod.</th><th class="c">Exc.</th></tr>
+<tr><th>Low</th><td class="c">0</td><td class="c">0.1300</td><td class="c">0.0650</td></tr>
+<tr><th>Medium</th><td class="c hl">0.5283</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><th>High</th><td class="c">0</td><td class="c">0.1300</td><td class="c">0.0650</td></tr>
+<tr><th>Sum</th><td class="c" colspan="3"><b>0.9183</b></td></tr></table></div>
+</div>
+<p>Low, Moderate: ratio = <span class="frac"><span>2/9</span><span>(3/9)(4/9)</span></span> = 1.5, contribution = (2/9) log<sub>2</sub> 1.5 = 0.2222 × 0.5850 = 0.1300</p>
+<p>Low, Excessive: ratio = <span class="frac"><span>1/9</span><span>(3/9)(2/9)</span></span> = 1.5, contribution = (1/9) log<sub>2</sub> 1.5 = 0.0650</p>
+<p>Medium, Minimum: ratio = <span class="frac"><span>3/9</span><span>(3/9)(3/9)</span></span> = 3, contribution = (3/9) log<sub>2</sub> 3 = 0.3333 × 1.5850 = 0.5283</p>
+<div class="ans">Answer: MI ≈ 0.918 bits (0.637 nats). MI &gt; 0, so study hours and stress are dependent. The shape is a U: Pearson r = 0 and ρ ≈ 0 miss it.</div></div>
+
+<div class="tw"><table class="wide"><tr><th>MI strengths in EDA</th><th>MI limitations</th></tr>
+<tr><td>Detects complex relationships<br>Works with different data types<br>Useful for feature screening<br>Few distributional assumptions</td>
+<td>Needs sufficient data; more computationally expensive<br>Sensitive to estimation method: other bins give another MI<br>Harder to interpret (no −1 to +1 scale); no direction information<br>Does not imply causation</td></tr></table></div>
+
+<h2><span class="num">5</span>Pearson, Spearman and MI side by side</h2>
+<div class="tw"><table class="wide"><tr><th></th><th>Pearson r</th><th>Spearman ρ</th><th>Mutual Information</th></tr>
+<tr><th>Detects</th><td>Linear</td><td>Monotonic</td><td>Any dependency</td></tr>
+<tr><th>Works on</th><td>Actual values</td><td>Ranks</td><td>Probabilities</td></tr>
+<tr><th>Range</th><td>−1 to +1</td><td>−1 to +1</td><td>0 and above</td></tr>
+<tr><th>Direction</th><td>Yes (sign)</td><td>Yes (sign)</td><td>No</td></tr>
+<tr><th>Zero means</th><td>No linear relationship</td><td>No monotonic relationship</td><td>Independent</td></tr>
+<tr><th>Use when</th><td>Plot looks like a straight line</td><td>One direction but curved; ordinal data; outliers</td><td>U-shape, wave or unknown shape</td></tr></table></div>
+<div class="box trap"><span class="lbl">Common mistakes</span><ul>
+<li><b>Spearman:</b> subtracting values instead of ranks; ranking one column in the opposite order (flips the sign); forgetting “1&nbsp;−”; using (Σd)² instead of Σd²; re-ordering one column on its own.</li>
+<li><b>MI:</b> binning only X (Y is binned too); dividing a cell by its row total instead of n; multiplying the log by the ratio instead of by P(x, y); mixing log bases or giving no unit.</li>
+<li><b>All:</b> no correlation measure and no MI value proves causation.</li></ul></div>
+
+<h2><span class="num">6</span>Quick self-test</h2>
+<ol>
+<li>Is Y = X² monotonic for X &gt; 0? Is it linear?</li>
+<li>n = 8 and Σd² = 160. Find ρ.</li>
+<li>Ranks of 5, 7, 7, 7, 9?</li>
+<li>Which is stronger, ρ = −0.90 or ρ = 0.70?</li>
+<li>A cell has P(x, y) = 3/8, P(x) = 4/8, P(y) = 3/8. Its contribution in bits?</li>
+<li>Every cell has ratio 1. What is MI, and what does it mean?</li>
+<li>ρ ≈ 0 but MI is large. What does this tell you?</li>
+<li>Which method compares mean marks of three sections?</li>
+</ol>
+<p><b>Answers:</b> (1) Monotonic, not linear. (2) 1 − 960/504 = −0.905. (3) 1, 3, 3, 3, 5. (4) −0.90. (5) Ratio 2, so 3/8 × 1 = 0.375. (6) 0: independent. (7) A non-monotonic relationship. (8) ANOVA.</p>
+
+</main></body></html>

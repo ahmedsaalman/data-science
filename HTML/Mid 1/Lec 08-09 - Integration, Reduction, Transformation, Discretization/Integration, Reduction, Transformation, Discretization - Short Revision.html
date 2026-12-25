@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration, Reduction, Transformation, Discretization - Short Revision</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+/* ---------- short revision sheet: compact ---------- */
+html{font-size:14px}
+main{padding:28px 34px 60px}
+.cover{padding-bottom:8px;margin-bottom:12px;border-bottom-width:2px}
+.cover h1{font-size:1.6rem;margin:2px 0 4px}
+.cover .sub{font-size:.9rem}
+h2{font-size:1.2rem;margin:20px 0 6px;padding-bottom:3px}
+h2 .num{font-size:.85rem;padding:1px 5px;margin-right:8px;vertical-align:2px}
+h3{font-size:1rem;margin:12px 0 4px}
+p{margin:5px 0} ul,ol{margin:5px 0;padding-left:20px} li{margin:1px 0}
+.box{padding:7px 12px;margin:8px 0;border-radius:8px}
+.eq{margin:6px 0;padding:2px 0}
+.tw{margin:7px 0} table{font-size:.86rem;margin:7px 0} th,td{padding:3px 7px}
+figure{margin:8px 0} figcaption{font-size:.8rem;margin-top:3px}
+.ex{border:1px solid var(--q-line);border-left:4px solid #d98324;border-radius:8px;background:#fffaf3;padding:7px 12px;margin:8px 0;break-inside:avoid}
+.ex>.lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--q);margin-bottom:2px}
+.ex .ans{margin:5px 0 2px;padding:4px 10px}
+.row2{gap:12px} .row2>*>:first-child{margin-top:0}
+@media print{
+  @page{size:A4;margin:12mm 12mm 13mm}
+  html{font-size:12.5px} main{padding:0}
+  h2{break-before:auto;break-after:avoid;margin-top:16px}
+  h3,.lbl{break-after:avoid}
+  .eq,.tw,tr,li,figure,.ex{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
+@media(max-width:640px){main{padding:18px 14px 50px}.row2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="cover"><div class="course">Data Science · Short revision</div><h1>Integration, Reduction, Transformation, Discretization</h1><p class="sub">Lectures 8–9 · In this deck covariance and SD divide by <b>n</b> (not n − 1), and income logs are natural logs (ln).</p></div>
+
+<h2><span class="num">1</span>Data integration</h2>
+<p><b>Data integration</b> combines data from multiple sources into one unified data store. <b>Schema integration</b> combines different database schemas into a common one (Student_ID / ID, Dept / Department, GPA / Grade_Point). <b>Metadata integration</b> combines the metadata of the sources.</p>
+<div class="tw"><table class="wide">
+<tr><th>Problem</th><th>Meaning</th><th>Example</th><th>Fix</th></tr>
+<tr><td><b>Data value conflict</b></td><td>Same entity, different values or representations</td><td>Male / M / 1; 5 feet / 152.4 cm; 07/09/2026 / 2026-09-07</td><td>One code, unit and format</td></tr>
+<tr><td><b>Redundancy</b></td><td>Duplicate or unnecessary data</td><td>The same column stored twice</td><td>Detect with correlation or covariance; drop it</td></tr>
+<tr><td><b>Object identification</b></td><td>Same object or attribute, different names</td><td>Student 101 is C101 elsewhere</td><td>Match them, keep one name</td></tr>
+<tr><td><b>Derivable data</b></td><td>Can be calculated from other attributes</td><td>Annual revenue = monthly × 12</td><td>Drop it, calculate when needed</td></tr>
+<tr><td><b>Inconsistent data</b></td><td>Sources contradict each other</td><td>Department CS in one, EE in another</td><td>Check which source is right</td></tr>
+</table></div>
+<p>Careful integration reduces redundancy and inconsistency, and improves data mining speed and quality.</p>
+
+<h2><span class="num">2</span>Covariance and correlation</h2>
+<div class="eq">Cov(A,B) = <span class="frac"><span>Σ(a − Ā)(b − B̄)</span><span>n</span></span> &emsp;&emsp; r = <span class="frac"><span>Cov(A,B)</span><span>σ<sub>A</sub> σ<sub>B</sub></span></span> = <span class="frac"><span>Σ(a − Ā)(b − B̄)</span><span>√<span class="sqrt">Σ(a − Ā)²</span> √<span class="sqrt">Σ(b − B̄)²</span></span></span> &emsp;&emsp; σ = √<span class="sqrt">Σ(deviation)² / n</span></div>
+<div class="tw"><table class="wide">
+<tr><th></th><th>Covariance</th><th>Correlation (Pearson's r)</th></tr>
+<tr><td><b>Measures</b></td><td>Direction only</td><td>Direction <b>and</b> strength of the <b>linear</b> relationship</td></tr>
+<tr><td><b>Range</b></td><td>No limits; size depends on the units</td><td>−1 to +1 (outside this = calculation error)</td></tr>
+<tr><td><b>Reading</b></td><td>&gt; 0 move together; &lt; 0 move in opposite directions; = 0 no linear co-variation</td><td>Sign = direction; |r| near 1 strong, near 0 weak; ±1 perfect; 0 = no <b>linear</b> correlation</td></tr>
+</table></div>
+<figure><svg viewBox="0 0 840 127" role="img" aria-label="Five scatter plots from strong negative to strong positive correlation"><rect x="14" y="4" width="148" height="84" rx="4" fill="#f7f8fa" stroke="#c9d0db"/><circle cx="26.4" cy="24.4" r="3.4" fill="#7a3e00"/><circle cx="35.2" cy="25.5" r="3.4" fill="#7a3e00"/><circle cx="44.0" cy="19.6" r="3.4" fill="#7a3e00"/><circle cx="52.8" cy="28.3" r="3.4" fill="#7a3e00"/><circle cx="61.6" cy="43.5" r="3.4" fill="#7a3e00"/><circle cx="70.4" cy="38.7" r="3.4" fill="#7a3e00"/><circle cx="79.2" cy="45.4" r="3.4" fill="#7a3e00"/><circle cx="88.0" cy="45.0" r="3.4" fill="#7a3e00"/><circle cx="96.8" cy="57.4" r="3.4" fill="#7a3e00"/><circle cx="105.6" cy="51.5" r="3.4" fill="#7a3e00"/><circle cx="114.4" cy="55.1" r="3.4" fill="#7a3e00"/><circle cx="123.2" cy="51.8" r="3.4" fill="#7a3e00"/><circle cx="132.0" cy="61.7" r="3.4" fill="#7a3e00"/><circle cx="140.8" cy="64.3" r="3.4" fill="#7a3e00"/><circle cx="149.6" cy="78.0" r="3.4" fill="#7a3e00"/><text x="88" y="105" fill="#7a3e00" text-anchor="middle" font-size="14" font-weight="700">r = −0.95</text><text x="88" y="122" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">strong negative</text><rect x="180" y="4" width="148" height="84" rx="4" fill="#f7f8fa" stroke="#c9d0db"/><circle cx="192.4" cy="9.3" r="3.4" fill="#7a3e00"/><circle cx="201.2" cy="55.9" r="3.4" fill="#7a3e00"/><circle cx="210.0" cy="24.6" r="3.4" fill="#7a3e00"/><circle cx="218.8" cy="41.5" r="3.4" fill="#7a3e00"/><circle cx="227.6" cy="48.9" r="3.4" fill="#7a3e00"/><circle cx="236.4" cy="47.8" r="3.4" fill="#7a3e00"/><circle cx="245.2" cy="49.4" r="3.4" fill="#7a3e00"/><circle cx="254.0" cy="39.4" r="3.4" fill="#7a3e00"/><circle cx="262.8" cy="46.1" r="3.4" fill="#7a3e00"/><circle cx="271.6" cy="30.3" r="3.4" fill="#7a3e00"/><circle cx="280.4" cy="67.6" r="3.4" fill="#7a3e00"/><circle cx="289.2" cy="49.2" r="3.4" fill="#7a3e00"/><circle cx="298.0" cy="60.2" r="3.4" fill="#7a3e00"/><circle cx="306.8" cy="43.6" r="3.4" fill="#7a3e00"/><circle cx="315.6" cy="76.3" r="3.4" fill="#7a3e00"/><text x="254" y="105" fill="#7a3e00" text-anchor="middle" font-size="14" font-weight="700">r = −0.60</text><text x="254" y="122" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">moderate negative</text><rect x="346" y="4" width="148" height="84" rx="4" fill="#f7f8fa" stroke="#c9d0db"/><circle cx="358.4" cy="55.2" r="3.4" fill="#5b6475"/><circle cx="367.2" cy="43.6" r="3.4" fill="#5b6475"/><circle cx="376.0" cy="77.1" r="3.4" fill="#5b6475"/><circle cx="384.8" cy="26.9" r="3.4" fill="#5b6475"/><circle cx="393.6" cy="42.6" r="3.4" fill="#5b6475"/><circle cx="402.4" cy="25.5" r="3.4" fill="#5b6475"/><circle cx="411.2" cy="25.9" r="3.4" fill="#5b6475"/><circle cx="420.0" cy="64.4" r="3.4" fill="#5b6475"/><circle cx="428.8" cy="60.2" r="3.4" fill="#5b6475"/><circle cx="437.6" cy="47.7" r="3.4" fill="#5b6475"/><circle cx="446.4" cy="28.1" r="3.4" fill="#5b6475"/><circle cx="455.2" cy="25.5" r="3.4" fill="#5b6475"/><circle cx="464.0" cy="56.4" r="3.4" fill="#5b6475"/><circle cx="472.8" cy="53.8" r="3.4" fill="#5b6475"/><circle cx="481.6" cy="57.1" r="3.4" fill="#5b6475"/><text x="420" y="105" fill="#5b6475" text-anchor="middle" font-size="14" font-weight="700">r = 0</text><text x="420" y="122" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">no linear</text><rect x="512" y="4" width="148" height="84" rx="4" fill="#f7f8fa" stroke="#c9d0db"/><circle cx="524.4" cy="69.7" r="3.4" fill="#1f4e8c"/><circle cx="533.2" cy="62.3" r="3.4" fill="#1f4e8c"/><circle cx="542.0" cy="58.6" r="3.4" fill="#1f4e8c"/><circle cx="550.8" cy="23.2" r="3.4" fill="#1f4e8c"/><circle cx="559.6" cy="60.1" r="3.4" fill="#1f4e8c"/><circle cx="568.4" cy="54.7" r="3.4" fill="#1f4e8c"/><circle cx="577.2" cy="41.2" r="3.4" fill="#1f4e8c"/><circle cx="586.0" cy="60.6" r="3.4" fill="#1f4e8c"/><circle cx="594.8" cy="49.6" r="3.4" fill="#1f4e8c"/><circle cx="603.6" cy="41.7" r="3.4" fill="#1f4e8c"/><circle cx="612.4" cy="28.0" r="3.4" fill="#1f4e8c"/><circle cx="621.2" cy="57.7" r="3.4" fill="#1f4e8c"/><circle cx="630.0" cy="14.7" r="3.4" fill="#1f4e8c"/><circle cx="638.8" cy="38.9" r="3.4" fill="#1f4e8c"/><circle cx="647.6" cy="28.8" r="3.4" fill="#1f4e8c"/><text x="586" y="105" fill="#1f4e8c" text-anchor="middle" font-size="14" font-weight="700">r = +0.60</text><text x="586" y="122" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">moderate positive</text><rect x="678" y="4" width="148" height="84" rx="4" fill="#f7f8fa" stroke="#c9d0db"/><circle cx="690.4" cy="68.8" r="3.4" fill="#1f4e8c"/><circle cx="699.2" cy="66.1" r="3.4" fill="#1f4e8c"/><circle cx="708.0" cy="60.4" r="3.4" fill="#1f4e8c"/><circle cx="716.8" cy="61.1" r="3.4" fill="#1f4e8c"/><circle cx="725.6" cy="58.4" r="3.4" fill="#1f4e8c"/><circle cx="734.4" cy="53.0" r="3.4" fill="#1f4e8c"/><circle cx="743.2" cy="55.8" r="3.4" fill="#1f4e8c"/><circle cx="752.0" cy="41.1" r="3.4" fill="#1f4e8c"/><circle cx="760.8" cy="47.3" r="3.4" fill="#1f4e8c"/><circle cx="769.6" cy="46.0" r="3.4" fill="#1f4e8c"/><circle cx="778.4" cy="25.8" r="3.4" fill="#1f4e8c"/><circle cx="787.2" cy="33.0" r="3.4" fill="#1f4e8c"/><circle cx="796.0" cy="34.5" r="3.4" fill="#1f4e8c"/><circle cx="804.8" cy="15.7" r="3.4" fill="#1f4e8c"/><circle cx="813.6" cy="22.9" r="3.4" fill="#1f4e8c"/><text x="752" y="105" fill="#1f4e8c" text-anchor="middle" font-size="14" font-weight="700">r = +0.95</text><text x="752" y="122" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">strong positive</text></svg></figure>
+<div class="ex"><span class="lbl">Example: two stocks (2,5), (3,8), (5,10), (4,11), (6,14)</span>
+Ā = 20/5 = 4, &nbsp;B̄ = 48/5 = 9.6. &nbsp;Products: 9.2 + 1.6 + 0.4 + 0 + 8.8 = 20, so <b>Cov = 20/5 = 4</b>.<br>
+Σ(A − 4)² = 10, so σ<sub>A</sub> = √<span class="sqrt">10/5</span> = 1.414. &nbsp;Σ(B − 9.6)² = 45.2, so σ<sub>B</sub> = √<span class="sqrt">45.2/5</span> = 3.007.
+<div class="ans">r = 4 / (1.414 × 3.007) = 0.941: very strong positive. The stocks generally rise and fall together.</div></div>
+<div class="box trap"><span class="lbl">Slide error and common mistakes</span>
+<ul><li>Slide 18 uses Σ(B − B̄)² = 33.2 and gets r = 0.970. The correct sum is 45.2, so <b>r = 0.941</b> (as on slide 19).</li>
+<li>r = −0.91 is <b>strong</b>: strength is |r|. A bigger covariance does not mean a stronger relationship; divide by σ<sub>A</sub>σ<sub>B</sub> first.</li></ul></div>
+
+<h2 style="break-before:page"><span class="num">3</span>Regression, r² and r</h2>
+<p><b>Regression</b> fits a line to the data. <b>Coefficient of determination r²</b> = the proportion of the variance in y explained by x.</p>
+<div class="eq">ŷ = b<sub>0</sub> + b<sub>1</sub>x &emsp;&emsp; b<sub>1</sub> = <span class="frac"><span>Σ(x − x̄)(y − ȳ)</span><span>Σ(x − x̄)²</span></span> &emsp;&emsp; b<sub>0</sub> = ȳ − b<sub>1</sub>x̄</div>
+<div class="row2"><div>
+<div class="tw"><table class="wide">
+<tr><th>Sum of squares</th><th>Formula</th></tr>
+<tr><td><b>SST</b> (total)</td><td class="m">Σ(y − ȳ)²</td></tr>
+<tr><td><b>SSR</b> (due to regression)</td><td class="m">Σ(ŷ − ȳ)²</td></tr>
+<tr><td><b>SSE</b> (due to error)</td><td class="m">Σ(y − ŷ)²</td></tr>
+</table></div>
+<div class="eq">SST = SSR + SSE</div>
+<div class="eq">r² = <span class="frac"><span>SSR</span><span>SST</span></span> = 1 − <span class="frac"><span>SSE</span><span>SST</span></span></div>
+<div class="eq">r<sub>xy</sub> = (sign of b<sub>1</sub>) √<span class="sqrt">r²</span></div>
+<p>r² = 0: explains nothing. r² = 1: perfect fit. r² = 0.75: 75% of the variation in y is explained by x. r<sub>xy</sub> covers linear relationships only.</p>
+</div>
+<figure><svg viewBox="0 0 420 252" role="img" aria-label="Reed Auto regression line with explained and error distances"><line x1="50.0" y1="210.0" x2="300.0" y2="210.0" stroke="#5b6475" stroke-width="1.5" /><line x1="50.0" y1="210.0" x2="50.0" y2="30.0" stroke="#5b6475" stroke-width="1.5" /><line x1="50.0" y1="115.0" x2="300.0" y2="115.0" stroke="#5b6475" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="50.0" y1="186.2" x2="287.6" y2="58.0" stroke="#1f4e8c" stroke-width="2.5" /><circle cx="94.0" cy="172.0" r="5.5" fill="#7a3e00"/><circle cx="270.0" cy="77.0" r="5.5" fill="#7a3e00"/><circle cx="182.0" cy="134.0" r="5.5" fill="#7a3e00"/><circle cx="94.0" cy="143.5" r="5.5" fill="#7a3e00"/><circle cx="270.0" cy="48.5" r="5.5" fill="#7a3e00"/><text x="44" y="215" fill="#5b6475" text-anchor="end" font-size="13" font-weight="400">10</text><text x="44" y="168" fill="#5b6475" text-anchor="end" font-size="13" font-weight="400">15</text><text x="44" y="120" fill="#5b6475" text-anchor="end" font-size="13" font-weight="400">20</text><text x="44" y="72" fill="#5b6475" text-anchor="end" font-size="13" font-weight="400">25</text><text x="94.0" y="227" fill="#5b6475" text-anchor="middle" font-size="13" font-weight="400">1</text><text x="182.0" y="227" fill="#5b6475" text-anchor="middle" font-size="13" font-weight="400">2</text><text x="270.0" y="227" fill="#5b6475" text-anchor="middle" font-size="13" font-weight="400">3</text><text x="56" y="109" fill="#5b6475" text-anchor="start" font-size="14" font-weight="700">ȳ = 20</text><text x="170" y="62" fill="#1f4e8c" text-anchor="middle" font-size="14" font-weight="700">ŷ = 10 + 5x</text><line x1="290.0" y1="115.0" x2="290.0" y2="67.5" stroke="#1d6b3a" stroke-width="4" /><line x1="290.0" y1="67.5" x2="290.0" y2="48.5" stroke="#9b1c1c" stroke-width="4" /><text x="300" y="96" fill="#1d6b3a" text-anchor="start" font-size="14" font-weight="700">explained 5</text><text x="300" y="54" fill="#9b1c1c" text-anchor="start" font-size="14" font-weight="700">error 2</text><text x="175" y="246" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">TV ads (x) against cars sold (y)</text></svg><figcaption>Point (3, 27): distance from the mean 7 = 5 + 2.</figcaption></figure>
+</div>
+<div class="ex"><span class="lbl">Example: Reed Auto</span>
+TV ads x = 1, 3, 2, 1, 3; cars sold y = 14, 24, 18, 17, 27. &nbsp;x̄ = 2, ȳ = 20. &nbsp;b<sub>1</sub> = (6 + 4 + 0 + 3 + 7)/4 = 20/4 = 5, &nbsp;<br>b<sub>0</sub> = 20 − 5(2) = 10, so <b>ŷ = 10 + 5x</b> (ŷ = 15, 25, 20, 15, 25).<br>
+SST = 36 + 16 + 4 + 9 + 49 = 114; &nbsp;SSR = 25 + 25 + 0 + 25 + 25 = 100; &nbsp;SSE = 1 + 1 + 4 + 4 + 4 = 14.
+<div class="ans">r² = 100/114 = 0.8772 (87.72% explained); r = +√<span class="sqrt">0.8772</span> = +0.9366. With a negative slope, r would be negative.</div></div>
+
+<h2><span class="num">4</span>Data reduction</h2>
+<p>A <b>smaller representation</b> of the data that keeps its essential information and analytical results. Why: terabytes of data are slow and expensive to analyze; reduction improves efficiency, storage and speed.</p>
+<figure><svg viewBox="0 0 840 128" role="img" aria-label="Four data reduction strategies"><text x="83" y="16" fill="#1f4e8c" text-anchor="middle" font-size="14" font-weight="700">Dimensionality</text><rect x="20" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="38" y="26" width="16" height="11" fill="#dfe3ea"/><rect x="56" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="74" y="26" width="16" height="11" fill="#dfe3ea"/><rect x="92" y="26" width="16" height="11" fill="#dfe3ea"/><rect x="110" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="128" y="26" width="16" height="11" fill="#dfe3ea"/><rect x="20" y="39" width="16" height="11" fill="#1f4e8c"/><rect x="38" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="56" y="39" width="16" height="11" fill="#1f4e8c"/><rect x="74" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="92" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="110" y="39" width="16" height="11" fill="#1f4e8c"/><rect x="128" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="20" y="52" width="16" height="11" fill="#1f4e8c"/><rect x="38" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="56" y="52" width="16" height="11" fill="#1f4e8c"/><rect x="74" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="92" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="110" y="52" width="16" height="11" fill="#1f4e8c"/><rect x="128" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="20" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="38" y="65" width="16" height="11" fill="#dfe3ea"/><rect x="56" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="74" y="65" width="16" height="11" fill="#dfe3ea"/><rect x="92" y="65" width="16" height="11" fill="#dfe3ea"/><rect x="110" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="128" y="65" width="16" height="11" fill="#dfe3ea"/><rect x="20" y="78" width="16" height="11" fill="#1f4e8c"/><rect x="38" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="56" y="78" width="16" height="11" fill="#1f4e8c"/><rect x="74" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="92" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="110" y="78" width="16" height="11" fill="#1f4e8c"/><rect x="128" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="20" y="91" width="16" height="11" fill="#1f4e8c"/><rect x="38" y="91" width="16" height="11" fill="#dfe3ea"/><rect x="56" y="91" width="16" height="11" fill="#1f4e8c"/><rect x="74" y="91" width="16" height="11" fill="#dfe3ea"/><rect x="92" y="91" width="16" height="11" fill="#dfe3ea"/><rect x="110" y="91" width="16" height="11" fill="#1f4e8c"/><rect x="128" y="91" width="16" height="11" fill="#dfe3ea"/><text x="83" y="122" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">fewer columns</text><text x="293" y="16" fill="#1f4e8c" text-anchor="middle" font-size="14" font-weight="700">Numerosity</text><rect x="230" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="248" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="266" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="284" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="302" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="320" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="338" y="26" width="16" height="11" fill="#1f4e8c"/><rect x="230" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="248" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="266" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="284" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="302" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="320" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="338" y="39" width="16" height="11" fill="#dfe3ea"/><rect x="230" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="248" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="266" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="284" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="302" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="320" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="338" y="52" width="16" height="11" fill="#dfe3ea"/><rect x="230" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="248" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="266" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="284" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="302" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="320" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="338" y="65" width="16" height="11" fill="#1f4e8c"/><rect x="230" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="248" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="266" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="284" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="302" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="320" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="338" y="78" width="16" height="11" fill="#dfe3ea"/><rect x="230" y="91" width="16" height="11" fill="#dfe3ea"/><rect x="248" y="91" width="16" height="11" fill="#dfe3ea"/><rect x="266" y="91" width="16" height="11" fill="#dfe3ea"/><rect x="284" y="91" width="16" height="11" fill="#dfe3ea"/><rect x="302" y="91" width="16" height="11" fill="#dfe3ea"/><rect x="320" y="91" width="16" height="11" fill="#dfe3ea"/><rect x="338" y="91" width="16" height="11" fill="#dfe3ea"/><text x="293" y="122" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">fewer rows</text><text x="503" y="16" fill="#1f4e8c" text-anchor="middle" font-size="14" font-weight="700">Data cube</text><rect x="425" y="26" width="66" height="22" rx="3" fill="#e8eff9" stroke="#1f4e8c"/><text x="458" y="42" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">Jan  100</text><rect x="425" y="52" width="66" height="22" rx="3" fill="#e8eff9" stroke="#1f4e8c"/><text x="458" y="68" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">Jan   80</text><rect x="425" y="78" width="66" height="22" rx="3" fill="#e8eff9" stroke="#1f4e8c"/><text x="458" y="94" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">Feb  120</text><line x1="494.0" y1="63.0" x2="512.0" y2="63.0" stroke="#5b6475" stroke-width="2" /><path d="M511 58L521 63L511 68z" fill="#5b6475"/><rect x="524" y="50" width="62" height="26" rx="3" fill="#1f4e8c"/><text x="555" y="68" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">300</text><text x="503" y="122" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">detail → totals</text><text x="735" y="16" fill="#1f4e8c" text-anchor="middle" font-size="14" font-weight="700">Compression</text><rect x="650" y="28" width="80" height="74" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="690" y="70" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">10 GB</text><line x1="734.0" y1="65.0" x2="754.0" y2="65.0" stroke="#5b6475" stroke-width="2" /><path d="M753 60L763 65L753 70z" fill="#5b6475"/><rect x="767" y="48" width="50" height="34" rx="4" fill="#1f4e8c"/><text x="792" y="70" fill="#fff" text-anchor="middle" font-size="13" font-weight="400">4 GB</text><text x="735" y="122" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">encoded, fewer bytes</text></svg></figure>
+<div class="tw"><table class="wide">
+<tr><th>Strategy</th><th>What it does</th><th>Techniques and examples</th></tr>
+<tr><td><b>1. Dimensionality reduction</b></td><td>Fewer attributes (columns)</td><td>Feature subset selection, feature creation, wavelet transform, PCA</td></tr>
+<tr><td><b>2. Numerosity reduction</b></td><td>Fewer records (rows), or estimated values</td><td><b>Sampling</b>: 10,000 → 1,000 students. <b>Aggregation</b>: 5 daily sales → weekly total 600. <b>Clustering</b>: 1,000 customers → 10 centroids. <b>Regression / parametric model</b>: 5 points → Y = 10X</td></tr>
+<tr><td><b>3. Data cube aggregation</b></td><td>Detail → higher-level totals</td><td><b>Dimensions</b> (product, time, location) and a <b>measure</b> (sales amount)</td></tr>
+<tr><td><b>4. Data compression</b></td><td>Less storage by encoding</td><td>The required information is preserved</td></tr>
+</table></div>
+<div class="box trap"><span class="lbl">Slide error</span>The totals on slide 38 (Laptop 390, Mobile 590, …) do not match its five records. From the records: Laptop 300, Mobile 280; Lahore 370, Karachi 210; Jan 330, Feb 250 (each pair = 580). In an exam, add the records you are given.</div>
+
+<h2 style="break-before:page"><span class="num">5</span>Data transformation: six methods</h2>
+<p>Maps values to a new form or scale, so that attributes with different ranges become suitable and comparable.</p>
+<div class="tw"><table class="wide">
+<tr><th>Method</th><th>Purpose</th><th>Techniques / example</th></tr>
+<tr><td><b>Smoothing</b></td><td>Reduces noise and random fluctuations</td><td>Binning, regression, clustering</td></tr>
+<tr><td><b>Attribute construction</b></td><td>New attributes from existing ones</td><td>BMI = weight / height²</td></tr>
+<tr><td><b>Aggregation</b></td><td>Summary form; used in data cubes</td><td>Daily → monthly sales</td></tr>
+<tr><td><b>Normalization</b></td><td>Changes the <b>scale</b> to a common range</td><td>Min-max, decimal scaling, z-score, modified z</td></tr>
+<tr><td><b>Distribution transformation</b></td><td>Changes the <b>shape</b></td><td>Log, power (√x, x², Box-Cox)</td></tr>
+<tr><td><b>Categorical transformation</b></td><td>Categories → numbers</td><td>One-hot, label, ordinal</td></tr>
+</table></div>
+
+<h3>Normalization</h3>
+<div class="tw"><table class="wide">
+<tr><th>Method</th><th>Formula</th><th>Use / watch out</th><th>Example</th></tr>
+<tr><td><b>Min-max</b></td><td class="m" style="white-space:nowrap">x′ = <span class="frac"><span>x − min</span><span>max − min</span></span></td><td>Fixed range, usually [0, 1]. For a new range: × (new_max − new_min) + new_min</td><td>Income 73,000 in 12,000–98,000: 61,000/86,000 = <b>0.709</b></td></tr>
+<tr><td><b>Decimal scaling</b></td><td class="m" style="white-space:nowrap">x′ = x / 10<sup>j</sup></td><td>j = digits in the <b>largest absolute value</b>; same j for all values</td><td>Max 98,000, so j = 5: 73,000/10<sup>5</sup> = <b>0.73</b></td></tr>
+<tr><td><b>Z-score</b></td><td class="m">z = <span class="frac"><span>x − μ</span><span>σ</span></span></td><td>New mean 0, SD 1. z = number of SDs from the mean. Need not be normal data, but sensitive to outliers</td><td>50, 60, 70, 80, 90: μ = 70, σ = 14.142; z(90) = <b>1.414</b></td></tr>
+<tr><td><b>Modified z</b></td><td class="m"><span class="frac"><span>x − Median</span><span>MAD</span></span></td><td>Median and MAD (median absolute deviation) replace μ and σ. Robust: use for outliers or skewed data</td><td>See below</td></tr>
+</table></div>
+<div class="ex"><span class="lbl">Example: modified z-score</span>
+Data: 10, 15, 12, 18, 9, 25, 7, 21, 14, 22. &nbsp;<b>MAD</b> = median of |x − Median|.<br><b>1.</b> Sort: 7, 9, 10, 12, 14, 15, 18, 21, 22, 25. Median = (14 + 15)/2 = 14.5.<br>
+<b>2.</b> Deviations |x − 14.5|, <b>sorted again</b>: 0.5, 0.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 7.5, 10.5. MAD = (4.5 + 5.5)/2 = 5.
+<div class="ans">Modified z(25) = (25 − 14.5)/5 = 2.10; z(7) = −1.50. MAD = 5: a typical value is about 5 units from the median.</div></div>
+
+<h2><span class="num">6</span>Skewness and distribution transformation</h2>
+<figure><svg viewBox="0 0 840 178" role="img" aria-label="Right-skewed, symmetrical and left-skewed curves with mean, median and mode"><polyline fill="#e8eff9" stroke="#1f4e8c" stroke-width="2.4"  points="30.9,130.0 33.5,127.6 36.0,117.0 38.6,101.3 41.2,85.4 43.8,72.1 46.3,62.2 48.9,55.5 51.5,51.6 54.1,50.0 56.6,50.1 59.2,51.4 61.8,53.6 64.4,56.4 66.9,59.6 69.5,63.0 72.1,66.5 74.6,70.1 77.2,73.5 79.8,76.9 82.4,80.2 84.9,83.3 87.5,86.2 90.1,89.0 92.7,91.7 95.2,94.1 97.8,96.5 100.4,98.6 103.0,100.6 105.5,102.5 108.1,104.3 110.7,105.9 113.3,107.5 115.8,108.9 118.4,110.2 121.0,111.5 123.6,112.6 126.1,113.7 128.7,114.7 131.3,115.6 133.9,116.5 136.4,117.3 139.0,118.1 141.6,118.8 144.2,119.5 146.7,120.1 149.3,120.7 151.9,121.2 154.5,121.7 157.0,122.2 159.6,122.6 162.2,123.0 164.7,123.4 167.3,123.8 169.9,124.1 172.5,124.4 175.0,124.7 177.6,125.0 180.2,125.3 182.8,125.5 185.3,125.8 187.9,126.0 190.5,126.2 193.1,126.4 195.6,126.6 198.2,126.7 200.8,126.9 203.4,127.1 205.9,127.2 208.5,127.3 211.1,127.5 213.7,127.6 216.2,127.7 218.8,127.8 221.4,127.9 224.0,128.0 226.5,128.1 229.1,128.2 231.7,128.3 234.3,128.4 236.8,128.4 239.4,128.5 242.0,128.6 244.6,128.6 247.1,128.7 249.7,128.8 252.3,128.8 254.9,128.9 257.4,128.9 260.0,129.0"/><line x1="22.0" y1="130.0" x2="268.0" y2="130.0" stroke="#5b6475" stroke-width="1.5" /><line x1="55.2" y1="130.0" x2="55.2" y2="42.0" stroke="#1f4e8c" stroke-width="1.8" /><line x1="74.2" y1="130.0" x2="74.2" y2="24.0" stroke="#1d6b3a" stroke-width="1.8" /><line x1="88.6" y1="130.0" x2="88.6" y2="42.0" stroke="#9b1c1c" stroke-width="1.8" /><text x="50.2" y="48" fill="#1f4e8c" text-anchor="end" font-size="13" font-weight="700">mode</text><text x="74.2" y="16" fill="#1d6b3a" text-anchor="middle" font-size="13" font-weight="700">median</text><text x="93.6" y="48" fill="#9b1c1c" text-anchor="start" font-size="13" font-weight="700">mean</text><polyline fill="#f7f8fa" stroke="#5b6475" stroke-width="2.4"  points="305.0,129.1 307.9,128.9 310.8,128.6 313.7,128.3 316.6,127.9 319.6,127.4 322.5,126.9 325.4,126.2 328.3,125.4 331.2,124.5 334.1,123.5 337.0,122.3 339.9,121.0 342.8,119.4 345.8,117.7 348.7,115.8 351.6,113.7 354.5,111.4 357.4,108.9 360.3,106.2 363.2,103.3 366.1,100.2 369.1,96.9 372.0,93.5 374.9,90.0 377.8,86.4 380.7,82.7 383.6,79.0 386.5,75.4 389.4,71.8 392.3,68.3 395.3,65.0 398.2,62.0 401.1,59.2 404.0,56.7 406.9,54.5 409.8,52.8 412.7,51.4 415.6,50.5 418.5,50.1 421.5,50.1 424.4,50.5 427.3,51.4 430.2,52.8 433.1,54.5 436.0,56.7 438.9,59.2 441.8,62.0 444.7,65.0 447.7,68.3 450.6,71.8 453.5,75.4 456.4,79.0 459.3,82.7 462.2,86.4 465.1,90.0 468.0,93.5 470.9,96.9 473.9,100.2 476.8,103.3 479.7,106.2 482.6,108.9 485.5,111.4 488.4,113.7 491.3,115.8 494.2,117.7 497.2,119.4 500.1,121.0 503.0,122.3 505.9,123.5 508.8,124.5 511.7,125.4 514.6,126.2 517.5,126.9 520.4,127.4 523.4,127.9 526.3,128.3 529.2,128.6 532.1,128.9 535.0,129.1"/><line x1="297.0" y1="130.0" x2="543.0" y2="130.0" stroke="#5b6475" stroke-width="1.5" /><line x1="420.0" y1="130.0" x2="420.0" y2="32.0" stroke="#5b6475" stroke-width="1.8" stroke-dasharray="5 4"/><text x="420" y="24" fill="#5b6475" text-anchor="middle" font-size="13" font-weight="700">mean = median = mode</text><polyline fill="#fff4e6" stroke="#7a3e00" stroke-width="2.4"  points="809.1,130.0 806.5,127.6 804.0,117.0 801.4,101.3 798.8,85.4 796.2,72.1 793.7,62.2 791.1,55.5 788.5,51.6 785.9,50.0 783.4,50.1 780.8,51.4 778.2,53.6 775.6,56.4 773.1,59.6 770.5,63.0 767.9,66.5 765.4,70.1 762.8,73.5 760.2,76.9 757.6,80.2 755.1,83.3 752.5,86.2 749.9,89.0 747.3,91.7 744.8,94.1 742.2,96.5 739.6,98.6 737.0,100.6 734.5,102.5 731.9,104.3 729.3,105.9 726.7,107.5 724.2,108.9 721.6,110.2 719.0,111.5 716.4,112.6 713.9,113.7 711.3,114.7 708.7,115.6 706.1,116.5 703.6,117.3 701.0,118.1 698.4,118.8 695.8,119.5 693.3,120.1 690.7,120.7 688.1,121.2 685.5,121.7 683.0,122.2 680.4,122.6 677.8,123.0 675.3,123.4 672.7,123.8 670.1,124.1 667.5,124.4 665.0,124.7 662.4,125.0 659.8,125.3 657.2,125.5 654.7,125.8 652.1,126.0 649.5,126.2 646.9,126.4 644.4,126.6 641.8,126.7 639.2,126.9 636.6,127.1 634.1,127.2 631.5,127.3 628.9,127.5 626.3,127.6 623.8,127.7 621.2,127.8 618.6,127.9 616.0,128.0 613.5,128.1 610.9,128.2 608.3,128.3 605.7,128.4 603.2,128.4 600.6,128.5 598.0,128.6 595.4,128.6 592.9,128.7 590.3,128.8 587.7,128.8 585.1,128.9 582.6,128.9 580.0,129.0"/><line x1="572.0" y1="130.0" x2="818.0" y2="130.0" stroke="#5b6475" stroke-width="1.5" /><line x1="784.8" y1="130.0" x2="784.8" y2="42.0" stroke="#1f4e8c" stroke-width="1.8" /><line x1="765.8" y1="130.0" x2="765.8" y2="24.0" stroke="#1d6b3a" stroke-width="1.8" /><line x1="751.4" y1="130.0" x2="751.4" y2="42.0" stroke="#9b1c1c" stroke-width="1.8" /><text x="789.8" y="48" fill="#1f4e8c" text-anchor="start" font-size="13" font-weight="700">mode</text><text x="765.8" y="16" fill="#1d6b3a" text-anchor="middle" font-size="13" font-weight="700">median</text><text x="746.4" y="48" fill="#9b1c1c" text-anchor="end" font-size="13" font-weight="700">mean</text><text x="145" y="152" fill="#1f4e8c" text-anchor="middle" font-size="14" font-weight="700">Right (positive) skew</text><text x="145" y="171" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">mode &lt; median &lt; mean</text><text x="420" y="152" fill="#5b6475" text-anchor="middle" font-size="14" font-weight="700">Symmetrical</text><text x="420" y="171" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">all equal</text><text x="695" y="152" fill="#7a3e00" text-anchor="middle" font-size="14" font-weight="700">Left (negative) skew</text><text x="695" y="171" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">mean &lt; median &lt; mode</text></svg><figcaption>The skew is named after the side of the long tail. The mean is pulled furthest towards the tail.</figcaption></figure>
+<p>Why transform: reduce skewness, reduce the influence of extreme values, stabilize variance, suit statistical and ML models.</p>
+<div class="tw"><table class="wide">
+<tr><th>Skew</th><th>Method 1</th><th>Method 2</th><th>Method 3</th></tr>
+<tr><td><b>Right (positive)</b></td><td>log(x) or ln(x)</td><td>√x</td><td>1/x</td></tr>
+<tr><td><b>Left (negative)</b></td><td>x²</td><td>x³</td><td>Reflection + log: log(max(x) + 1 − x)</td></tr>
+</table></div>
+<ul>
+<li><b>Log</b>: best for strong right skew; compresses large values more than small ones. Incomes 20, …, 40, 500 → ln = 3.00, …, 3.69, 6.21.</li>
+<li><b>Zeros</b> in the data: use <b>log1p</b> = log(1 + x), because log(0) is undefined. <b>Negative values</b>: use e.g. <b>Yeo-Johnson</b>.</li>
+<li><b>Power transformation</b>: x → x<sup>λ</sup>. <b>Box-Cox</b> estimates λ from the data (typically by maximum likelihood) instead of choosing by hand:</li>
+</ul>
+<div class="eq">x<sup>(λ)</sup> = <span class="frac"><span>x<sup>λ</sup> − 1</span><span>λ</span></span> if λ ≠ 0 &emsp;&emsp; x<sup>(λ)</sup> = ln(x) if λ = 0 &emsp;&emsp; (needs x &gt; 0)</div>
+<div class="ex"><span class="lbl">Example: Box-Cox of x = 9</span>λ = 0.5: (3 − 1)/0.5 = <b>4</b>. &emsp;λ = 0: ln 9 = <b>2.197</b>. &emsp;λ = 2: (81 − 1)/2 = <b>40</b>.</div>
+<div class="box trap"><span class="lbl">Common mistakes</span>
+Z-scores do <b>not</b> remove skew: right-skewed data stays right-skewed. Log and power transformations reduce skew but do <b>not guarantee</b> a normal distribution.</div>
+
+<h2><span class="num">7</span>Kurtosis</h2>
+<div class="row2"><div>
+<p>Peakedness relative to a Gaussian (normal) shape: how much data is in the <b>tails</b> (extreme values).</p>
+<div class="eq">Kurtosis = <span class="frac"><span>1</span><span>n</span></span> Σ ( <span class="frac"><span>x − x̄</span><span>SD</span></span> )<sup>4</sup></div>
+<div class="tw"><table class="wide">
+<tr><th>Type</th><th>Value</th><th>Tails / extreme values</th></tr>
+<tr><td><b>Mesokurtic</b></td><td>= 3</td><td>Moderate, like normal</td></tr>
+<tr><td><b>Leptokurtic</b></td><td>&gt; 3</td><td>Heavier; more likely</td></tr>
+<tr><td><b>Platykurtic</b></td><td>&lt; 3</td><td>Lighter; less likely</td></tr>
+</table></div>
+</div>
+<figure><svg viewBox="0 0 420 170" role="img" aria-label="Leptokurtic, mesokurtic and platykurtic curves"><polyline fill="none" stroke="#9b1c1c" stroke-width="2.4"  points="18.0,159.5 20.4,159.5 22.8,159.4 25.2,159.4 27.6,159.4 30.0,159.3 32.4,159.3 34.8,159.2 37.2,159.2 39.6,159.1 42.0,159.0 44.4,159.0 46.8,158.9 49.2,158.8 51.6,158.7 54.0,158.6 56.4,158.5 58.8,158.4 61.2,158.3 63.6,158.2 66.0,158.0 68.4,157.9 70.8,157.7 73.2,157.6 75.6,157.4 78.0,157.2 80.4,157.0 82.8,156.7 85.2,156.5 87.6,156.3 90.0,156.0 92.4,155.7 94.8,155.4 97.2,155.0 99.6,154.7 102.0,154.3 104.4,153.9 106.8,153.4 109.2,152.9 111.6,152.4 114.0,151.9 116.4,151.3 118.8,150.6 121.2,149.9 123.6,149.2 126.0,148.4 128.4,147.5 130.8,146.6 133.2,145.7 135.6,144.6 138.0,143.5 140.4,142.3 142.8,141.0 145.2,139.6 147.6,138.1 150.0,136.5 152.4,134.7 154.8,132.9 157.2,130.9 159.6,128.8 162.0,126.5 164.4,124.0 166.8,121.4 169.2,118.6 171.6,115.5 174.0,112.3 176.4,108.8 178.8,105.0 181.2,101.0 183.6,96.7 186.0,92.0 188.4,87.0 190.8,81.7 193.2,75.9 195.6,69.8 198.0,63.2 200.4,56.1 202.8,48.5 205.2,40.3 207.6,31.5 210.0,22.1 212.4,31.5 214.8,40.3 217.2,48.5 219.6,56.1 222.0,63.2 224.4,69.8 226.8,75.9 229.2,81.7 231.6,87.0 234.0,92.0 236.4,96.7 238.8,101.0 241.2,105.0 243.6,108.8 246.0,112.3 248.4,115.5 250.8,118.6 253.2,121.4 255.6,124.0 258.0,126.5 260.4,128.8 262.8,130.9 265.2,132.9 267.6,134.7 270.0,136.5 272.4,138.1 274.8,139.6 277.2,141.0 279.6,142.3 282.0,143.5 284.4,144.6 286.8,145.7 289.2,146.6 291.6,147.5 294.0,148.4 296.4,149.2 298.8,149.9 301.2,150.6 303.6,151.3 306.0,151.9 308.4,152.4 310.8,152.9 313.2,153.4 315.6,153.9 318.0,154.3 320.4,154.7 322.8,155.0 325.2,155.4 327.6,155.7 330.0,156.0 332.4,156.3 334.8,156.5 337.2,156.7 339.6,157.0 342.0,157.2 344.4,157.4 346.8,157.6 349.2,157.7 351.6,157.9 354.0,158.0 356.4,158.2 358.8,158.3 361.2,158.4 363.6,158.5 366.0,158.6 368.4,158.7 370.8,158.8 373.2,158.9 375.6,159.0 378.0,159.0 380.4,159.1 382.8,159.2 385.2,159.2 387.6,159.3 390.0,159.3 392.4,159.4 394.8,159.4 397.2,159.4 399.6,159.5 402.0,159.5"/><polyline fill="none" stroke="#1b2230" stroke-width="2.4" stroke-dasharray="7 4" points="18.0,160.0 20.4,160.0 22.8,160.0 25.2,160.0 27.6,159.9 30.0,159.9 32.4,159.9 34.8,159.9 37.2,159.9 39.6,159.9 42.0,159.8 44.4,159.8 46.8,159.8 49.2,159.7 51.6,159.7 54.0,159.6 56.4,159.5 58.8,159.5 61.2,159.4 63.6,159.3 66.0,159.1 68.4,159.0 70.8,158.8 73.2,158.7 75.6,158.5 78.0,158.2 80.4,158.0 82.8,157.7 85.2,157.4 87.6,157.0 90.0,156.6 92.4,156.1 94.8,155.6 97.2,155.1 99.6,154.5 102.0,153.8 104.4,153.1 106.8,152.3 109.2,151.4 111.6,150.5 114.0,149.5 116.4,148.4 118.8,147.2 121.2,145.9 123.6,144.6 126.0,143.2 128.4,141.7 130.8,140.1 133.2,138.4 135.6,136.6 138.0,134.7 140.4,132.8 142.8,130.8 145.2,128.7 147.6,126.6 150.0,124.4 152.4,122.1 154.8,119.8 157.2,117.5 159.6,115.2 162.0,112.8 164.4,110.5 166.8,108.1 169.2,105.8 171.6,103.5 174.0,101.3 176.4,99.1 178.8,97.0 181.2,95.0 183.6,93.1 186.0,91.3 188.4,89.7 190.8,88.2 193.2,86.8 195.6,85.6 198.0,84.6 200.4,83.7 202.8,83.1 205.2,82.6 207.6,82.3 210.0,82.2 212.4,82.3 214.8,82.6 217.2,83.1 219.6,83.7 222.0,84.6 224.4,85.6 226.8,86.8 229.2,88.2 231.6,89.7 234.0,91.3 236.4,93.1 238.8,95.0 241.2,97.0 243.6,99.1 246.0,101.3 248.4,103.5 250.8,105.8 253.2,108.1 255.6,110.5 258.0,112.8 260.4,115.2 262.8,117.5 265.2,119.8 267.6,122.1 270.0,124.4 272.4,126.6 274.8,128.7 277.2,130.8 279.6,132.8 282.0,134.7 284.4,136.6 286.8,138.4 289.2,140.1 291.6,141.7 294.0,143.2 296.4,144.6 298.8,145.9 301.2,147.2 303.6,148.4 306.0,149.5 308.4,150.5 310.8,151.4 313.2,152.3 315.6,153.1 318.0,153.8 320.4,154.5 322.8,155.1 325.2,155.6 327.6,156.1 330.0,156.6 332.4,157.0 334.8,157.4 337.2,157.7 339.6,158.0 342.0,158.2 344.4,158.5 346.8,158.7 349.2,158.8 351.6,159.0 354.0,159.1 356.4,159.3 358.8,159.4 361.2,159.5 363.6,159.5 366.0,159.6 368.4,159.7 370.8,159.7 373.2,159.8 375.6,159.8 378.0,159.8 380.4,159.9 382.8,159.9 385.2,159.9 387.6,159.9 390.0,159.9 392.4,159.9 394.8,160.0 397.2,160.0 399.6,160.0 402.0,160.0"/><polyline fill="none" stroke="#1d6b3a" stroke-width="2.4"  points="18.0,160.0 20.4,160.0 22.8,160.0 25.2,160.0 27.6,160.0 30.0,160.0 32.4,160.0 34.8,160.0 37.2,160.0 39.6,160.0 42.0,160.0 44.4,160.0 46.8,160.0 49.2,160.0 51.6,160.0 54.0,160.0 56.4,160.0 58.8,160.0 61.2,160.0 63.6,160.0 66.0,160.0 68.4,160.0 70.8,160.0 73.2,160.0 75.6,160.0 78.0,160.0 80.4,160.0 82.8,160.0 85.2,160.0 87.6,160.0 90.0,160.0 92.4,160.0 94.8,160.0 97.2,160.0 99.6,160.0 102.0,160.0 104.4,160.0 106.8,160.0 109.2,160.0 111.6,160.0 114.0,160.0 116.4,146.2 118.8,140.6 121.2,136.4 123.6,132.9 126.0,130.0 128.4,127.3 130.8,124.9 133.2,122.8 135.6,120.8 138.0,118.9 140.4,117.2 142.8,115.7 145.2,114.2 147.6,112.8 150.0,111.5 152.4,110.3 154.8,109.2 157.2,108.2 159.6,107.2 162.0,106.2 164.4,105.4 166.8,104.6 169.2,103.8 171.6,103.1 174.0,102.5 176.4,101.9 178.8,101.3 181.2,100.8 183.6,100.3 186.0,99.9 188.4,99.5 190.8,99.2 193.2,98.9 195.6,98.6 198.0,98.4 200.4,98.2 202.8,98.1 205.2,98.0 207.6,97.9 210.0,97.9 212.4,97.9 214.8,98.0 217.2,98.1 219.6,98.2 222.0,98.4 224.4,98.6 226.8,98.9 229.2,99.2 231.6,99.5 234.0,99.9 236.4,100.3 238.8,100.8 241.2,101.3 243.6,101.9 246.0,102.5 248.4,103.1 250.8,103.8 253.2,104.6 255.6,105.4 258.0,106.2 260.4,107.2 262.8,108.2 265.2,109.2 267.6,110.3 270.0,111.5 272.4,112.8 274.8,114.2 277.2,115.7 279.6,117.2 282.0,118.9 284.4,120.8 286.8,122.8 289.2,124.9 291.6,127.3 294.0,130.0 296.4,132.9 298.8,136.4 301.2,140.6 303.6,146.2 306.0,160.0 308.4,160.0 310.8,160.0 313.2,160.0 315.6,160.0 318.0,160.0 320.4,160.0 322.8,160.0 325.2,160.0 327.6,160.0 330.0,160.0 332.4,160.0 334.8,160.0 337.2,160.0 339.6,160.0 342.0,160.0 344.4,160.0 346.8,160.0 349.2,160.0 351.6,160.0 354.0,160.0 356.4,160.0 358.8,160.0 361.2,160.0 363.6,160.0 366.0,160.0 368.4,160.0 370.8,160.0 373.2,160.0 375.6,160.0 378.0,160.0 380.4,160.0 382.8,160.0 385.2,160.0 387.6,160.0 390.0,160.0 392.4,160.0 394.8,160.0 397.2,160.0 399.6,160.0 402.0,160.0"/><line x1="10.0" y1="160.0" x2="410.0" y2="160.0" stroke="#5b6475" stroke-width="1.5" /><text x="232" y="38" fill="#9b1c1c" text-anchor="start" font-size="14" font-weight="700">leptokurtic (&gt; 3)</text><text x="262" y="78" fill="#1b2230" text-anchor="start" font-size="14" font-weight="700">mesokurtic (= 3)</text><text x="300" y="118" fill="#1d6b3a" text-anchor="start" font-size="14" font-weight="700">platykurtic (&lt; 3)</text><text x="66" y="140" fill="#9b1c1c" text-anchor="middle" font-size="13" font-weight="700">heavier tail</text><line x1="68.0" y1="144.0" x2="72.0" y2="155.0" stroke="#9b1c1c" stroke-width="1.5" /></svg><figcaption>Same mean and SD. The key difference is the tails.</figcaption></figure>
+</div>
+<div class="ex"><span class="lbl">Example: 2, 4, 6, 8, 10</span>
+x̄ = 6, SD = √<span class="sqrt">40/5</span> = 2.828. z = −1.414, −0.707, 0, 0.707, 1.414, so z<sup>4</sup> = 4, 0.25, 0, 0.25, 4 (sum 8.5).
+<div class="ans">Kurtosis = 8.5/5 = 1.7 &lt; 3: platykurtic.</div></div>
+<p><b>Skewness</b> = asymmetry (which side has the long tail). <b>Kurtosis</b> = tail heaviness. The normal reference value is 3, not 0.</p>
+
+<h2><span class="num">8</span>Categorical encoding</h2>
+<p>Most ML algorithms need numbers, so categories are converted while keeping their information.</p>
+<div class="tw"><table class="wide">
+<tr><th>Encoding</th><th>How</th><th>Use for</th><th>Example</th><th>Limitation</th></tr>
+<tr><td><b>One-hot</b></td><td>One 0/1 column per category</td><td><b>Nominal</b> (no order)</td><td>Sales, HR, Marketing: HR = (0, 1, 0)</td><td>Many columns: 1,000 cities → 1,000 features</td></tr>
+<tr><td><b>Label</b></td><td>A unique number per category</td><td>Avoid for nominal if the model reads order</td><td>HR 0, Marketing 1, Sales 2</td><td>Creates an artificial order</td></tr>
+<tr><td><b>Ordinal</b></td><td>Numbers follow the natural order</td><td><b>Ordinal</b> (real order)</td><td>Bachelor's 0 &lt; Master's 1 &lt; PhD 2</td><td>The order must be real</td></tr>
+</table></div>
+<p>One-hot advantages: no artificial order, suits nominal data, works with most ML algorithms.</p>
+
+<h2 style="break-before:page"><span class="num">9</span>Attribute types and discretization</h2>
+<p><b>Nominal</b>: unordered set (color, profession). <b>Ordinal</b>: ordered set (military or academic rank). <b>Numeric</b>: integers, real numbers.</p>
+<p><b>Discretization</b> converts continuous data into a finite number of intervals (bins). <b>Benefit</b>: simpler, easier to interpret. <b>Limitation</b>: information loss.</p>
+<div class="tw"><table class="wide">
+<tr><th>Method (k bins, n values)</th><th>Rule</th><th>Incomes 25, 32, 45, 67, 85, 120 (thousands), k = 3</th></tr>
+<tr><td><b>Equal-width</b></td><td>W = (max − min)/k</td><td>W = 95/3 = 31.67; cuts at 56.67 and 88.33: {25, 32, 45} {67, 85} {120}</td></tr>
+<tr><td><b>Equal-frequency</b></td><td>F = n/k values per bin</td><td>F = 2: Low {25, 32}, Medium {45, 67}, High {85, 120} (matches the slide's table)</td></tr>
+<tr><td><b>Domain-based</b></td><td>Boundaries from domain knowledge</td><td>Blood pressure: Low, Normal, High. Meaningful bins, but needs domain knowledge</td></tr>
+</table></div>
+
+<h2><span class="num">10</span>Quick self-test</h2>
+<ol>
+<li>Cov = 30, σ<sub>X</sub> = 5, σ<sub>Y</sub> = 10. Find r.</li>
+<li>ŷ = 11.5 − 1.5x and r² = 0.9375. Find r.</li>
+<li>Does PCA reduce rows or columns?</li>
+<li>Range −10 to 40: min-max of 25?</li>
+<li>Values −745, 38, 612: what is j, and what does 38 become?</li>
+<li>Mean 40, median 25, mode 22: which skew, and which transformations?</li>
+<li>A dataset has kurtosis 6.4. Type and meaning?</li>
+<li>City and Education (Bachelor's, Master's, PhD): which encodings?</li>
+</ol>
+<div class="ans">1) 0.60 &ensp;2) −0.9682 &ensp;3) columns &ensp;4) 35/50 = 0.7 &ensp;5) j = 3, 0.038 &ensp;6) right; log, √x, 1/x &ensp;7) leptokurtic: heavy tails, extreme values more likely &ensp;8) one-hot; ordinal</div>
+
+</main></body></html>

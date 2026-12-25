@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kendall Rank Correlation - Short Revision</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+/* ---------- short revision sheet: compact ---------- */
+html{font-size:14px}
+main{padding:28px 34px 60px}
+.cover{padding-bottom:8px;margin-bottom:12px;border-bottom-width:2px}
+.cover h1{font-size:1.6rem;margin:2px 0 4px}
+.cover .sub{font-size:.9rem}
+h2{font-size:1.2rem;margin:20px 0 6px;padding-bottom:3px}
+h2 .num{font-size:.85rem;padding:1px 5px;margin-right:8px;vertical-align:2px}
+h3{font-size:1rem;margin:12px 0 4px}
+p{margin:5px 0} ul,ol{margin:5px 0;padding-left:20px} li{margin:1px 0}
+.box{padding:7px 12px;margin:8px 0;border-radius:8px}
+.eq{margin:6px 0;padding:2px 0}
+.tw{margin:7px 0} table{font-size:.86rem;margin:7px 0} th,td{padding:3px 7px}
+figure{margin:8px 0} figcaption{font-size:.8rem;margin-top:3px}
+.ex{border:1px solid var(--q-line);border-left:4px solid #d98324;border-radius:8px;background:#fffaf3;padding:7px 12px;margin:8px 0;break-inside:avoid}
+.ex>.lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--q);margin-bottom:2px}
+.ex .ans{margin:5px 0 2px;padding:4px 10px}
+.row2{gap:12px} .row2>*>:first-child{margin-top:0}
+@media print{
+  @page{size:A4;margin:12mm 12mm 13mm}
+  html{font-size:12.5px} main{padding:0}
+  h2{break-before:auto;break-after:avoid;margin-top:16px}
+  h3,.lbl{break-after:avoid}
+  .eq,.tw,tr,li,figure,.ex{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
+@media(max-width:640px){main{padding:18px 14px 50px}.row2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="cover"><div class="course">Data Science · Short revision</div><h1>Kendall's Rank Correlation (τ)</h1><p class="sub">Lecture 14b · Categorical (ordinal) ↔ numerical</p></div>
+
+<h2><span class="num">1</span>What it is and when to use it</h2>
+<p><b>Kendall's τ</b> measures the strength and direction of association between two <b>ranked</b> variables. It is calculated from the balance of concordant and discordant pairs, and shows how consistently the two rankings align.</p>
+<ul>
+<li><b>Nonparametric</b>: unlike Pearson's, it does not assume linearity.</li>
+<li>It compares the <b>order</b> of values, not their magnitudes, over <b>all possible pairs</b> of observations.</li>
+</ul>
+<div class="tw"><table class="wide">
+<tr><th>Data</th><th>Suitable?</th><th>What to do</th></tr>
+<tr><td>Two numerical attributes</td><td><b>Yes</b></td><td>Compare their rankings instead of the raw values</td></tr>
+<tr><td>Ordinal categorical + numerical</td><td><b>Yes</b></td><td>Give ranks to the categories: Low = 1, Medium = 2, High = 3</td></tr>
+<tr><td>Nominal categories (colours, names)</td><td><b>No</b></td><td>No order. Only if first turned into <b>meaningful</b> ranks; arbitrary codes do not count</td></tr>
+</table></div>
+
+<h2><span class="num">2</span>Concordant and discordant pairs</h2>
+<div class="row2"><div>
+<div class="tw"><table class="wide">
+<tr><th>Pair</th><th>X and Y move</th><th>(X<sub>i</sub> − X<sub>j</sub>)(Y<sub>i</sub> − Y<sub>j</sub>)</th></tr>
+<tr><td><b>Concordant (C)</b></td><td>Same direction</td><td>&gt; 0</td></tr>
+<tr><td><b>Discordant (D)</b></td><td>Opposite directions</td><td>&lt; 0</td></tr>
+<tr><td><b>Tie</b></td><td>X or Y is equal</td><td>= 0 (not C, not D)</td></tr>
+</table></div>
+<p>Both <b>decreasing</b> is also the same direction, so it is concordant.</p>
+</div>
+<figure><svg viewBox="0 0 420 148" role="img" aria-label="A concordant pair slopes up, a discordant pair slopes down"><rect x="20" y="26" width="170" height="96" rx="4" fill="#f7f8fa" stroke="#c9d0db"/><line x1="65" y1="100" x2="145" y2="45" stroke="#1d6b3a" stroke-width="3"/><circle cx="65" cy="100" r="6" fill="#1d6b3a"/><circle cx="145" cy="45" r="6" fill="#1d6b3a"/><text x="48" y="105" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="700">i</text><text x="163" y="50" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="700">j</text><text x="105" y="17" fill="#1d6b3a" text-anchor="middle" font-size="14" font-weight="700">Concordant (C)</text><text x="105" y="141" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">(10, 20) → (15, 30)</text><rect x="230" y="26" width="170" height="96" rx="4" fill="#f7f8fa" stroke="#c9d0db"/><line x1="275" y1="45" x2="355" y2="100" stroke="#9b1c1c" stroke-width="3"/><circle cx="275" cy="45" r="6" fill="#9b1c1c"/><circle cx="355" cy="100" r="6" fill="#9b1c1c"/><text x="258" y="50" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="700">i</text><text x="373" y="105" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="700">j</text><text x="315" y="17" fill="#9b1c1c" text-anchor="middle" font-size="14" font-weight="700">Discordant (D)</text><text x="315" y="141" fill="#1b2230" text-anchor="middle" font-size="13" font-weight="400">(10, 30) → (15, 20)</text></svg></figure>
+</div>
+
+<h2><span class="num">3</span>τ without ties</h2>
+<div class="eq">τ = <span class="frac"><span>C − D</span><span>n(n − 1) / 2</span></span> = <span class="frac"><span>C − D</span><span>C + D</span></span> &emsp;&emsp; number of pairs = <span class="frac"><span>n(n − 1)</span><span>2</span></span> = C + D</div>
+<p>C, D = number of concordant and discordant pairs (pairs that agree and disagree); n = number of observations.</p>
+<div class="tw"><table class="wide">
+<tr><th>τ</th><td class="c">−1</td><td class="c">−1 to −0.5</td><td class="c">around 0</td><td class="c">+0.5 to +1</td><td class="c">+1</td></tr>
+<tr><th>Meaning</th><td class="c">Perfect negative</td><td class="c">Negative</td><td class="c">Little or no rank association</td><td class="c">Positive</td><td class="c">Perfect positive</td></tr>
+</table></div>
+<div class="box recipe"><span class="lbl">Steps</span><ol>
+<li>Turn the ordinal categories into ranks (X) and <b>sort by X</b>.</li>
+<li>Compare each row with <b>every</b> row after it: Y goes up → C, Y goes down → D.</li>
+<li>Check that C + D = n(n − 1)/2, then calculate τ and interpret it.</li></ol></div>
+<div class="ex"><span class="lbl">Example: education level and salary</span>
+High School 30, Bachelor 45, Master 40, MPhil 60, PhD 75 ($000). Ranks X = 1, 2, 3, 4, 5. Pairs = 5 × 4/2 = 10.
+<div class="tw"><table class="wide"><tr><th>(X, Y)</th><th class="c">B (2, 45)</th><th class="c">C (3, 40)</th><th class="c">D (4, 60)</th><th class="c">E (5, 75)</th></tr><tr><th>A (1, 30)</th><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td></tr><tr><th>B (2, 45)</th><td></td><td class="c" style="background:#fdeeee;color:#9b1c1c;font-weight:700">D</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td></tr><tr><th>C (3, 40)</th><td></td><td></td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td></tr><tr><th>D (4, 60)</th><td></td><td></td><td></td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td></tr></table></div>
+Only B–C is discordant (X: 2 → 3 up, Y: 45 → 40 down). C = 9, D = 1; check 9 + 1 = 10.
+<div class="ans">τ = (9 − 1)/(9 + 1) = 8/10 = 0.8: strong positive rank association between education level and salary.</div></div>
+
+<h2><span class="num">4</span>τ<sub>b</sub> with ties</h2>
+<div class="eq">τ<sub>b</sub> = <span class="frac"><span>C − D</span><span>√<span class="sqrt">(C + D + T<sub>x</sub>)(C + D + T<sub>y</sub>)</span></span></span></div>
+<p><b>T<sub>x</sub></b> = pairs tied <b>only</b> in X; <b>T<sub>y</sub></b> = pairs tied <b>only</b> in Y. Tied in both: goes into neither.</p>
+<div class="ex"><span class="lbl">Example: income level (Low = 1, Medium = 2, High = 3) and spending, 6 customers</span>
+<div class="tw"><table class="wide"><tr><th>(X, Y)</th><th class="c">B (1, 40)</th><th class="c">C (2, 40)</th><th class="c">D (2, 30)</th><th class="c">E (3, 60)</th><th class="c">F (3, 60)</th></tr><tr><th>A (1, 20)</th><td class="c" style="background:#fff4c2;font-weight:700">T<sub>x</sub></td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td></tr><tr><th>B (1, 40)</th><td></td><td class="c" style="background:#f3eefb;font-weight:700">T<sub>y</sub></td><td class="c" style="background:#fdeeee;color:#9b1c1c;font-weight:700">D</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td></tr><tr><th>C (2, 40)</th><td></td><td></td><td class="c" style="background:#fff4c2;font-weight:700">T<sub>x</sub></td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td></tr><tr><th>D (2, 30)</th><td></td><td></td><td></td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td><td class="c" style="background:#eaf6ee;color:#1d6b3a">C</td></tr><tr><th>E (3, 60)</th><td></td><td></td><td></td><td></td><td class="c" style="color:#5b6475">both</td></tr></table></div>
+C = 10, D = 1, T<sub>x</sub> = 2, T<sub>y</sub> = 1, tied in both = 1 (left out). Check: 10 + 1 + 2 + 1 + 1 = 15 = 6 × 5/2.
+<div class="ans">τ<sub>b</sub> = (10 − 1)/√<span class="sqrt">13 × 12</span> = 9/12.490 = 0.721: positive association.</div></div>
+<div class="box trap"><span class="lbl">Common mistakes</span><ul>
+<li>Comparing only neighbouring rows; dividing by n; ranking categories alphabetically instead of by their real order.</li>
+<li>Counting tied <b>values</b> instead of tied <b>pairs</b>: three equal X values make 3 pairs.</li></ul></div>
+
+<h2><span class="num">5</span>Strengths and weaknesses</h2>
+<div class="tw"><table class="wide">
+<tr><th>Strengths</th><th>Weaknesses</th></tr>
+<tr><td>Works with ordinal or ranked data; easy to interpret; useful for small datasets</td><td>Computationally more demanding: n = 1000 needs 499,500 pairs</td></tr>
+<tr><td>Captures <b>monotonic</b> relationships, straight or curved</td><td>Uses only ordering information</td></tr>
+<tr><td>Less affected by extreme values (PhD salary 75 → 750: τ is still 0.8)</td><td>Ties need special treatment (τ<sub>b</sub>); association, <b>not causation</b></td></tr>
+</table></div>
+
+<h2><span class="num">6</span>Which method? (feature engineering tree)</h2>
+<figure><svg viewBox="0 0 840 172" role="img" aria-label="Tree for choosing a method from input and output type"><line x1="420" y1="28" x2="215" y2="48" stroke="#5b6475" stroke-width="1.5"/><line x1="420" y1="28" x2="625" y2="48" stroke="#5b6475" stroke-width="1.5"/><line x1="215" y1="74" x2="105" y2="94" stroke="#5b6475" stroke-width="1.5"/><line x1="215" y1="74" x2="325" y2="94" stroke="#5b6475" stroke-width="1.5"/><line x1="625" y1="74" x2="515" y2="94" stroke="#5b6475" stroke-width="1.5"/><line x1="625" y1="74" x2="735" y2="94" stroke="#5b6475" stroke-width="1.5"/><line x1="105" y1="120" x2="62" y2="142" stroke="#5b6475" stroke-width="1.5"/><line x1="105" y1="120" x2="178" y2="142" stroke="#5b6475" stroke-width="1.5"/><line x1="325" y1="120" x2="325" y2="142" stroke="#5b6475" stroke-width="1.5"/><line x1="325" y1="120" x2="500" y2="142" stroke="#5b6475" stroke-width="1.5"/><line x1="515" y1="120" x2="345" y2="142" stroke="#5b6475" stroke-width="1.5"/><line x1="515" y1="120" x2="515" y2="142" stroke="#5b6475" stroke-width="1.5"/><line x1="735" y1="120" x2="655" y2="142" stroke="#5b6475" stroke-width="1.5"/><line x1="735" y1="120" x2="775" y2="142" stroke="#5b6475" stroke-width="1.5"/><rect x="345.0" y="2" width="150" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="420" y="20" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Input variable</text><rect x="130.0" y="48" width="170" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="215" y="66" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Numerical input</text><rect x="540.0" y="48" width="170" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="625" y="66" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Categorical input</text><rect x="30.0" y="94" width="150" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="105" y="112" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Numerical output</text><rect x="250.0" y="94" width="150" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="325" y="112" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Categorical output</text><rect x="440.0" y="94" width="150" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="515" y="112" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Numerical output</text><rect x="660.0" y="94" width="150" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="735" y="112" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Categorical output</text><rect x="14.0" y="142" width="96" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="62" y="160" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Pearson's</text><rect x="126.0" y="142" width="104" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="178" y="160" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Spearman's</text><rect x="290.0" y="142" width="90" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="335" y="160" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">ANOVA</text><rect x="457.0" y="142" width="100" height="26" rx="4" fill="#fff4c2" stroke="#d98324"/><text x="507" y="160" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="700">Kendall's</text><rect x="605.0" y="142" width="100" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="655" y="160" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Chi-Squared</text><rect x="712.0" y="142" width="126" height="26" rx="4" fill="#e8eff9" stroke="#1f4e8c"/><text x="775" y="160" fill="#1b2230" text-anchor="middle" font-size="14" font-weight="400">Mutual Info.</text></svg></figure>
+<p><b>ANOVA or Kendall's?</b> Ordered categories → Kendall's. Nominal categories (blood group) → ANOVA (compares group means).</p>
+
+<h2><span class="num">7</span>Quick self-test</h2>
+<ol style="columns:2;column-gap:24px">
+<li>Is the pair (8, 50), (3, 41) concordant or discordant?</li>
+<li>n = 8, no ties, C = 21. Find D and τ.</li>
+<li>n = 6 and τ = −1. Find C and D.</li>
+<li>X = 1, 2, 3, 4 and Y = 1, 8, 27, 64. Find τ. Is it linear?</li>
+<li>Can you use τ for car colour and price?</li>
+<li>Job grade (Junior, Mid, Senior), salary: method?</li>
+</ol>
+<div class="ans">1) concordant &ensp;2) D = 7, τ = 14/28 = 0.5 &ensp;3) C = 0, D = 15 &ensp;4) τ = 1; no, but monotonic &ensp;5) no, nominal &ensp;6) Kendall's</div>
+
+</main></body></html>

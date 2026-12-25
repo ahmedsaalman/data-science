@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Cleaning - Short Revision</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+/* ---------- short revision sheet: compact ---------- */
+html{font-size:14px}
+main{padding:28px 34px 60px}
+.cover{padding-bottom:8px;margin-bottom:12px;border-bottom-width:2px}
+.cover h1{font-size:1.6rem;margin:2px 0 4px}
+.cover .sub{font-size:.9rem}
+h2{font-size:1.2rem;margin:20px 0 6px;padding-bottom:3px}
+h2 .num{font-size:.85rem;padding:1px 5px;margin-right:8px;vertical-align:2px}
+h3{font-size:1rem;margin:12px 0 4px}
+p{margin:5px 0} ul,ol{margin:5px 0;padding-left:20px} li{margin:1px 0}
+.box{padding:7px 12px;margin:8px 0;border-radius:8px}
+.eq{margin:6px 0;padding:2px 0}
+.tw{margin:7px 0} table{font-size:.86rem;margin:7px 0} th,td{padding:3px 7px}
+figure{margin:8px 0} figcaption{font-size:.8rem;margin-top:3px}
+.ex{border:1px solid var(--q-line);border-left:4px solid #d98324;border-radius:8px;background:#fffaf3;padding:7px 12px;margin:8px 0;break-inside:avoid}
+.ex>.lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--q);margin-bottom:2px}
+.ex .ans{margin:5px 0 2px;padding:4px 10px}
+.row2{gap:12px} .row2>*>:first-child{margin-top:0}
+@media print{
+  @page{size:A4;margin:12mm 12mm 13mm}
+  html{font-size:12.5px} main{padding:0}
+  h2{break-before:auto;break-after:avoid;margin-top:16px}
+  h3,.lbl{break-after:avoid}
+  .eq,.tw,tr,li,figure,.ex{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
+@media(max-width:640px){main{padding:18px 14px 50px}.row2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="cover"><div class="course">Data Science · Short revision</div><h1>Data Cleaning</h1><p class="sub">Lecture 7</p></div>
+
+<h2><span class="num">1</span>Why preprocess, and the five steps</h2>
+<p><b>Raw data may contain</b> inconsistent formats, missing or incomplete values, errors, noise and outliers. <b>Advantages of preprocessing:</b> better accuracy and reliability; consistency (no duplicates, same formats); readability and interpretability; model performance.</p>
+<div class="tw"><table class="wide"><tr><th>Step</th><th>Purpose</th><th>Techniques</th></tr>
+<tr><td><b>1. Cleaning</b></td><td>Remove errors and inconsistencies</td><td>Missing values, outliers (Z-score, IQR), smoothing noise, removing duplicates</td></tr>
+<tr><td><b>2. Integration</b></td><td>Combine many sources into one dataset</td><td>Resolve differences in formats, naming and values</td></tr>
+<tr><td><b>3.&nbsp;Transformation</b></td><td>Change data into a suitable form</td><td>Normalization (scale to a range), feature/type conversion, aggregation (summarize at a higher level), feature construction (new features from old)</td></tr>
+<tr><td><b>4. Reduction</b></td><td>Less data, similar results</td><td>Aggregation (summary values), feature elimination (drop irrelevant or redundant ones), clustering (groups), sampling (representative subset)</td></tr>
+<tr><td><b>5. Discretization</b></td><td>Continuous numbers → intervals or categories</td><td>Binning (set intervals), clustering (group similar values), decision tree based methods (decision boundaries)</td></tr></table></div>
+
+<h2><span class="num">2</span>Missing values</h2>
+<div class="tw"><table class="wide"><tr><th>Approach</th><th>What you do</th><th>Use when</th></tr>
+<tr><td><b>Manual entry</b></td><td>Enter it using available information</td><td>The true value can be looked up</td></tr>
+<tr><td><b>Mean / median / mode</b></td><td>Fill with the center of the column</td><td>Few gaps (choose with the table below)</td></tr>
+<tr><td><b>Class-based mean / median / mode</b></td><td>Fill with the center of the same class or group</td><td>Groups differ a lot (CS mean 82, EE mean 60)</td></tr>
+<tr><td><b>Global constant</b></td><td>Fill with 0 or "Unknown"</td><td>You only want to mark the gap</td></tr>
+<tr><td><b>Most probable value</b></td><td>Predict it: regression, decision tree, other ML models</td><td>Other attributes can predict it</td></tr>
+<tr><td><b>Ignore the tuple (row)</b></td><td>Remove the record</td><td>Too much of the row is missing. Few gaps: keep and fill</td></tr></table></div>
+<div class="tw"><table class="wide"><tr><th>Numerical, fairly symmetric, no outliers</th><th>Numerical, skewed or with outliers</th><th>Categorical</th></tr>
+<tr><td class="hl">Mean</td><td class="hl">Median</td><td class="hl">Mode</td></tr></table></div>
+<div class="ex"><span class="lbl">Example: missing salary (slide 13)</span>30,000, 35,000, 35,000, 40,000, ?, 45,000, 500,000. Known values: n = 6.<br>
+Mean = 685,000/6 ≈ 114,167. &nbsp; Median = (35,000 + 40,000)/2 = 37,500. &nbsp; Mode = 35,000.
+<div class="ans">500,000 is an outlier, so fill with the median: 37,500.</div></div>
+<div class="box trap"><span class="lbl">Slide check</span>Slide 13 gives the median as 40,000. For six known values it is the average of the 3rd and 4th: 37,500. The choice (median) is still right.</div>
+
+<h2><span class="num">3</span>Noise and binning</h2>
+<p><b>Noise</b> = random error or unwanted variation in data values. Smooth it with <b>binning, clustering or regression</b>. Binning: <b>sort</b> → divide into bins → replace the values in each bin.</p>
+<div class="tw"><table class="wide"><tr><th></th><th>Equal-width (distance)</th><th>Equal-depth (frequency)</th></tr>
+<tr><td><b>Each bin has</b></td><td>The same width</td><td>About the same number of values</td></tr>
+<tr><td><b>Formula</b></td><td><span class="m">W = (max − min) / k</span></td><td><span class="m">F = n / k</span></td></tr>
+<tr><td><b>Slide example, k = 3</b></td><td>2, 10, 17, 18, 19, 20, 22, 25, <b>32</b><br>W = (32 − 2)/3 = 10; edges 2, 12, 22, 32<br>[2, 10] [17, 18, 19, 20] [22, 25, 32]</td><td>2, 10, 17, 18, 19, 20, 22, 25, <b>28</b><br>F = 9/3 = 3 values per bin<br>[2, 10, 17] [18, 19, 20] [22, 25, 28]</td></tr>
+<tr><td><b>Weakness</b></td><td><b>Skewed data.</b> 10, 11, …, 17, 100: W = 30, so the bins hold 8, 0 and 1 values</td><td><b>Categorical data.</b> No natural order, and one category can be split (CS, CS, CS | CS, EE, EE | IT, IT, SE)</td></tr></table></div>
+<p>k = number of bins, n = number of values. A value exactly on an edge goes to the higher bin (22 above).</p>
+<h3>Smoothing the bins</h3>
+<ul><li><b>Bin mean / bin median:</b> every value becomes the mean / median of its bin.</li><li><b>Bin boundaries:</b> every value becomes the nearest of the bin's min and max. On a tie the slide takes the lower one.</li></ul>
+<div class="ex"><span class="lbl">Example: smooth the equal-depth bins</span>
+<div class="tw"><table class="wide"><tr><th>Bin</th><th>By mean</th><th>By median</th><th>By boundaries</th><th>Check the middle value</th></tr>
+<tr><td>[2, 10, 17]</td><td>[9.67, 9.67, 9.67]</td><td>[10, 10, 10]</td><td class="hl">[2, 17, 17]</td><td>10 is 8 from 2 and 7 from 17 → 17</td></tr>
+<tr><td>[18, 19, 20]</td><td>[19, 19, 19]</td><td>[19, 19, 19]</td><td>[18, 18, 20]</td><td>tie → lower</td></tr>
+<tr><td>[22, 25, 28]</td><td>[25, 25, 25]</td><td>[25, 25, 25]</td><td>[22, 22, 28]</td><td>tie → lower</td></tr></table></div></div>
+<div class="box trap"><span class="lbl">Slide check</span>Slide 19 smooths bin 1 by boundaries to [2, 2, 17]. By its own rule (nearest boundary) 10 becomes 17. It also cuts the mean 29/3 to 9.6; rounded it is 9.67.</div>
+
+<h2><span class="num">4</span>Outliers: meaning, detection, decision</h2>
+<p>An <b>outlier</b> is a data point that differs significantly from the general pattern or trend of the dataset. Cause: natural variation, or a measurement or data entry error.</p>
+<ul><li><b>Univariate:</b> found with one variable (a salary of 500,000 among 30,000 to 45,000).</li><li><b>Multivariate:</b> found with several variables together (110 cm tall and 95 kg: each is possible alone, the pair is unusual).</li></ul>
+<p><b>Detect:</b> visual (box plot, scatter plot, histogram), statistical (Z-score, IQR), models (regression, clustering). Orange = outlier.</p>
+<figure><svg viewBox="0 0 760 138" role="img" aria-label="How an outlier looks in five kinds of plot"><path d="M8 6V96H134" fill="none" stroke="#7a8496" stroke-width="1.3"/><circle cx="20.0" cy="84.0" r="3.4" fill="#1f4e8c"/><circle cx="32.0" cy="74.0" r="3.4" fill="#1f4e8c"/><circle cx="43.0" cy="76.0" r="3.4" fill="#1f4e8c"/><circle cx="55.0" cy="63.0" r="3.4" fill="#1f4e8c"/><circle cx="66.0" cy="60.0" r="3.4" fill="#1f4e8c"/><circle cx="78.0" cy="48.0" r="3.4" fill="#1f4e8c"/><circle cx="90.0" cy="46.0" r="3.4" fill="#1f4e8c"/><circle cx="102.0" cy="34.0" r="3.4" fill="#1f4e8c"/><circle cx="114.0" cy="27.0" r="3.4" fill="#1f4e8c"/><circle cx="124.0" cy="20.0" r="3.4" fill="#1f4e8c"/><circle cx="110.0" cy="80.0" r="4.6" fill="#c2410c"/><text x="71.0" y="115.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">Scatter plot</text><text x="71.0" y="132.0" font-size="13" text-anchor="middle" fill="#1b2230">off the trend</text><path d="M162 6V96H288" fill="none" stroke="#7a8496" stroke-width="1.3"/><line x1="174.0" y1="51.0" x2="190.0" y2="51.0" stroke="#7a8496" stroke-width="1.4"/><line x1="174.0" y1="43.0" x2="174.0" y2="59.0" stroke="#7a8496" stroke-width="1.4"/><rect x="190" y="33" width="36" height="36" fill="#d5e3f5" stroke="#1f4e8c" stroke-width="1.4"/><line x1="206.0" y1="33.0" x2="206.0" y2="69.0" stroke="#1f4e8c" stroke-width="2"/><line x1="226.0" y1="51.0" x2="244.0" y2="51.0" stroke="#7a8496" stroke-width="1.4"/><line x1="244.0" y1="43.0" x2="244.0" y2="59.0" stroke="#7a8496" stroke-width="1.4"/><circle cx="264.0" cy="51.0" r="4.6" fill="#c2410c"/><circle cx="278.0" cy="51.0" r="4.6" fill="#c2410c"/><text x="225.0" y="115.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">Box plot</text><text x="225.0" y="132.0" font-size="13" text-anchor="middle" fill="#1b2230">beyond whisker</text><path d="M316 6V96H442" fill="none" stroke="#7a8496" stroke-width="1.3"/><rect x="322" y="86" width="13" height="10" fill="#bcd2ef" stroke="#1f4e8c" stroke-width="1"/><rect x="335" y="62" width="13" height="34" fill="#bcd2ef" stroke="#1f4e8c" stroke-width="1"/><rect x="348" y="18" width="13" height="78" fill="#bcd2ef" stroke="#1f4e8c" stroke-width="1"/><rect x="361" y="44" width="13" height="52" fill="#bcd2ef" stroke="#1f4e8c" stroke-width="1"/><rect x="374" y="46" width="13" height="50" fill="#bcd2ef" stroke="#1f4e8c" stroke-width="1"/><rect x="387" y="78" width="13" height="18" fill="#bcd2ef" stroke="#1f4e8c" stroke-width="1"/><rect x="426" y="87" width="13" height="9" fill="#c2410c" stroke="#1f4e8c" stroke-width="1"/><text x="379.0" y="115.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">Histogram</text><text x="379.0" y="132.0" font-size="13" text-anchor="middle" fill="#1b2230">bar after a gap</text><path d="M470 6V96H596" fill="none" stroke="#7a8496" stroke-width="1.3"/><line x1="476.0" y1="90.0" x2="590.0" y2="12.0" stroke="#d98324" stroke-width="1.6"/><circle cx="484.0" cy="87.0" r="3.4" fill="#1f4e8c"/><circle cx="496.0" cy="74.0" r="3.4" fill="#1f4e8c"/><circle cx="508.0" cy="71.0" r="3.4" fill="#1f4e8c"/><circle cx="520.0" cy="58.0" r="3.4" fill="#1f4e8c"/><circle cx="534.0" cy="53.0" r="3.4" fill="#1f4e8c"/><circle cx="546.0" cy="40.0" r="3.4" fill="#1f4e8c"/><circle cx="558.0" cy="36.0" r="3.4" fill="#1f4e8c"/><circle cx="570.0" cy="23.0" r="3.4" fill="#1f4e8c"/><circle cx="582.0" cy="20.0" r="3.4" fill="#1f4e8c"/><circle cx="518.0" cy="22.0" r="4.6" fill="#c2410c"/><line x1="518.0" y1="27.0" x2="518.0" y2="60.0" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3 3"/><text x="533.0" y="115.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">Linear regression</text><text x="533.0" y="132.0" font-size="13" text-anchor="middle" fill="#1b2230">far from the line</text><path d="M624 6V96H750" fill="none" stroke="#7a8496" stroke-width="1.3"/><circle cx="642.0" cy="78.0" r="3.4" fill="#1f4e8c"/><circle cx="651.0" cy="70.0" r="3.4" fill="#1f4e8c"/><circle cx="654.0" cy="82.0" r="3.4" fill="#1f4e8c"/><circle cx="662.0" cy="75.0" r="3.4" fill="#1f4e8c"/><circle cx="648.0" cy="62.0" r="3.4" fill="#1f4e8c"/><circle cx="662.0" cy="63.0" r="3.4" fill="#1f4e8c"/><circle cx="670.0" cy="70.0" r="3.4" fill="#1f4e8c"/><circle cx="708.0" cy="30.0" r="3.4" fill="#5a9bd4"/><circle cx="717.0" cy="22.0" r="3.4" fill="#5a9bd4"/><circle cx="720.0" cy="36.0" r="3.4" fill="#5a9bd4"/><circle cx="728.0" cy="28.0" r="3.4" fill="#5a9bd4"/><circle cx="712.0" cy="42.0" r="3.4" fill="#5a9bd4"/><circle cx="732.0" cy="18.0" r="3.4" fill="#5a9bd4"/><circle cx="736.0" cy="38.0" r="3.4" fill="#5a9bd4"/><circle cx="646.0" cy="18.0" r="4.6" fill="#c2410c"/><circle cx="726.0" cy="82.0" r="4.6" fill="#c2410c"/><text x="687.0" y="115.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">Clustering</text><text x="687.0" y="132.0" font-size="13" text-anchor="middle" fill="#1b2230">in no cluster</text></svg></figure>
+<p><b>Do not always remove an outlier.</b> First investigate it; context and domain knowledge guide the decision.</p>
+<figure><svg viewBox="0 0 760 140" role="img" aria-label="Flowchart for deciding what to do with an outlier"><rect x="2" y="4" width="160" height="46" rx="6" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.3"/><text x="82.0" y="31.5" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">1. Data entry error?</text><rect x="212" y="4" width="170" height="46" rx="6" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.3"/><text x="297.0" y="23.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">2. Significantly</text><text x="297.0" y="40.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">affects the results?</text><rect x="432" y="4" width="170" height="46" rx="6" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.3"/><text x="517.0" y="23.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">3. Affects the</text><text x="517.0" y="40.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">assumptions?</text><rect x="652" y="4" width="106" height="46" rx="6" fill="#eaf6ee" stroke="#1d6b3a" stroke-width="1.3"/><text x="705.0" y="31.5" font-size="13" text-anchor="middle" fill="#1b2230">Keep it</text><rect x="2" y="88" width="160" height="46" rx="6" fill="#fdeeee" stroke="#9b1c1c" stroke-width="1.3"/><text x="82.0" y="115.5" font-size="13" text-anchor="middle" fill="#1b2230">Remove it</text><rect x="192" y="88" width="210" height="46" rx="6" fill="#fff4e6" stroke="#d98324" stroke-width="1.3"/><text x="297.0" y="107.0" font-size="13" text-anchor="middle" fill="#1b2230">Analyse with and without</text><text x="297.0" y="124.0" font-size="13" text-anchor="middle" fill="#1b2230">it; report both results</text><rect x="422" y="88" width="190" height="46" rx="6" fill="#fdeeee" stroke="#9b1c1c" stroke-width="1.3"/><text x="517.0" y="107.0" font-size="13" text-anchor="middle" fill="#1b2230">Remove it; make a</text><text x="517.0" y="124.0" font-size="13" text-anchor="middle" fill="#1b2230">note in the results</text><line x1="162.0" y1="27.0" x2="212.0" y2="27.0" stroke="#5b6475" stroke-width="1.4"/><path d="M204 22.5L212 27L204 31.5Z" fill="#5b6475"/><text x="185.0" y="20.0" font-size="13" text-anchor="middle" fill="#444c5c">No</text><line x1="382.0" y1="27.0" x2="432.0" y2="27.0" stroke="#5b6475" stroke-width="1.4"/><path d="M424 22.5L432 27L424 31.5Z" fill="#5b6475"/><text x="405.0" y="20.0" font-size="13" text-anchor="middle" fill="#444c5c">No</text><line x1="602.0" y1="27.0" x2="652.0" y2="27.0" stroke="#5b6475" stroke-width="1.4"/><path d="M644 22.5L652 27L644 31.5Z" fill="#5b6475"/><text x="625.0" y="20.0" font-size="13" text-anchor="middle" fill="#444c5c">No</text><line x1="82.0" y1="50.0" x2="82.0" y2="88.0" stroke="#5b6475" stroke-width="1.4"/><path d="M77.5 80L82 88L86.5 80Z" fill="#5b6475"/><text x="90.0" y="72.0" font-size="13" text-anchor="start" fill="#444c5c">Yes</text><line x1="297.0" y1="50.0" x2="297.0" y2="88.0" stroke="#5b6475" stroke-width="1.4"/><path d="M292.5 80L297 88L301.5 80Z" fill="#5b6475"/><text x="305.0" y="72.0" font-size="13" text-anchor="start" fill="#444c5c">Yes</text><line x1="517.0" y1="50.0" x2="517.0" y2="88.0" stroke="#5b6475" stroke-width="1.4"/><path d="M512.5 80L517 88L521.5 80Z" fill="#5b6475"/><text x="525.0" y="72.0" font-size="13" text-anchor="start" fill="#444c5c">Yes</text></svg><figcaption>What to do with an outlier (slide 28). Ask the three questions in this order.</figcaption></figure>
+
+<h2><span class="num">5</span>Z-score method</h2>
+<div class="eq">Z = <span class="frac"><span>x<sub>i</sub> − x̄</span><span>s</span></span> &nbsp;&nbsp;&nbsp;&nbsp; s = √<span class="sqrt">Σ (x<sub>i</sub> − x̄)² / (n − 1)</span></div>
+<p>Distance from the mean x̄ in standard deviations s (sample, <b>n − 1</b>). Positive: above the mean. Negative: below. <b>|Z| ≥ 2</b>: potential outlier. <b>|Z| ≥ 3</b>: strong indication of an outlier.</p>
+<div class="ex"><span class="lbl">Example: 75, 80, 85, 90, 110 with threshold 2 (slide 32)</span>
+x̄ = 440/5 = 88. &nbsp; Σ(x − 88)² = 169 + 64 + 9 + 4 + 484 = 730. &nbsp; s = √(730/4) = 13.51.<br>Largest |Z|: (110 − 88)/13.51 = 1.63.
+<div class="ans">1.63 &lt; 2, so there is no outlier, not even 110.</div></div>
+
+<h2><span class="num">6</span>IQR method</h2>
+<div class="eq">IQR = Q3 − Q1 &nbsp;&nbsp;&nbsp; Lower bound = Q1 − 1.5 × IQR &nbsp;&nbsp;&nbsp; Upper bound = Q3 + 1.5 × IQR</div>
+<p>IQR = spread of the middle 50% of the data. A value <b>below the lower or above the upper bound</b> is a potential outlier.</p>
+<div class="box recipe"><span class="lbl">Quartile method in this lecture: medians of the halves</span><ol><li>Sort. Find the median (Q2).</li><li>Q1 = median of the lower half, Q3 = median of the upper half. <b>If n is odd, leave the median out of both halves.</b></li><li>If a half has an even count, average its two middle values.</li></ol></div>
+<div class="box trap"><span class="lbl">Lecture 6 uses another method</span>Lecture 6 finds quartiles at position (P/100) × (n + 1). For the scores below it gives Q1 = 74.25 and Q3 = 86.25 instead of 75 and 85. In outlier and box plot questions use the halves, and write which method you use.</div>
+<div class="ex"><span class="lbl">Example: 65, 72, 75, 78, 80 | 81, 82, 85, 90, 110 (slide 35)</span>
+n = 10. &nbsp;
+Median = (80 + 81)/2 = 80.5. &nbsp; Q1 = 75, Q3 = 85, IQR = 10. &nbsp; Bounds: 75 − 15 = 60 and 85 + 15 = 100.
+<div class="ans">110 &gt; 100, so 110 is a potential outlier.</div></div>
+
+<h2><span class="num">7</span>Box plot</h2>
+<figure><svg viewBox="0 0 760 166" role="img" aria-label="Box plot of the exam scores with bounds and outlier"><rect x="266.7" y="52" width="113.3" height="44" fill="#d5e3f5" stroke="#1f4e8c" stroke-width="1.6"/><line x1="329.0" y1="52.0" x2="329.0" y2="96.0" stroke="#1f4e8c" stroke-width="2.4"/><line x1="153.3" y1="74.0" x2="266.7" y2="74.0" stroke="#1f4e8c" stroke-width="1.6"/><line x1="380.0" y1="74.0" x2="436.7" y2="74.0" stroke="#1f4e8c" stroke-width="1.6"/><line x1="153.3" y1="63.0" x2="153.3" y2="85.0" stroke="#1f4e8c" stroke-width="1.6"/><line x1="436.7" y1="63.0" x2="436.7" y2="85.0" stroke="#1f4e8c" stroke-width="1.6"/><line x1="96.7" y1="36.0" x2="96.7" y2="128.0" stroke="#9b1c1c" stroke-width="1.3" stroke-dasharray="5 4"/><text x="96.7" y="29.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">lower bound 60</text><line x1="550.0" y1="36.0" x2="550.0" y2="128.0" stroke="#9b1c1c" stroke-width="1.3" stroke-dasharray="5 4"/><text x="550.0" y="29.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">upper bound 100</text><circle cx="663.3" cy="74.0" r="5" fill="#c2410c"/><text x="663.3" y="60.0" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="600">outlier 110</text><line x1="266.7" y1="40.0" x2="380.0" y2="40.0" stroke="#444c5c" stroke-width="1.2"/><line x1="266.7" y1="36.0" x2="266.7" y2="44.0" stroke="#444c5c" stroke-width="1.2"/><line x1="380.0" y1="36.0" x2="380.0" y2="44.0" stroke="#444c5c" stroke-width="1.2"/><text x="323.3" y="29.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">IQR = 10</text><text x="266.7" y="112.0" font-size="13" text-anchor="middle" fill="#1b2230">Q1 = 75</text><text x="380.0" y="112.0" font-size="13" text-anchor="middle" fill="#1b2230">Q3 = 85</text><text x="325.6" y="112.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">80.5</text><text x="158.3" y="57.0" font-size="13" text-anchor="middle" fill="#1b2230">whisker 65</text><text x="439.7" y="57.0" font-size="13" text-anchor="middle" fill="#1b2230">whisker 90</text><line x1="30.0" y1="128.0" x2="745.0" y2="128.0" stroke="#7a8496" stroke-width="1.4"/><line x1="96.7" y1="128.0" x2="96.7" y2="134.0" stroke="#7a8496" stroke-width="1.4"/><text x="96.7" y="150.0" font-size="13" text-anchor="middle" fill="#1b2230">60</text><line x1="210.0" y1="128.0" x2="210.0" y2="134.0" stroke="#7a8496" stroke-width="1.4"/><text x="210.0" y="150.0" font-size="13" text-anchor="middle" fill="#1b2230">70</text><line x1="323.3" y1="128.0" x2="323.3" y2="134.0" stroke="#7a8496" stroke-width="1.4"/><text x="323.3" y="150.0" font-size="13" text-anchor="middle" fill="#1b2230">80</text><line x1="436.7" y1="128.0" x2="436.7" y2="134.0" stroke="#7a8496" stroke-width="1.4"/><text x="436.7" y="150.0" font-size="13" text-anchor="middle" fill="#1b2230">90</text><line x1="550.0" y1="128.0" x2="550.0" y2="134.0" stroke="#7a8496" stroke-width="1.4"/><text x="550.0" y="150.0" font-size="13" text-anchor="middle" fill="#1b2230">100</text><line x1="663.3" y1="128.0" x2="663.3" y2="134.0" stroke="#7a8496" stroke-width="1.4"/><text x="663.3" y="150.0" font-size="13" text-anchor="middle" fill="#1b2230">110</text></svg><figcaption>Box plot of the scores above. The thick line is the median, 80.5.</figcaption></figure>
+<ul><li><b>Box:</b> Q1 to Q3, the middle 50% (IQR). <b>Line:</b> median. Each of the four parts holds about 25% of the data.</li><li><b>Whiskers:</b> reach the last data values inside the bounds. <b>Points beyond:</b> potential outliers. Drawn vertically or horizontally.</li></ul>
+<div class="ex"><span class="lbl">Example, odd count: 12, 5, 22, 30, 7, 36, 14, 42, 15, 53, 25 (slides 40–42)</span>
+Sorted: 5, 7, <b>12</b>, 14, 15 | <b>22</b> | 25, 30, <b>36</b>, 42, 53. &nbsp; Median 22 (left out), Q1 = 12, Q3 = 36, IQR = 24.<br>
+Bounds: 12 − 36 = −24 and 36 + 36 = 72 → no outliers.<br>
+Draw: number line → vertical lines at 12, 22, 36 → join into a box → whiskers to 5 and 53.
+<div class="ans">Box 12 to 36, median 22, whiskers 5 and 53, no outliers.</div></div>
+<div class="box trap"><span class="lbl">Slide check</span>Slide 39 labels the whisker ends as Q1 − 1.5 × IQR and Q3 + 1.5 × IQR. These are only the limits. The whisker stops at the last data value inside them (5 and 53 on slide 42, not −24 and 72).</div>
+
+<h2><span class="num">8</span>Z-score or IQR?</h2>
+<div class="tw"><table class="wide"><tr><th></th><th>Z-score</th><th>IQR</th></tr>
+<tr><td><b>Built from</b></td><td>Mean and standard deviation</td><td>Q1 and Q3</td></tr>
+<tr><td><b>Extreme values</b></td><td>Move the mean and enlarge s</td><td>Little effect: <b>robust</b></td></tr>
+<tr><td><b>Skewed data</b></td><td>Less suitable</td><td><b>Suitable</b></td></tr>
+<tr><td><b>Threshold</b></td><td>|Z| ≥ 2 or 3</td><td>1.5 × IQR (a guideline; depends on data and context)</td></tr>
+<tr><td><b>Scores above, 110 → 210</b></td><td>s: 12.09 → 42.11; Z of the maximum: 2.33 → 2.81</td><td>IQR stays 10, bounds stay 60 and 100</td></tr></table></div>
+<div class="box trap"><span class="lbl">Common mistakes</span><ul><li>Binning or finding quartiles before sorting.</li><li>Naming the step from the technique alone. Aggregation and clustering each appear in two steps; the purpose decides.</li><li>Mixing up W (uses max − min) and F (uses the count n).</li><li>Forgetting |Z|: −2.5 is also a potential outlier.</li><li>Starting the bounds from the median. They start from Q1 and Q3.</li></ul></div>
+
+<h2><span class="num">9</span>Quick self-test</h2>
+<div class="row2"><ol><li>Which step is "add BMI from height and weight"?</li><li>Missing city name: fill with what?</li><li>Data from 5 to 41, k = 3: bin width?</li><li>Smooth 11 by boundaries in [5, 8, 11, 14].</li></ol><ol start="5"><li>Which binning is poor for skewed data?</li><li>Q1 = 20, Q3 = 32: is 48 an outlier?</li><li>Correct value, but it changes the results: do what?</li><li>Skewed data: Z-score or IQR?</li></ol></div>
+<p><b>Answers:</b> 1.&nbsp;Transformation (feature construction). 2.&nbsp;Mode. 3.&nbsp;12. 4.&nbsp;14. 5.&nbsp;Equal-width. 6.&nbsp;No, the upper bound is 50. 7.&nbsp;Analyse with and without it, report both. 8.&nbsp;IQR.</p>
+
+</main></body></html>

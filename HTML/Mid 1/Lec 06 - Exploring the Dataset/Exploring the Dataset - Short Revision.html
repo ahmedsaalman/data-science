@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploring the Dataset - Short Revision</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+/* ---------- short revision sheet: compact ---------- */
+html{font-size:14px}
+main{padding:28px 34px 60px}
+.cover{padding-bottom:8px;margin-bottom:12px;border-bottom-width:2px}
+.cover h1{font-size:1.6rem;margin:2px 0 4px}
+.cover .sub{font-size:.9rem}
+h2{font-size:1.2rem;margin:20px 0 6px;padding-bottom:3px}
+h2 .num{font-size:.85rem;padding:1px 5px;margin-right:8px;vertical-align:2px}
+h3{font-size:1rem;margin:12px 0 4px}
+p{margin:5px 0} ul,ol{margin:5px 0;padding-left:20px} li{margin:1px 0}
+.box{padding:7px 12px;margin:8px 0;border-radius:8px}
+.eq{margin:6px 0;padding:2px 0}
+.tw{margin:7px 0} table{font-size:.86rem;margin:7px 0} th,td{padding:3px 7px}
+figure{margin:8px 0} figcaption{font-size:.8rem;margin-top:3px}
+.ex{border:1px solid var(--q-line);border-left:4px solid #d98324;border-radius:8px;background:#fffaf3;padding:7px 12px;margin:8px 0;break-inside:avoid}
+.ex>.lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--q);margin-bottom:2px}
+.ex .ans{margin:5px 0 2px;padding:4px 10px}
+.row2{gap:12px} .row2>*>:first-child{margin-top:0}
+@media print{
+  @page{size:A4;margin:12mm 12mm 13mm}
+  html{font-size:12.5px} main{padding:0}
+  h2{break-before:auto;break-after:avoid;margin-top:16px}
+  h3,.lbl{break-after:avoid}
+  .eq,.tw,tr,li,figure,.ex{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
+@media(max-width:640px){main{padding:18px 14px 50px}.row2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="cover"><div class="course">Data Science · Short revision</div><h1>Exploring the Dataset</h1><p class="sub">Lecture 6</p></div>
+
+<h2><span class="num">1</span>Data preparation and data types</h2>
+<p><b>Steps:</b> 1. Describe → 2. Explore (EDA) → 3. Preprocess (cleaning, integration, transformation, reduction, discretization).</p>
+<figure><svg viewBox="0 0 760 176" role="img" aria-label="Tree of data types"><path d="M180 43V54.0H85V65" fill="none" stroke="#7a8496" stroke-width="1.3"/><path d="M180 43V54.0H275V65" fill="none" stroke="#7a8496" stroke-width="1.3"/><path d="M570 43V54.0H465V65" fill="none" stroke="#7a8496" stroke-width="1.3"/><path d="M570 43V54.0H665V65" fill="none" stroke="#7a8496" stroke-width="1.3"/><path d="M665 108V119.0H570V130" fill="none" stroke="#7a8496" stroke-width="1.3"/><path d="M665 108V119.0H690V130" fill="none" stroke="#7a8496" stroke-width="1.3"/><rect x="80" y="0" width="200" height="43" rx="6" fill="#e8eff9" stroke="#1f4e8c"/><text x="180.0" y="18.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Qualitative</text><text x="180.0" y="35.0" font-size="13" text-anchor="middle" fill="#444c5c">categories</text><rect x="470" y="0" width="200" height="43" rx="6" fill="#e8eff9" stroke="#1f4e8c"/><text x="570.0" y="18.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Quantitative</text><text x="570.0" y="35.0" font-size="13" text-anchor="middle" fill="#444c5c">numbers</text><rect x="0" y="65" width="170" height="43" rx="6" fill="#e8eff9" stroke="#1f4e8c"/><text x="85.0" y="83.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Nominal</text><text x="85.0" y="100.0" font-size="13" text-anchor="middle" fill="#444c5c">no order: city</text><rect x="185" y="65" width="180" height="43" rx="6" fill="#e8eff9" stroke="#1f4e8c"/><text x="275.0" y="83.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Ordinal</text><text x="275.0" y="100.0" font-size="13" text-anchor="middle" fill="#444c5c">order: low, mid, high</text><rect x="385" y="65" width="160" height="43" rx="6" fill="#e8eff9" stroke="#1f4e8c"/><text x="465.0" y="83.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Discrete</text><text x="465.0" y="100.0" font-size="13" text-anchor="middle" fill="#444c5c">counted: children</text><rect x="585" y="65" width="165" height="43" rx="6" fill="#e8eff9" stroke="#1f4e8c"/><text x="667.5" y="83.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Continuous</text><text x="667.5" y="100.0" font-size="13" text-anchor="middle" fill="#444c5c">measured</text><rect x="440" y="130" width="175" height="43" rx="6" fill="#e8eff9" stroke="#1f4e8c"/><text x="527.5" y="148.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Interval</text><text x="527.5" y="165.0" font-size="13" text-anchor="middle" fill="#444c5c">no true zero: °C</text><rect x="628" y="130" width="130" height="43" rx="6" fill="#e8eff9" stroke="#1f4e8c"/><text x="693.0" y="148.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Ratio</text><text x="693.0" y="165.0" font-size="13" text-anchor="middle" fill="#444c5c">true zero: kg</text></svg></figure>
+<div class="tw"><table class="wide"><tr><th>Type</th><th>Mean</th><th>Median</th><th>Mode</th><th>Useful statistics</th></tr>
+<tr><td>Nominal</td><td>No</td><td>No</td><td>Yes</td><td rowspan="2">Frequency, percentage (frequency ÷ total × 100), mode</td></tr>
+<tr><td>Ordinal</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Numerical</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Min, max, range, mean, median</td></tr></table></div>
+
+<h2><span class="num">2</span>Exploring: why, what and with which chart</h2>
+<p><b>Exploring</b> = a preliminary investigation to understand the characteristics, patterns and potential problems of a dataset.</p>
+<div class="row2"><div><h3>Why explore (4 reasons)</h3><ul><li>Understand structure and characteristics</li><li>Identify data mining questions and patterns</li><li>Select suitable preprocessing techniques</li><li>Choose suitable mining / ML algorithms</li></ul><p><b>Order:</b> explore first → understand the data → then preprocess and model.</p></div>
+<div><h3>What to look for (6 things)</h3><ul><li><b>Class balance</b>: distribution of the target classes</li><li><b>Dispersion</b>: how values are spread</li><li><b>Skewness</b>: asymmetry</li><li><b>Outliers</b>: unusually high or low values</li><li><b>Missing values</b>: incomplete observations</li><li><b>Relationships</b>: attributes that vary together</li></ul></div></div>
+<div class="tw"><table class="wide"><tr><th>Chart</th><th>Shows</th><th>Example</th></tr>
+<tr><td><b>Histogram</b></td><td>Distribution of a numerical attribute (ranges, bars touch)</td><td>Shape of 5,000 house prices</td></tr>
+<tr><td><b>Bar chart</b></td><td>Frequency of classes or categories (separate bars)</td><td>Students per grade A to F</td></tr>
+<tr><td><b>Scatter plot</b></td><td>Relationship between two numerical attributes</td><td>Advertising cost and sales</td></tr>
+<tr><td><b>Box plot</b></td><td>Distribution and outliers</td><td>Unusually long delivery times</td></tr></table></div>
+
+<h2><span class="num">3</span>Four types of statistical measures</h2>
+<div class="tw"><table class="wide"><tr><th>Measure</th><th>Question</th><th>Tools</th></tr>
+<tr><td><b>Frequency</b></td><td>How often?</td><td>Count, percentage</td></tr>
+<tr><td><b>Central tendency</b></td><td>What is the center?</td><td>Mean, median, mode</td></tr>
+<tr><td><b>Spread (dispersion)</b></td><td>How widely are values distributed?</td><td>Range, variance, standard deviation, quartiles</td></tr>
+<tr><td><b>Position</b></td><td>Where does a value stand?</td><td>Percentiles, quartiles</td></tr></table></div>
+<div class="tw"><table class="wide"><tr><th></th><th>Descriptive statistics</th><th>Inferential statistics</th></tr>
+<tr><td><b>Does</b></td><td>Summarizes the data you have</td><td>Uses a sample and probability theory to conclude about a population</td></tr>
+<tr><td><b>Tools</b></td><td>Mean, median, mode; range, variance, SD</td><td>Hypothesis testing, confidence intervals, regression and prediction</td></tr>
+</table></div>
+
+<h2><span class="num">4</span>Mean, median, mode</h2>
+<div class="tw"><table class="wide"><tr><th></th><th>How</th><th>Advantages</th><th>Limitations</th></tr>
+<tr><td><b>Mean</b></td><td><span class="m">x̄ = Σx<sub>i</sub> / n</span></td><td>Any numerical data; one value</td><td>Not for categories; <b>outliers move it</b></td></tr>
+<tr><td><b>Median</b></td><td>Sort, take the middle (n even: average the middle two)</td><td>Skewed data; <b>resists outliers</b></td><td>Needs an order, so not for nominal</td></tr>
+<tr><td><b>Mode</b></td><td>Most frequent value</td><td>Numbers and categories; easy</td><td>May be off-center; several or none</td></tr></table></div>
+<div class="ex"><span class="lbl">Example: one outlier (slide data)</span>Retirement ages 54, 54, 54, 55, 56, <b>57</b>, 57, 58, 58, 60, 60. Mean = 623/11 = 56.64, median = 6th value = 57, mode = 54.
+<div class="ans">Change the last 60 to 81: mean = 644/11 = 58.55, but the median (57) and mode (54) do not move.</div></div>
+<figure><svg viewBox="0 0 760 162" role="img" aria-label="Three distribution shapes"><path d="M10 118L10.0 116.3 12.3 116.2 14.6 116.0 16.9 115.9 19.2 115.8 21.5 115.6 23.8 115.4 26.1 115.2 28.4 115.0 30.7 114.8 33.0 114.6 35.3 114.4 37.6 114.1 39.9 113.9 42.2 113.6 44.5 113.3 46.8 112.9 49.1 112.6 51.4 112.2 53.7 111.8 56.0 111.4 58.3 111.0 60.6 110.5 62.9 110.0 65.2 109.5 67.5 108.9 69.8 108.3 72.1 107.7 74.4 107.1 76.7 106.4 79.0 105.6 81.3 104.8 83.6 104.0 85.9 103.1 88.2 102.2 90.5 101.3 92.8 100.2 95.1 99.2 97.4 98.0 99.7 96.9 102.0 95.6 104.3 94.3 106.6 93.0 108.9 91.5 111.2 90.1 113.5 88.5 115.8 86.9 118.1 85.2 120.4 83.5 122.7 81.6 125.0 79.8 127.3 77.8 129.6 75.8 131.9 73.7 134.2 71.6 136.5 69.4 138.8 67.2 141.1 64.9 143.4 62.6 145.7 60.2 148.0 57.8 150.3 55.4 152.6 53.0 154.9 50.5 157.2 48.1 159.5 45.7 161.8 43.4 164.1 41.1 166.4 38.9 168.7 36.7 171.0 34.7 173.3 32.9 175.6 31.2 177.9 29.7 180.2 28.4 182.5 27.3 184.8 26.6 187.1 26.1 189.4 26.0 191.7 26.3 194.0 27.0 196.3 28.1 198.6 29.7 200.9 31.9 203.2 34.5 205.5 37.7 207.8 41.5 210.1 45.8 212.4 50.7 214.7 56.1 217.0 62.0 219.3 68.4 221.6 75.1 223.9 82.1 226.2 89.1 228.5 96.1 230.8 102.6 233.1 108.5 235.4 113.4 237.7 116.7 240.0 118.0L240 118Z" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.6"/><line x1="188.9" y1="26.0" x2="188.9" y2="118" stroke="#1d6b3a" stroke-width="1.6"/><line x1="171.7" y1="34.2" x2="171.7" y2="118" stroke="#7a3e00" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="163.3" y1="41.8" x2="163.3" y2="118" stroke="#9b1c1c" stroke-width="1.6"/><text x="198.9" y="18.0" font-size="13" text-anchor="middle" fill="#1d6b3a" font-weight="600">mode</text><text x="155.3" y="40.0" font-size="13" text-anchor="end" fill="#9b1c1c" font-weight="600">mean</text><text x="167.7" y="24.0" font-size="13" text-anchor="end" fill="#7a3e00" font-weight="600">median</text><text x="125.0" y="138.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Left skewed (negative)</text><text x="125.0" y="156.0" font-size="13" text-anchor="middle" fill="#1b2230">mean &lt; median &lt; mode</text><path d="M265 118L265.0 117.5 267.3 117.3 269.6 117.2 271.9 117.0 274.2 116.8 276.5 116.5 278.8 116.3 281.1 115.9 283.4 115.5 285.7 115.1 288.0 114.5 290.3 113.9 292.6 113.2 294.9 112.4 297.2 111.5 299.5 110.5 301.8 109.4 304.1 108.1 306.4 106.7 308.7 105.1 311.0 103.4 313.3 101.6 315.6 99.5 317.9 97.3 320.2 95.0 322.5 92.4 324.8 89.7 327.1 86.9 329.4 83.9 331.7 80.7 334.0 77.4 336.3 74.1 338.6 70.6 340.9 67.1 343.2 63.5 345.5 60.0 347.8 56.4 350.1 52.9 352.4 49.5 354.7 46.2 357.0 43.0 359.3 40.1 361.6 37.3 363.9 34.8 366.2 32.5 368.5 30.6 370.8 29.0 373.1 27.7 375.4 26.8 377.7 26.2 380.0 26.0 382.3 26.2 384.6 26.8 386.9 27.7 389.2 29.0 391.5 30.6 393.8 32.5 396.1 34.8 398.4 37.3 400.7 40.1 403.0 43.0 405.3 46.2 407.6 49.5 409.9 52.9 412.2 56.4 414.5 60.0 416.8 63.5 419.1 67.1 421.4 70.6 423.7 74.1 426.0 77.4 428.3 80.7 430.6 83.9 432.9 86.9 435.2 89.7 437.5 92.4 439.8 95.0 442.1 97.3 444.4 99.5 446.7 101.6 449.0 103.4 451.3 105.1 453.6 106.7 455.9 108.1 458.2 109.4 460.5 110.5 462.8 111.5 465.1 112.4 467.4 113.2 469.7 113.9 472.0 114.5 474.3 115.1 476.6 115.5 478.9 115.9 481.2 116.3 483.5 116.5 485.8 116.8 488.1 117.0 490.4 117.2 492.7 117.3 495.0 117.5L495 118Z" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.6"/><line x1="380.0" y1="26" x2="380.0" y2="118" stroke="#9b1c1c" stroke-width="1.6"/><text x="380.0" y="18.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">mean = median = mode</text><text x="380.0" y="138.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Symmetric</text><text x="380.0" y="156.0" font-size="13" text-anchor="middle" fill="#1b2230">mean ≈ median ≈ mode</text><path d="M520 118L520.0 118.0 522.3 116.7 524.6 113.4 526.9 108.5 529.2 102.6 531.5 96.1 533.8 89.1 536.1 82.1 538.4 75.1 540.7 68.4 543.0 62.0 545.3 56.1 547.6 50.7 549.9 45.8 552.2 41.5 554.5 37.7 556.8 34.5 559.1 31.9 561.4 29.7 563.7 28.1 566.0 27.0 568.3 26.3 570.6 26.0 572.9 26.1 575.2 26.6 577.5 27.3 579.8 28.4 582.1 29.7 584.4 31.2 586.7 32.9 589.0 34.7 591.3 36.7 593.6 38.9 595.9 41.1 598.2 43.4 600.5 45.7 602.8 48.1 605.1 50.5 607.4 53.0 609.7 55.4 612.0 57.8 614.3 60.2 616.6 62.6 618.9 64.9 621.2 67.2 623.5 69.4 625.8 71.6 628.1 73.7 630.4 75.8 632.7 77.8 635.0 79.8 637.3 81.6 639.6 83.5 641.9 85.2 644.2 86.9 646.5 88.5 648.8 90.1 651.1 91.5 653.4 93.0 655.7 94.3 658.0 95.6 660.3 96.9 662.6 98.0 664.9 99.2 667.2 100.2 669.5 101.3 671.8 102.2 674.1 103.1 676.4 104.0 678.7 104.8 681.0 105.6 683.3 106.4 685.6 107.1 687.9 107.7 690.2 108.3 692.5 108.9 694.8 109.5 697.1 110.0 699.4 110.5 701.7 111.0 704.0 111.4 706.3 111.8 708.6 112.2 710.9 112.6 713.2 112.9 715.5 113.3 717.8 113.6 720.1 113.9 722.4 114.1 724.7 114.4 727.0 114.6 729.3 114.8 731.6 115.0 733.9 115.2 736.2 115.4 738.5 115.6 740.8 115.8 743.1 115.9 745.4 116.0 747.7 116.2 750.0 116.3L750 118Z" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.6"/><line x1="571.1" y1="26.0" x2="571.1" y2="118" stroke="#1d6b3a" stroke-width="1.6"/><line x1="588.3" y1="34.2" x2="588.3" y2="118" stroke="#7a3e00" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="596.7" y1="41.8" x2="596.7" y2="118" stroke="#9b1c1c" stroke-width="1.6"/><text x="561.1" y="18.0" font-size="13" text-anchor="middle" fill="#1d6b3a" font-weight="600">mode</text><text x="604.7" y="40.0" font-size="13" text-anchor="start" fill="#9b1c1c" font-weight="600">mean</text><text x="592.3" y="24.0" font-size="13" text-anchor="start" fill="#7a3e00" font-weight="600">median</text><text x="635.0" y="138.0" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Right skewed (positive)</text><text x="635.0" y="156.0" font-size="13" text-anchor="middle" fill="#1b2230">mode &lt; median &lt; mean</text></svg><figcaption>The mean is pulled towards the tail. Skew is named after the <b>tail</b>, not the peak. Best center: symmetric → mean; skewed or outliers → median.</figcaption></figure>
+
+
+<h2><span class="num">5</span>Range, variance, standard deviation</h2>
+<div class="eq">Range = max − min &nbsp;&nbsp;&nbsp; s² = <span class="frac"><span>Σ (x<sub>i</sub> − x̄)²</span><span>n − 1</span></span> &nbsp;&nbsp;&nbsp; s = √s²</div>
+<ul><li><b>Variance</b>: spread from the mean using squared differences. Its unit is squared (kg²). Larger = more spread out.</li>
+<li><b>Standard deviation (S, SD, σ)</b>: typical distance from the mean, in the same unit as the data (kg).</li>
+<li><b>n or n − 1?</b> Mean known: divide by <b>n</b>. Mean estimated from the data (the usual case): divide by <b>n − 1</b>.</li></ul>
+<div class="ex"><span class="lbl">Example: same center, different spread (slide data)</span>
+A: 8, 9, 10, 10, 10, 11, 12 &nbsp;and&nbsp; B: 2, 6, 10, 10, 10, 14, 18. Both have mean = median = mode = 10.<br>
+A: Σ(x − 10)² = 4 + 1 + 0 + 0 + 0 + 1 + 4 = 10 → s² = 10/6 = 1.67, s = 1.29, range 4<br>
+B: Σ(x − 10)² = 64 + 16 + 0 + 0 + 0 + 16 + 64 = 160 → s² = 160/6 = 26.67, s = 5.16, range 16
+<div class="ans">Same center, but B is far more spread out. Check: the deviations (x − x̄) must add to 0.</div></div>
+
+<h2><span class="num">6</span>Distributions and skewness</h2>
+<p>A <b>data distribution</b> describes how values are spread across different values or ranges and how often they occur. It shows pattern, shape, center and spread. The <b>normal distribution</b> is symmetric and bell-shaped, most values are near the mean, and the spread is equal on both sides. Many real datasets approximately follow it.</p>
+<div class="eq">Skewness = <span class="frac"><span>1</span><span>n</span></span> Σ (<span class="frac"><span>x<sub>i</sub> − x̄</span><span>s</span></span>)<sup>3</sup> = <span class="frac"><span>Σ (x<sub>i</sub> − x̄)³</span><span>n · s³</span></span> &nbsp;&nbsp; (s uses n − 1)</div>
+<p><b>0</b>: approximately symmetric. &nbsp;<b>&gt; 0</b>: right (positive) skew. &nbsp;<b>&lt; 0</b>: left (negative) skew.</p>
+<div class="ex"><span class="lbl">Example: skewness of 2, 2, 4, 5, 12</span>
+<div class="row2"><div><div class="tw"><table><tr><th>x</th><td class="r">2</td><td class="r">2</td><td class="r">4</td><td class="r">5</td><td class="r">12</td><th>Sum</th></tr>
+<tr><th>x − 5</th><td class="r">−3</td><td class="r">−3</td><td class="r">−1</td><td class="r">0</td><td class="r">7</td><td class="r">0</td></tr>
+<tr><th>(x − 5)²</th><td class="r">9</td><td class="r">9</td><td class="r">1</td><td class="r">0</td><td class="r">49</td><td class="r hl">68</td></tr>
+<tr><th>(x − 5)³</th><td class="r">−27</td><td class="r">−27</td><td class="r">−1</td><td class="r">0</td><td class="r">343</td><td class="r hl">288</td></tr></table></div></div><div><p>x̄ = 25/5 = 5</p><p>s² = 68/4 = 17, s = 4.123, s³ = 17 × 4.123 = 70.09</p><p>Skewness = 288 / (5 × 70.09) = 0.82</p><div class="ans">+0.82: right skewed. Mode 2 &lt; median 4 &lt; mean 5</div></div></div></div>
+
+<h2><span class="num">7</span>Z-score and the standard normal distribution</h2>
+<div class="eq">z = <span class="frac"><span>x − μ</span><span>σ</span></span> &nbsp;(population) &nbsp;&nbsp;or&nbsp;&nbsp; z = <span class="frac"><span>x − x̄</span><span>s</span></span> &nbsp;(sample) &nbsp;&nbsp;&nbsp; back: x = μ + zσ</div>
+<p><b>Z-score (standard score)</b> = how many standard deviations a value is from the mean. Positive: above the mean. Negative: below. Far from 0: unusual. Standardizing a normal distribution gives the <b>standard normal</b>: mean 0, SD 1.</p>
+<p><b>Why standardize?</b> (1) Values from different distributions become comparable. (2) Shows how unusual or typical a value is. (3) Simplifies statistical analysis and hypothesis testing.</p>
+<div class="ex"><span class="lbl">Example: compare two marks</span>Math 78 (mean 70, SD 8): z = 8/8 = 1.0. &nbsp; Statistics 72 (mean 60, SD 6): z = 12/6 = 2.0.
+<div class="ans">Statistics is the better result compared with the class, although 72 &lt; 78.</div></div>
+<div class="box tip"><span class="lbl">Learn by heart</span>Within ±1 SD: <b>68%</b>. Within ±2 SD: <b>95%</b>. Within ±3 SD: <b>99.7%</b>. More exact: 95% within ±1.96 SD, 99% within ±2.58 SD.</div>
+<figure><svg viewBox="0 0 760 208" role="img" aria-label="Normal curve cut into half standard deviation strips"><path d="M104.0 150L104.0 148.4 108.6 148.2 113.2 147.9 117.8 147.6 122.4 147.2 127.0 146.8 131.6 146.3 136.2 145.8 140.8 145.2 145.4 144.6 150.0 143.8L150.0 150Z" fill="#f7f8fa" stroke="#1f4e8c" stroke-width=".9"/><text x="127.0" y="137.8" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">0.5</text><path d="M150.0 150L150.0 143.8 154.6 143.0 159.2 142.1 163.8 141.2 168.4 140.1 173.0 138.9 177.6 137.6 182.2 136.1 186.8 134.6 191.4 132.9 196.0 131.1L196.0 150Z" fill="#f7f8fa" stroke="#1f4e8c" stroke-width=".9"/><text x="173.0" y="125.1" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">1.7</text><path d="M196.0 150L196.0 131.1 200.6 129.1 205.2 127.0 209.8 124.7 214.4 122.3 219.0 119.7 223.6 117.0 228.2 114.1 232.8 111.1 237.4 107.9 242.0 104.5L242.0 150Z" fill="#f1f5fb" stroke="#1f4e8c" stroke-width=".9"/><text x="219.0" y="144.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">4.4</text><path d="M242.0 150L242.0 104.5 246.6 101.1 251.2 97.5 255.8 93.7 260.4 89.9 265.0 85.9 269.6 81.9 274.2 77.7 278.8 73.5 283.4 69.3 288.0 65.1L288.0 150Z" fill="#e8eff9" stroke="#1f4e8c" stroke-width=".9"/><text x="265.0" y="144.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">9.2</text><path d="M288.0 150L288.0 65.1 292.6 60.8 297.2 56.6 301.8 52.4 306.4 48.3 311.0 44.3 315.6 40.4 320.2 36.7 324.8 33.1 329.4 29.7 334.0 26.5L334.0 150Z" fill="#d5e3f5" stroke="#1f4e8c" stroke-width=".9"/><text x="311.0" y="130.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">15.0</text><path d="M334.0 150L334.0 26.5 338.6 23.5 343.2 20.8 347.8 18.3 352.4 16.2 357.0 14.3 361.6 12.8 366.2 11.6 370.8 10.7 375.4 10.2 380.0 10.0L380.0 150Z" fill="#bcd2ef" stroke="#1f4e8c" stroke-width=".9"/><text x="357.0" y="110.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">19.1</text><path d="M380.0 150L380.0 10.0 384.6 10.2 389.2 10.7 393.8 11.6 398.4 12.8 403.0 14.3 407.6 16.2 412.2 18.3 416.8 20.8 421.4 23.5 426.0 26.5L426.0 150Z" fill="#bcd2ef" stroke="#1f4e8c" stroke-width=".9"/><text x="403.0" y="110.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">19.1</text><path d="M426.0 150L426.0 26.5 430.6 29.7 435.2 33.1 439.8 36.7 444.4 40.4 449.0 44.3 453.6 48.3 458.2 52.4 462.8 56.6 467.4 60.8 472.0 65.1L472.0 150Z" fill="#d5e3f5" stroke="#1f4e8c" stroke-width=".9"/><text x="449.0" y="130.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">15.0</text><path d="M472.0 150L472.0 65.1 476.6 69.3 481.2 73.5 485.8 77.7 490.4 81.9 495.0 85.9 499.6 89.9 504.2 93.7 508.8 97.5 513.4 101.1 518.0 104.5L518.0 150Z" fill="#e8eff9" stroke="#1f4e8c" stroke-width=".9"/><text x="495.0" y="144.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">9.2</text><path d="M518.0 150L518.0 104.5 522.6 107.9 527.2 111.1 531.8 114.1 536.4 117.0 541.0 119.7 545.6 122.3 550.2 124.7 554.8 127.0 559.4 129.1 564.0 131.1L564.0 150Z" fill="#f1f5fb" stroke="#1f4e8c" stroke-width=".9"/><text x="541.0" y="144.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">4.4</text><path d="M564.0 150L564.0 131.1 568.6 132.9 573.2 134.6 577.8 136.1 582.4 137.6 587.0 138.9 591.6 140.1 596.2 141.2 600.8 142.1 605.4 143.0 610.0 143.8L610.0 150Z" fill="#f7f8fa" stroke="#1f4e8c" stroke-width=".9"/><text x="587.0" y="125.1" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">1.7</text><path d="M610.0 150L610.0 143.8 614.6 144.6 619.2 145.2 623.8 145.8 628.4 146.3 633.0 146.8 637.6 147.2 642.2 147.6 646.8 147.9 651.4 148.2 656.0 148.4L656.0 150Z" fill="#f7f8fa" stroke="#1f4e8c" stroke-width=".9"/><text x="633.0" y="137.8" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="600">0.5</text><line x1="67.19999999999999" y1="150" x2="692.8" y2="150" stroke="#7a8496" stroke-width="1.3"/><text x="71.8" y="144.0" font-size="13" text-anchor="middle" fill="#1b2230">0.1</text><text x="688.2" y="144.0" font-size="13" text-anchor="middle" fill="#1b2230">0.1</text><text x="104.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">−3</text><text x="150.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230">−2.5</text><text x="196.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">−2</text><text x="242.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230">−1.5</text><text x="288.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">−1</text><text x="334.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230">−0.5</text><text x="380.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">0</text><text x="426.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230">+0.5</text><text x="472.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">+1</text><text x="518.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230">+1.5</text><text x="564.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">+2</text><text x="610.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230">+2.5</text><text x="656.0" y="167.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">+3</text><text x="104.0" y="188.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">0.1%</text><text x="196.0" y="188.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">2.3%</text><text x="288.0" y="188.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">15.9%</text><text x="380.0" y="188.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">50%</text><text x="472.0" y="188.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">84.1%</text><text x="564.0" y="188.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">97.7%</text><text x="656.0" y="188.0" font-size="13" text-anchor="middle" fill="#9b1c1c" font-weight="600">99.9%</text><text x="4.0" y="167.0" font-size="13" text-anchor="start" fill="#1b2230" font-weight="700">z</text><text x="4.0" y="188.0" font-size="13" text-anchor="start" fill="#9b1c1c">at or</text><text x="4.0" y="203.0" font-size="13" text-anchor="start" fill="#9b1c1c">below</text></svg><figcaption>Percentage in each half-SD strip (black) and cumulative percentage (red). Add strips to get any area.</figcaption></figure>
+<div class="ex"><span class="lbl">Example: 2,000 heights, normal, mean 170 cm, SD 10 cm</span>
+Taller than 190: z = 2, so 100 − 97.7 = 2.3% → 0.023 × 2,000 = 46 students.<br>
+165 to 185: z = −0.5 to +1.5, so 19.1 + 19.1 + 15.0 + 9.2 = 62.4%.
+<div class="ans">46 students; 62.4% (about 1,248 students).</div></div>
+<div class="box trap"><span class="lbl">Slide check</span>Slide 29 says "standard deviation of the mean". The 68 / 95 / 99.7% are for the SD of the <b>data values</b>. In the picture on slide 12 the z-scores have lost their decimal point: −40 … +40 should be −4.0 … +4.0. Its T-scores are the same positions on another scale: mean 50, 10 points per SD.</div>
+
+<h2><span class="num">8</span>Percentiles and quartiles</h2>
+<p><b>Percentile P<sub>k</sub></b>: k% of the observations are at or below this value (100 parts). <b>Quartiles</b> divide ordered data into 4 parts: Q1 = P25, Q2 = P50 = median, Q3 = P75.</p>
+<div class="row2"><div class="box recipe"><span class="lbl">Method in this lecture</span><b>Position = (P / 100) × (n + 1)</b><ol><li>Sort the data.</li><li>Find the position (a place, not the answer).</li><li>Whole number: read that value. Decimal: lower value + fraction × (next − lower).</li></ol></div>
+<div class="ex"><span class="lbl">Example: plant heights</span>50, 60, 70, 80, 90, 100, 110, 120, 130; n + 1 = 10<br>
+P25: position 2.5 → 60 + 0.5 × (70 − 60) = 65<br>P50: position 5 → 90<br>P75: position 7.5 → 110 + 0.5 × (120 − 110) = 115
+<div class="ans">Q1 = 65, Q2 = 90, Q3 = 115</div></div></div>
+<div class="box trap"><span class="lbl">Lecture 7 uses another method</span>Lecture 7 takes Q1 and Q3 as the <b>medians of the lower and upper halves</b> (leave the median out if n is odd). The plant heights give 65 and 115 both ways, but answers can differ. For 12, 15, 18, 20, 22, 25, 28, 30, 35, 40 this lecture gives Q1 = 17.25 and Q3 = 31.25; the halves give 18 and 30. Always write which method you use.</div>
+<p><b>Why position matters:</b> X and Y both score 80. Class A (40, 50, 60, 70, <b>80</b>, 90, 100): X has position 5. Class B (40, 60, <b>80</b>, 84, 90, 95, 100): Y has position 3. Positions count from the lowest mark, so X did better compared with the class. Percentile = position / (n + 1) × 100: X = 62.5, Y = 37.5.</p>
+
+<h2><span class="num">9</span>Correlation</h2>
+<div class="eq">corr(x, y) = <span class="frac"><span>Σ (x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)</span><span>√<span class="sqrt">Σ (x<sub>i</sub> − x̄)² · Σ (y<sub>i</sub> − ȳ)²</span></span></span> &nbsp;&nbsp; from −1 to +1</div>
+<p>How two attributes vary together. <b>Sign = direction</b> (+ both rise together; − one rises while the other falls). <b>Size = strength</b> of the linear relationship (near ±1 strong, near 0 weak).</p>
+<figure><svg viewBox="0 0 760 134" role="img" aria-label="Five scatter plots from perfect positive to no correlation"><path d="M8 4V94H134" fill="none" stroke="#7a8496" stroke-width="1.3"/><line x1="14" y1="85" x2="128" y2="6" stroke="#d98324" stroke-width="1.3" stroke-dasharray="4 3"/><circle cx="20.0" cy="80.0" r="3.6" fill="#1f4e8c"/><circle cx="34.5" cy="70.2" r="3.6" fill="#1f4e8c"/><circle cx="49.0" cy="60.4" r="3.6" fill="#1f4e8c"/><circle cx="63.5" cy="50.6" r="3.6" fill="#1f4e8c"/><circle cx="78.0" cy="40.8" r="3.6" fill="#1f4e8c"/><circle cx="92.5" cy="31.0" r="3.6" fill="#1f4e8c"/><circle cx="107.0" cy="21.2" r="3.6" fill="#1f4e8c"/><circle cx="121.5" cy="11.4" r="3.6" fill="#1f4e8c"/><text x="71.0" y="112.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">+1</text><text x="71.0" y="129.0" font-size="13" text-anchor="middle" fill="#1b2230">perfect positive</text><path d="M162 4V94H288" fill="none" stroke="#7a8496" stroke-width="1.3"/><line x1="168" y1="85" x2="282" y2="6" stroke="#d98324" stroke-width="1.3" stroke-dasharray="4 3"/><circle cx="174.0" cy="71.0" r="3.6" fill="#1f4e8c"/><circle cx="188.5" cy="82.2" r="3.6" fill="#1f4e8c"/><circle cx="203.0" cy="47.4" r="3.6" fill="#1f4e8c"/><circle cx="217.5" cy="58.6" r="3.6" fill="#1f4e8c"/><circle cx="232.0" cy="54.8" r="3.6" fill="#1f4e8c"/><circle cx="246.5" cy="19.0" r="3.6" fill="#1f4e8c"/><circle cx="261.0" cy="31.2" r="3.6" fill="#1f4e8c"/><circle cx="275.5" cy="8.0" r="3.6" fill="#1f4e8c"/><text x="225.0" y="112.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">0 to +1</text><text x="225.0" y="129.0" font-size="13" text-anchor="middle" fill="#1b2230">positive</text><path d="M316 4V94H442" fill="none" stroke="#7a8496" stroke-width="1.3"/><circle cx="328.0" cy="30.0" r="3.6" fill="#1f4e8c"/><circle cx="342.5" cy="70.0" r="3.6" fill="#1f4e8c"/><circle cx="357.0" cy="48.0" r="3.6" fill="#1f4e8c"/><circle cx="371.5" cy="18.0" r="3.6" fill="#1f4e8c"/><circle cx="386.0" cy="78.0" r="3.6" fill="#1f4e8c"/><circle cx="400.5" cy="36.0" r="3.6" fill="#1f4e8c"/><circle cx="415.0" cy="66.0" r="3.6" fill="#1f4e8c"/><circle cx="429.5" cy="40.0" r="3.6" fill="#1f4e8c"/><text x="379.0" y="112.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">0</text><text x="379.0" y="129.0" font-size="13" text-anchor="middle" fill="#1b2230">no linear</text><path d="M470 4V94H596" fill="none" stroke="#7a8496" stroke-width="1.3"/><line x1="476" y1="7" x2="590" y2="86" stroke="#d98324" stroke-width="1.3" stroke-dasharray="4 3"/><circle cx="482.0" cy="21.0" r="3.6" fill="#1f4e8c"/><circle cx="496.5" cy="9.8" r="3.6" fill="#1f4e8c"/><circle cx="511.0" cy="44.6" r="3.6" fill="#1f4e8c"/><circle cx="525.5" cy="33.4" r="3.6" fill="#1f4e8c"/><circle cx="540.0" cy="37.2" r="3.6" fill="#1f4e8c"/><circle cx="554.5" cy="73.0" r="3.6" fill="#1f4e8c"/><circle cx="569.0" cy="60.8" r="3.6" fill="#1f4e8c"/><circle cx="583.5" cy="88.0" r="3.6" fill="#1f4e8c"/><text x="533.0" y="112.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">−1 to 0</text><text x="533.0" y="129.0" font-size="13" text-anchor="middle" fill="#1b2230">negative</text><path d="M624 4V94H750" fill="none" stroke="#7a8496" stroke-width="1.3"/><line x1="630" y1="7" x2="744" y2="86" stroke="#d98324" stroke-width="1.3" stroke-dasharray="4 3"/><circle cx="636.0" cy="12.0" r="3.6" fill="#1f4e8c"/><circle cx="650.5" cy="21.8" r="3.6" fill="#1f4e8c"/><circle cx="665.0" cy="31.6" r="3.6" fill="#1f4e8c"/><circle cx="679.5" cy="41.4" r="3.6" fill="#1f4e8c"/><circle cx="694.0" cy="51.2" r="3.6" fill="#1f4e8c"/><circle cx="708.5" cy="61.0" r="3.6" fill="#1f4e8c"/><circle cx="723.0" cy="70.8" r="3.6" fill="#1f4e8c"/><circle cx="737.5" cy="80.6" r="3.6" fill="#1f4e8c"/><text x="687.0" y="112.0" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">−1</text><text x="687.0" y="129.0" font-size="13" text-anchor="middle" fill="#1b2230">perfect negative</text></svg></figure>
+<div class="ex"><span class="lbl">Example: hours A = 2, 3, 4, 5, 6 and score B = 50, 55, 65, 70, 80 (slide exercise)</span>
+Means: 4 and 64. &nbsp; A − 4: −2, −1, 0, 1, 2. &nbsp; B − 64: −14, −9, 1, 6, 16.<br>
+Σ products = 28 + 9 + 0 + 6 + 32 = 75. &nbsp; Σ(A − 4)² = 10. &nbsp; Σ(B − 64)² = 196 + 81 + 1 + 36 + 256 = 570.<br>
+corr = 75 / √(10 × 570) = 75 / 75.50 = 0.993
+<div class="ans">+0.993: positive and very strong. More hours go with higher scores.</div></div>
+<div class="box trap"><span class="lbl">Common mistakes</span><ul><li>Finding the median or quartiles before sorting the data.</li><li>Dropping the minus sign when cubing: (−6)³ = −216.</li><li>Reading −0.9 as weaker than +0.5. The sign is only the direction.</li><li>Reading corr = 0 as "no relationship". It means no <b>linear</b> relationship; a U shape can give 0.</li></ul></div>
+
+<h2><span class="num">10</span>Quick self-test</h2>
+<div class="row2"><ol><li>Which center can you use for nominal data?</li><li>Mean 71, median 78, mode 85: which skew?</li><li>Data in cm: what is the unit of the variance?</li><li>You compute x̄ from the data: divide by n or n − 1?</li></ol><ol start="5"><li>μ = 1010, σ = 20: which value has z = −1.5?</li><li>What percentage of normal data is above z = +1?</li><li>n = 11: at which position is Q3?</li><li>Which chart for two numerical attributes?</li></ol></div>
+<p><b>Answers:</b> 1. Mode only. 2. Left. 3. cm². 4. n − 1. 5. 980. 6. 15.9%. 7. 0.75 × 12 = 9th. 8. Scatter plot.</p>
+
+</main></body></html>

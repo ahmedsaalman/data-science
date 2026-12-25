@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning and Regression - Short Revision</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+/* ---------- short revision sheet: compact ---------- */
+html{font-size:14px}
+main{padding:28px 34px 60px}
+.cover{padding-bottom:8px;margin-bottom:12px;border-bottom-width:2px}
+.cover h1{font-size:1.6rem;margin:2px 0 4px}
+.cover .sub{font-size:.9rem}
+h2{font-size:1.2rem;margin:20px 0 6px;padding-bottom:3px}
+h2 .num{font-size:.85rem;padding:1px 5px;margin-right:8px;vertical-align:2px}
+h3{font-size:1rem;margin:12px 0 4px}
+p{margin:5px 0} ul,ol{margin:5px 0;padding-left:20px} li{margin:1px 0}
+.box{padding:7px 12px;margin:8px 0;border-radius:8px}
+.eq{margin:6px 0;padding:2px 0}
+.tw{margin:7px 0} table{font-size:.86rem;margin:7px 0} th,td{padding:3px 7px}
+figure{margin:8px 0} figcaption{font-size:.8rem;margin-top:3px}
+.ex{border:1px solid var(--q-line);border-left:4px solid #d98324;border-radius:8px;background:#fffaf3;padding:7px 12px;margin:8px 0;break-inside:avoid}
+.ex>.lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--q);margin-bottom:2px}
+.ex .ans{margin:5px 0 2px;padding:4px 10px}
+.row2{gap:12px} .row2>*>:first-child{margin-top:0}
+@media print{
+  @page{size:A4;margin:12mm 12mm 13mm}
+  html{font-size:12.5px} main{padding:0}
+  h2{break-before:auto;break-after:avoid;margin-top:16px}
+  h3,.lbl{break-after:avoid}
+  .eq,.tw,tr,li,figure,.ex{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
+@media(max-width:640px){main{padding:18px 14px 50px}.row2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+
+<div class="cover"><div class="course">Data Science · Short revision</div><h1>Machine Learning and Regression</h1><p class="sub">Lectures 25–27</p></div>
+
+<h2><span class="num">1</span>Machine learning basics</h2>
+<div class="box def"><span class="lbl">Definitions</span>
+<p><b>Machine learning (ML)</b> is a branch of AI that lets computers learn patterns from data and use them to make predictions or decisions. <b>Traditional programming:</b> a programmer writes explicit rules. <b>ML:</b> we give examples and the algorithm learns the pattern.</p>
+<p><b>Mitchell (1998), well-posed learning problem:</b> a program learns from experience <b>E</b> with respect to task <b>T</b> and performance measure <b>P</b>, if its performance on T, as measured by P, improves with E.</p></div>
+<div class="tw"><table class="wide">
+<tr><th>Part</th><th>Meaning</th><th>Spam filter</th><th>Chess program</th></tr>
+<tr><td><b>T</b> Task</td><td>What the system is expected to do (an action)</td><td>Decide spam or not spam</td><td>Play chess</td></tr>
+<tr><td><b>E</b> Experience</td><td>Data or interactions used for learning</td><td>Emails already labelled</td><td>Games it has played</td></tr>
+<tr><td><b>P</b> Performance</td><td>Metric used to evaluate improvement (a number)</td><td>% classified correctly</td><td>% of games won</td></tr>
+</table></div>
+<p>If P does not improve with more E, no learning has occurred.</p>
+<p><b>Data science lifecycle:</b> 1 Understanding business problems → 2 Information acquisition → 3 Data preparation (cleaning, transformation) → 4 Exploratory data analysis → 5 Feature engineering → <b>6 Data modelling (ML is here)</b> → 7 Data visualisation (share findings).</p>
+<p><b>Data:</b> a set of records (examples, instances, cases), each with <b>k attributes</b> A<sub>1</sub>…A<sub>k</sub> and a pre-defined <b>class</b> (label). <b>Goal:</b> learn a classification model that predicts the class of new cases. In the ICU table, age, blood pressure, etc. are attributes; ICU admission (Yes/No) is the class; Patient_ID is only a name.</p>
+
+<h2><span class="num">2</span>Supervised and unsupervised learning</h2>
+<div class="tw"><table class="wide">
+<tr><th></th><th>Supervised</th><th>Unsupervised</th></tr>
+<tr><td><b>Data</b></td><td>Input x <b>with</b> its label y</td><td>x only, <b>no labels</b></td></tr>
+<tr><td><b>Learns</b></td><td>A mapping x → y</td><td>Groups (structure) in the data</td></tr>
+<tr><td><b>Example</b></td><td><b>Classification:</b> animal picture → cat, dog or bear</td><td><b>Clustering:</b> similar animal pictures put together</td></tr>
+</table></div>
+<p><b>Structured prediction</b> (supervised): the output is a structure, not one label. Examples: face detection (a set of boxes), language parsing (a parse tree).</p>
+<p><b>Forms of input x:</b> feature vector (tabular/numerical) · sequence (text, time series) · matrix (images) · graph (nodes and edges).</p>
+<div class="box recipe"><span class="lbl">Supervised learning is an optimisation problem</span><ol>
+<li>Learn a function f: x → y, with prediction <span class="m">ŷ<sub>i</sub> = f(x<sub>i</sub>; θ)</span>.</li>
+<li>Define a loss function L that measures the error between predicted and true labels.</li>
+<li>Choose the learnable parameters θ that make <span class="m">Σ L(ŷ<sub>i</sub>, y<sub>i</sub>)</span> over the training data as small as possible.</li></ol></div>
+<div class="row2"><div>
+<h3>Two steps: training, then testing</h3>
+<p><b>Training</b> data teaches the model. <b>Unseen test</b> data evaluates it afterwards.</p>
+<div class="eq">Accuracy = <span class="frac"><span>correct classifications</span><span>total test cases</span></span></div>
+<p>87 of 100 test emails correct: accuracy 87%. Never report accuracy on training data; the model has already seen those answers.</p></div>
+<div><h3>Fundamental assumption of learning</h3>
+<p>Training and test data come from the <b>same distribution</b>. Often not fully true. When they differ it is <b>data shift</b>: the model may <b>generalise poorly</b> and <b>lose accuracy</b>.</p>
+<p>Fix: the training set must represent real-world conditions as closely as possible.</p></div></div>
+
+<h2><span class="num">3</span>Regression vs classification; loss vs cost</h2>
+<div class="tw"><table class="wide">
+<tr><th></th><th>Regression</th><th>Classification</th></tr>
+<tr><td><b>Output</b></td><td><b>Continuous</b> value (price, temperature)</td><td><b>Discrete</b> value (0 or 1; cat, dog, bear)</td></tr>
+<tr><td><b>Error functions</b></td><td><b>MSE</b> = mean of (y − ŷ)²<br><b>MAE</b> = mean of |y − ŷ|</td><td><b>Binary cross entropy:</b> two classes<br><b>Categorical cross entropy:</b> more than two classes</td></tr>
+</table></div>
+<p><b>Loss</b> = error of <b>one</b> example. <b>Cost</b> = the losses of <b>all</b> training examples combined into one number.</p>
+<div class="ex"><span class="lbl">Example: MSE and MAE</span>y = 200, 250, 300, 180 and ŷ = 210, 240, 330, 180. Errors y − ŷ: −10, 10, −30, 0.
+<div class="ans">MSE = (100 + 100 + 900 + 0)/4 = 275 &nbsp; · &nbsp; MAE = (10 + 10 + 30 + 0)/4 = 12.5. Squaring makes large errors count more.</div></div>
+
+<h2><span class="num">4</span>Simple linear regression</h2>
+<p><b>Regression analysis</b> develops an equation showing how variables are related. A learning algorithm uses the training set to produce h, which takes x (house size) and returns an estimated y (price).</p>
+<div class="tw"><table class="wide">
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>m</b></td><td>Number of training examples</td></tr>
+<tr><td><b>x</b>: input, feature, <b>independent</b> variable</td><td>Used to predict</td></tr>
+<tr><td><b>y</b>: output, target, <b>dependent</b> variable</td><td>The variable being predicted</td></tr>
+<tr><td><b>Simple</b> (univariate) linear regression</td><td>One independent and one dependent variable, related by a straight line</td></tr>
+<tr><td><b>Multiple</b> regression</td><td>Two or more independent variables</td></tr>
+<tr><td><b>Regression model</b></td><td><span class="m">y = b<sub>0</sub> + b<sub>1</sub>x + ε</span>: the <b>actual</b> y; ε = error term, a random variable; b<sub>0</sub>, b<sub>1</sub> = parameters</td></tr>
+<tr><td><b>Regression equation</b></td><td><span class="m">ŷ = b<sub>0</sub> + b<sub>1</sub>x</span>: the <b>predicted</b> (expected) y, on the line, no ε</td></tr>
+<tr><td><b>b<sub>0</sub></b>, intercept (c in y = mx + c)</td><td>Value of ŷ when x = 0</td></tr>
+<tr><td><b>b<sub>1</sub></b>, slope (m in y = mx + c)</td><td>Change in ŷ when x rises by 1; from two points: (y<sub>2</sub> − y<sub>1</sub>) / (x<sub>2</sub> − x<sub>1</sub>)</td></tr>
+</table></div>
+<figure><svg viewBox="0 0 840 182" role="img" aria-label="Effect of slope and intercept"><line x1="30.0" y1="170.0" x2="252.0" y2="170.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="260.0,170.0 252.0,173.6 252.0,166.4" fill="#5b6475"/><line x1="30.0" y1="170.0" x2="30.0" y2="38.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="30.0,30.0 33.6,38.0 26.4,38.0" fill="#5b6475"/><text x="145.0" y="18.0" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Sign of the slope</text><line x1="30.0" y1="150.0" x2="180.0" y2="45.0" stroke="#1d6b3a" stroke-width="3"/><text x="185.0" y="50.0" font-size="14" fill="#1d6b3a" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">b<tspan dy="4" font-size="11">1</tspan><tspan dy="-4">&#8203;</tspan> &gt; 0</text><line x1="30.0" y1="60.0" x2="180.0" y2="155.0" stroke="#9b1c1c" stroke-width="3"/><text x="185.0" y="158.0" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">b<tspan dy="4" font-size="11">1</tspan><tspan dy="-4">&#8203;</tspan> &lt; 0</text><line x1="30.0" y1="105.0" x2="180.0" y2="105.0" stroke="#1f4e8c" stroke-width="3"/><text x="185.0" y="110.0" font-size="14" fill="#1f4e8c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">b<tspan dy="4" font-size="11">1</tspan><tspan dy="-4">&#8203;</tspan> = 0</text><line x1="305.0" y1="170.0" x2="527.0" y2="170.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="535.0,170.0 527.0,173.6 527.0,166.4" fill="#5b6475"/><line x1="305.0" y1="170.0" x2="305.0" y2="38.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="305.0,30.0 308.6,38.0 301.4,38.0" fill="#5b6475"/><text x="420.0" y="18.0" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Change b<tspan dy="4" font-size="11">0</tspan><tspan dy="-4">&#8203;</tspan>: line shifts</text><line x1="305.0" y1="130.0" x2="475.0" y2="80.0" stroke="#1f4e8c" stroke-width="3"/><text x="480.0" y="84.0" font-size="14" fill="#1f4e8c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">l<tspan dy="4" font-size="11">1</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="305.0" y1="95.0" x2="475.0" y2="45.0" stroke="#1d6b3a" stroke-width="3"/><text x="480.0" y="49.0" font-size="14" fill="#1d6b3a" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">b<tspan dy="4" font-size="11">0</tspan><tspan dy="-4">&#8203;</tspan> up</text><line x1="305.0" y1="160.0" x2="475.0" y2="110.0" stroke="#9b1c1c" stroke-width="3"/><text x="480.0" y="115.0" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">b<tspan dy="4" font-size="11">0</tspan><tspan dy="-4">&#8203;</tspan> down</text><line x1="580.0" y1="170.0" x2="802.0" y2="170.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="810.0,170.0 802.0,173.6 802.0,166.4" fill="#5b6475"/><line x1="580.0" y1="170.0" x2="580.0" y2="38.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="580.0,30.0 583.6,38.0 576.4,38.0" fill="#5b6475"/><text x="695.0" y="18.0" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Change b<tspan dy="4" font-size="11">1</tspan><tspan dy="-4">&#8203;</tspan>: line turns</text><line x1="580.0" y1="140.0" x2="750.0" y2="90.0" stroke="#1f4e8c" stroke-width="3"/><text x="755.0" y="94.0" font-size="14" fill="#1f4e8c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">l<tspan dy="4" font-size="11">1</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="580.0" y1="140.0" x2="750.0" y2="45.0" stroke="#1d6b3a" stroke-width="3"/><text x="755.0" y="49.0" font-size="14" fill="#1d6b3a" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">b<tspan dy="4" font-size="11">1</tspan><tspan dy="-4">&#8203;</tspan> up</text><line x1="580.0" y1="140.0" x2="750.0" y2="128.0" stroke="#9b1c1c" stroke-width="3"/><text x="755.0" y="132.0" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">b<tspan dy="4" font-size="11">1</tspan><tspan dy="-4">&#8203;</tspan> down</text><circle cx="580.0" cy="140.0" r="5" fill="#1b2230" stroke="#fff" stroke-width="1.2"/><text x="590.0" y="162.0" font-size="13" fill="#5b6475" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">(0, b<tspan dy="4" font-size="11">0</tspan><tspan dy="-4">&#8203;</tspan>) fixed</text></svg><figcaption>b<sub>1</sub> &gt; 0 positive relationship, &lt; 0 negative, = 0 none. Changing b<sub>0</sub> gives a parallel line; changing b<sub>1</sub> changes the angle θ; changing both does both.</figcaption></figure>
+
+<h2><span class="num">5</span>Least squares method</h2>
+<div class="row2"><div>
+<p>d<sub>i</sub> = y<sub>i</sub> − ŷ<sub>i</sub>: <b>vertical</b> distance from line to point. Choose b<sub>0</sub> and b<sub>1</sub> to make the total smallest:</p>
+<div class="eq">Error = d<sub>1</sub>² + d<sub>2</sub>² + … + d<sub>n</sub>²</div>
+<p>Squaring stops + and − distances cancelling.</p><p><b>Checks:</b> x − x̄ and y − ȳ each add to 0; the line passes through (x̄, ȳ).</p></div>
+<div class="box recipe"><span class="lbl">Formulas (slope first)</span>
+<div class="eq">b<sub>1</sub> = <span class="frac"><span>Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)</span><span>Σ(x<sub>i</sub> − x̄)²</span></span> &nbsp;&nbsp; b<sub>0</sub> = ȳ − b<sub>1</sub>x̄</div>
+<p>x̄, ȳ = means. Make the columns x − x̄, y − ȳ, product and <span style="white-space:nowrap">(x − x̄)²</span>, then add.</p></div></div>
+<div class="ex"><span class="lbl">Example: Reed Auto</span>
+<div class="row2"><div>
+<p>x = TV ads, y = cars sold. x̄ = 10/5 = 2, ȳ = 100/5 = 20</p>
+<div class="tw"><table class="wide">
+<tr><th class="r">x</th><th class="r">y</th><th class="r">x − x̄</th><th class="r">y − ȳ</th><th class="r">product</th><th class="r">(x − x̄)²</th></tr>
+<tr><td class="r">1</td><td class="r">14</td><td class="r">−1</td><td class="r">−6</td><td class="r">6</td><td class="r">1</td></tr>
+<tr><td class="r">3</td><td class="r">24</td><td class="r">1</td><td class="r">4</td><td class="r">4</td><td class="r">1</td></tr>
+<tr><td class="r">2</td><td class="r">18</td><td class="r">0</td><td class="r">−2</td><td class="r">0</td><td class="r">0</td></tr>
+<tr><td class="r">1</td><td class="r">17</td><td class="r">−1</td><td class="r">−3</td><td class="r">3</td><td class="r">1</td></tr>
+<tr><td class="r">3</td><td class="r">27</td><td class="r">1</td><td class="r">7</td><td class="r">7</td><td class="r">1</td></tr>
+<tr><td class="r"><b>10</b></td><td class="r"><b>100</b></td><td class="r"><b>0</b></td><td class="r"><b>0</b></td><td class="r hl">20</td><td class="r hl">4</td></tr>
+</table></div>
+<p>b<sub>1</sub> = 20/4 = 5, &nbsp;b<sub>0</sub> = 20 − 5(2) = 10</p>
+</div><figure><svg viewBox="0 0 420 250" role="img" aria-label="Reed Auto data with least squares line"><line x1="50.0" y1="210.0" x2="392.0" y2="210.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="400.0,210.0 392.0,213.6 392.0,206.4" fill="#5b6475"/><line x1="50.0" y1="210.0" x2="50.0" y2="22.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="50.0,14.0 53.6,22.0 46.4,22.0" fill="#5b6475"/><text x="58.0" y="20.0" font-size="13" fill="#5b6475" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Cars sold (y)</text><text x="50.0" y="227.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">0</text><text x="135.0" y="227.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">1</text><text x="220.0" y="227.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">2</text><text x="305.0" y="227.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">3</text><text x="390.0" y="227.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">4</text><text x="43.0" y="178.0" font-size="13" fill="#5b6475" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">10</text><line x1="50.0" y1="173.0" x2="390.0" y2="173.0" stroke="#e3e7ee" stroke-width="1"/><text x="43.0" y="104.0" font-size="13" fill="#5b6475" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">20</text><line x1="50.0" y1="99.0" x2="390.0" y2="99.0" stroke="#e3e7ee" stroke-width="1"/><text x="43.0" y="30.0" font-size="13" fill="#5b6475" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">30</text><line x1="50.0" y1="25.0" x2="390.0" y2="25.0" stroke="#e3e7ee" stroke-width="1"/><text x="225.0" y="244.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">TV ads (x)</text><line x1="50.0" y1="173.0" x2="390.0" y2="25.0" stroke="#1f4e8c" stroke-width="2.5"/><line x1="135.0" y1="136.0" x2="135.0" y2="143.4" stroke="#9b1c1c" stroke-width="3"/><circle cx="135.0" cy="143.4" r="5" fill="#1b2230" stroke="#fff" stroke-width="1.2"/><line x1="305.0" y1="62.0" x2="305.0" y2="69.4" stroke="#9b1c1c" stroke-width="3"/><circle cx="305.0" cy="69.4" r="5" fill="#1b2230" stroke="#fff" stroke-width="1.2"/><line x1="220.0" y1="99.0" x2="220.0" y2="113.8" stroke="#9b1c1c" stroke-width="3"/><circle cx="220.0" cy="113.8" r="5" fill="#1b2230" stroke="#fff" stroke-width="1.2"/><line x1="135.0" y1="136.0" x2="135.0" y2="121.2" stroke="#1d6b3a" stroke-width="3"/><circle cx="135.0" cy="121.2" r="5" fill="#1b2230" stroke="#fff" stroke-width="1.2"/><line x1="305.0" y1="62.0" x2="305.0" y2="47.2" stroke="#1d6b3a" stroke-width="3"/><circle cx="305.0" cy="47.2" r="5" fill="#1b2230" stroke="#fff" stroke-width="1.2"/><text x="212.0" y="85.0" font-size="14" fill="#1f4e8c" text-anchor="end" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">ŷ = 10 + 5x</text><text x="295.0" y="45.2" font-size="14" fill="#1d6b3a" text-anchor="end" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">d = +2</text><text x="230.0" y="123.8" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">d = −2</text><circle cx="390.0" cy="25.0" r="5" fill="#1f4e8c" stroke="#fff" stroke-width="1.2"/><text x="402.0" y="13.0" font-size="14" fill="#1f4e8c" text-anchor="end" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">x = 4: 30</text></svg></figure></div>
+<p><b>Meaning:</b> each extra ad goes with 5 more cars; with no ads, 10 cars are expected. <b>Total squared error:</b> d = −1, −1, −2, 2, 2, so 1 + 1 + 4 + 4 + 4 = 14, the least any line can give.</p>
+<div class="ans">Answer: ŷ = 10 + 5x; for 4 ads, ŷ = 10 + 5(4) = 30 cars.</div></div>
+
+<h2><span class="num">6</span>Multiple regression and the normal equation</h2>
+<div class="eq">ŷ = b<sub>0</sub> + b<sub>1</sub>x<sub>1</sub> + b<sub>2</sub>x<sub>2</sub> + … + b<sub>n</sub>x<sub>n</sub> = Xθ</div>
+<p>Each coefficient is the estimated contribution of one feature, <b>holding the other features fixed</b>. <b>X</b> = design matrix (one row per example, first column all 1s for the intercept); <b>θ</b> = [b<sub>0</sub>, b<sub>1</sub>, …, b<sub>n</sub>]<sup>T</sup>; <b>y</b> = vector of actual targets.</p>
+<div class="ex"><span class="lbl">Example: house price</span><span class="m">ŷ = 2 + 0.05x<sub>1</sub> + 3x<sub>2</sub></span> ($1000s). Each unit of area x<sub>1</sub> adds $50 (bedrooms fixed); each bedroom x<sub>2</sub> adds $3,000 (area fixed).
+<div class="ans">Area 1000, 3 bedrooms: ŷ = 2 + 50 + 9 = 61, i.e. $61,000</div></div>
+<div class="row2"><div>
+<div class="box def"><span class="lbl">Normal equation</span><div class="eq"><b>θ = (X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup>y</b></div>Direct method for the least-squares parameters, valid when X<sup>T</sup>X is <b>invertible</b>.</div>
+<p><b>Good:</b> no learning rate, no repeated (gradient-descent) steps.</p></div>
+<div class="box recipe"><span class="lbl">Derivation</span><ol>
+<li>E = (y − Xθ)<sup>T</sup>(y − Xθ)</li>
+<li>E = y<sup>T</sup>y − 2θ<sup>T</sup>X<sup>T</sup>y + θ<sup>T</sup>X<sup>T</sup>Xθ</li>
+<li>∂E/∂θ = −2X<sup>T</sup>y + 2X<sup>T</sup>Xθ = 0</li>
+<li>X<sup>T</sup>Xθ = X<sup>T</sup>y</li>
+<li>Multiply on the left by (X<sup>T</sup>X)<sup>−1</sup>: &nbsp;θ = (X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup>y</li></ol></div></div>
+<p><b>Limits:</b> with very large feature sets, computing and inverting X<sup>T</sup>X is expensive. If X<sup>T</sup>X is <b>singular</b> (e.g. x<sub>2</sub> = 2x<sub>1</sub>), use the pseudoinverse or regularization.</p>
+<div class="ex"><span class="lbl">Example (slides 47–48)</span>
+<p>Model <span class="m">ŷ = θ<sub>0</sub> + θ<sub>1</sub>x<sub>1</sub> + θ<sub>2</sub>x<sub>2</sub> + θ<sub>3</sub>x<sub>3</sub></span>. Rows (x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub> | y): (1, 1, 1 | 6), (2, 1, 0 | 8), (1, 2, 0 | 9), (2, 2, 1 | 11).</p>
+<div class="eq">X = <span class="m" style="display:inline-grid;grid-template-columns:repeat(4,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>2</span><span>1</span><span>0</span><span>1</span><span>1</span><span>2</span><span>0</span><span>1</span><span>2</span><span>2</span><span>1</span></span> &nbsp; X<sup>T</sup>X = <span class="m" style="display:inline-grid;grid-template-columns:repeat(4,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>4</span><span>6</span><span>6</span><span>2</span><span>6</span><span>10</span><span>9</span><span>3</span><span>6</span><span>9</span><span>10</span><span>3</span><span>2</span><span>3</span><span>3</span><span>2</span></span> &nbsp; X<sup>T</sup>y = <span class="m" style="display:inline-grid;grid-template-columns:repeat(1,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>34</span><span>53</span><span>54</span><span>17</span></span></div>
+<p><b>Way 1, simultaneous equations:</b> remove θ<sub>0</sub> with row 1. (X<sup>T</sup>X is symmetric; top-left = number of examples.)</p>
+<ul><li>R2 − 1.5R1: θ<sub>1</sub> = 53 − 51 = 2 &nbsp;·&nbsp; R3 − 1.5R1: θ<sub>2</sub> = 54 − 51 = 3 &nbsp;·&nbsp; R4 − 0.5R1: θ<sub>3</sub> = 17 − 17 = 0</li>
+<li>R1: 4θ<sub>0</sub> + 6(2) + 6(3) + 2(0) = 34, so θ<sub>0</sub> = 1</li></ul></div>
+<div class="ex"><span class="lbl">Same example by the inverse</span><p><b>Way 2, inverse:</b> θ = (X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup>y (row-reduce [X<sup>T</sup>X | I] to [I | inverse]):</p>
+<div class="eq">θ = <span class="m" style="display:inline-grid;grid-template-columns:repeat(4,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>5</span><span>−1.5</span><span>−1.5</span><span>−0.5</span><span>−1.5</span><span>1</span><span>0</span><span>0</span><span>−1.5</span><span>0</span><span>1</span><span>0</span><span>−0.5</span><span>0</span><span>0</span><span>1</span></span><span class="m" style="display:inline-grid;grid-template-columns:repeat(1,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>34</span><span>53</span><span>54</span><span>17</span></span> = <span class="m" style="display:inline-grid;grid-template-columns:repeat(1,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>1</span><span>2</span><span>3</span><span>0</span></span></div>
+<div class="ans">Answer: ŷ = 1 + 2x<sub>1</sub> + 3x<sub>2</sub> + 0x<sub>3</sub>. It fits all four prices exactly (6, 8, 9, 11).</div></div>
+
+<div class="box trap"><span class="lbl">Common mistakes</span><ul>
+<li>b<sub>0</sub> = ȳ − b<sub>1</sub>x̄ with a <b>negative</b> b<sub>1</sub> becomes an addition. Dividing by Σ(y − ȳ)² instead of Σ(x − x̄)².</li>
+<li>Multiplying the column totals (0 × 0). Multiply row by row, then add.</li>
+<li>Forgetting the column of 1s in X, or writing θ = X<sup>−1</sup>y (X is usually not square).</li>
+<li>Saying a bigger coefficient always matters more: 3 &gt; 0.05, but they are per bedroom and per unit of area.</li>
+<li><b>Same symbol, two meanings in the slides:</b> θ<sub>1</sub>…θ<sub>4</sub> on slides 34–38 are angles, later θ is the parameter vector. ε is one observation’s error on slide 24, but slide 39 also uses it for the total squared error. n counts examples in the error sum, but features in ŷ = b<sub>0</sub> + … + b<sub>n</sub>x<sub>n</sub>.</li></ul></div>
+
+<h2><span class="num">7</span>Quick self-test</h2>
+<ol>
+<li>Grouping customers from unlabelled purchase histories: which type of learning, and which task?</li>
+<li>Which error function suits (a) house price, (b) tumour harmful or not, (c) cat, dog or bear?</li>
+<li>A model trained on city flats fails on country houses. Name the problem.</li>
+<li>A line passes through (2, 9) and (6, 17). Find its equation and ŷ at x = 5.</li>
+<li>x = 1, 3, 4, 5, 7 and y = 19, 15, 14, 10, 7. Find ŷ, and predict for x = 6.</li>
+<li>What is the difference between y = b<sub>0</sub> + b<sub>1</sub>x + ε and ŷ = b<sub>0</sub> + b<sub>1</sub>x?</li>
+<li>When does the normal equation fail, and what do you use instead?</li>
+</ol>
+<p><b>Answers:</b> (1) Unsupervised, clustering. (2) MSE or MAE; binary cross entropy; categorical cross entropy. (3) Data shift. (4) ŷ = 5 + 2x; 15. (5) b<sub>1</sub> = −41/20 = −2.05, b<sub>0</sub> = 13 + 8.2 = 21.2, ŷ = 21.2 − 2.05x; 8.9. (6) The model gives the actual y with its error; the equation gives the predicted y. (7) When X<sup>T</sup>X is singular; pseudoinverse or regularization.</p>
+
+</main></body></html>

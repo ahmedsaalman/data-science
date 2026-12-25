@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Selection (Filter and Wrapper) - Short Revision</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+/* ---------- short revision sheet: compact ---------- */
+html{font-size:14px}
+main{padding:28px 34px 60px}
+.cover{padding-bottom:8px;margin-bottom:12px;border-bottom-width:2px}
+.cover h1{font-size:1.6rem;margin:2px 0 4px}
+.cover .sub{font-size:.9rem}
+h2{font-size:1.2rem;margin:20px 0 6px;padding-bottom:3px}
+h2 .num{font-size:.85rem;padding:1px 5px;margin-right:8px;vertical-align:2px}
+h3{font-size:1rem;margin:12px 0 4px}
+p{margin:5px 0} ul,ol{margin:5px 0;padding-left:20px} li{margin:1px 0}
+.box{padding:7px 12px;margin:8px 0;border-radius:8px}
+.eq{margin:6px 0;padding:2px 0}
+.tw{margin:7px 0} table{font-size:.86rem;margin:7px 0} th,td{padding:3px 7px}
+figure{margin:8px 0} figcaption{font-size:.8rem;margin-top:3px}
+.ex{border:1px solid var(--q-line);border-left:4px solid #d98324;border-radius:8px;background:#fffaf3;padding:7px 12px;margin:8px 0;break-inside:avoid}
+.ex>.lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--q);margin-bottom:2px}
+.ex .ans{margin:5px 0 2px;padding:4px 10px}
+.row2{gap:12px} .row2>*>:first-child{margin-top:0}
+@media print{
+  @page{size:A4;margin:12mm 12mm 13mm}
+  html{font-size:12.5px} main{padding:0}
+  h2{break-before:auto;break-after:avoid;margin-top:16px}
+  h3,.lbl{break-after:avoid}
+  .eq,.tw,tr,li,figure,.ex{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
+@media(max-width:640px){main{padding:18px 14px 50px}.row2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="cover"><div class="course">Data Science · Short revision</div><h1>Feature Selection: Filter and Wrapper Methods</h1><p class="sub">Lectures 15–17</p></div>
+
+<h2><span class="num">1</span>Feature engineering</h2>
+<p><b>Feature engineering</b> = creating new features, transforming existing ones, selecting relevant ones or extracting useful ones from raw data, so that ML models learn better. It is <b>stage 5 of 7</b> in the lifecycle: business problem → information acquisition → data preparation → EDA → <b>feature engineering</b> → modeling → visualization.</p>
+<div class="tw"><table class="wide"><tr><th>Task</th><th>What it does</th><th>Example</th></tr>
+<tr><td><b>Creation</b></td><td>New variable from <b>one raw field</b></td><td>age, is_weekend, word_count, sentiment_score</td></tr>
+<tr><td><b>Construction / interaction</b></td><td>Combines <b>two or more existing</b> features</td><td>BMI = weight / height²; savings_ratio = income / expenses; city × product_category</td></tr>
+<tr><td><b>Transformation</b></td><td>Scales, normalises, reshapes</td><td>income → 0–1 scale</td></tr>
+<tr><td><b>Encoding</b></td><td>Category → number</td><td>Yes / No → 1 / 0</td></tr>
+<tr><td><b>Selection</b></td><td>Keeps some <b>original, unchanged</b> features</td><td>{X1…X5} → {X1, X3, X5}; easy to interpret</td></tr>
+<tr><td><b>Extraction (reduction)</b></td><td>Turns the originals into fewer <b>new</b> features</td><td>PCA, autoencoders; harder to interpret</td></tr></table></div>
+<div class="row2"><div><h3>Why reduce? (1,000 features, 50 useful)</h3><ul><li>High computation cost, longer training</li><li>Overfitting (model learns noise)</li><li>Curse of dimensionality (data thinly spread)</li><li>Multicollinearity (inputs correlated with each other)</li><li>Poor interpretability, hard to visualise</li><li>Storage and data-collection cost</li></ul></div>
+<div><h3>Advantages of feature selection</h3><p>Better accuracy, less overfitting, easier interpretation, faster training, cost efficiency.</p>
+<h3>Applications</h3><p>CRM, text mining, image retrieval, microarray and protein data, face / digit recognition, intrusion detection. <b>Document classification:</b> thousands of terms (features) → reduce, then classify.</p></div></div>
+
+<h2><span class="num">2</span>Three families of selection methods</h2>
+<div class="tw"><table class="wide"><tr><th>Family</th><th>How to recognise it</th><th>Members</th></tr>
+<tr><td><b>Filter</b></td><td>Statistics only, <b>no model</b> is trained to choose</td><td>Correlation, mutual information, mRMR, low variance filter</td></tr>
+<tr><td><b>Wrapper</b></td><td>Model trained <b>again and again</b> on different subsets</td><td>Forward, backward, recursive feature elimination, genetic algorithm, exhaustive</td></tr>
+<tr><td><b>Embedded</b></td><td>Selection happens <b>inside one training</b></td><td>Lasso (L1), Ridge (L2): next deck</td></tr></table></div>
+
+<h2><span class="num">3</span>Filter methods</h2>
+<p>Rank features against the target with <b>univariate scores</b> (one feature at a time); keep the highest. No ML model.</p>
+<figure><svg viewBox="0 0 840 130" role="img" aria-label="Two phase filter process"><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6475"/></marker></defs><defs><marker id="pr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b1c1c"/></marker></defs><text x="48" y="72" font-size="13" fill="#1b2230" text-anchor="middle">full set</text><polyline points="80,68 106,68" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#pa)"/><rect x="108" y="42" width="122" height="52" rx="7" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.5"/><text x="169.0" y="64.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Generate</text><text x="169.0" y="81.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">a subset</text><polyline points="230,68 256,68" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#pa)"/><rect x="258" y="42" width="122" height="52" rx="7" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.5"/><text x="319.0" y="64.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Measure</text><text x="319.0" y="81.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">(statistic)</text><polyline points="380,68 406,68" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#pa)"/><path d="M460 32L512 68L460 104L408 68Z" fill="#fff4e6" stroke="#d98324" stroke-width="1.5"/><text x="460" y="66" font-size="13" fill="#1b2230" text-anchor="middle" font-weight="700">Good or</text><text x="460" y="82" font-size="13" fill="#1b2230" text-anchor="middle" font-weight="700">stop?</text><polyline points="460,32 460,18 169,18 169,40" fill="none" stroke="#9b1c1c" stroke-width="1.6" marker-end="url(#pr)"/><text x="315" y="13" font-size="13" fill="#9b1c1c" text-anchor="middle" font-weight="700">No: try another subset</text><polyline points="512,68 566,68" fill="none" stroke="#1d6b3a" stroke-width="1.6" marker-end="url(#pa)"/><text x="538" y="60" font-size="13" fill="#1d6b3a" text-anchor="middle" font-weight="700">Yes</text><rect x="568" y="42" width="116" height="52" rx="7" fill="#eaf6ee" stroke="#1d6b3a" stroke-width="1.5"/><text x="626.0" y="64.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Learning</text><text x="626.0" y="81.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">algorithm</text><polyline points="684,68 712,68" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#pa)"/><rect x="714" y="42" width="116" height="52" rx="7" fill="#eaf6ee" stroke="#1d6b3a" stroke-width="1.5"/><text x="772.0" y="64.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Testing</text><text x="772.0" y="81.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">→ accuracy</text><text x="260" y="122" font-size="13" fill="#1f4e8c" text-anchor="middle" font-weight="700">Phase 1: choose the subset (no model)</text><text x="690" y="122" font-size="13" fill="#1d6b3a" text-anchor="middle" font-weight="700">Phase 2: train and test once</text></svg></figure>
+<div class="box recipe"><span class="lbl">Filter checklist</span>Remove: constant columns, quasi-constant columns, duplicate rows. Keep: <b>high correlation with the target</b>, high information gain / MI, <b>low correlation among features</b> (avoids multicollinearity, more stable model).</div>
+<div class="ex"><span class="lbl">Example: correlation filter for house price</span>Rule: keep |r| ≥ 0.30 with price; if two kept features have |r| &gt; 0.80, drop the weaker one.<br>r with price: Area 0.82, Rooms 0.76, Distance −0.55, House age −0.48, Door code 0.04. Area–Rooms = 0.88.<br>Door code fails (0.04). Area and Rooms are redundant (0.88), and Rooms is weaker with price, so drop Rooms.<div class="ans">Answer: {Area, Distance, House age}. Rank by |r|: the sign shows only direction.</div></div>
+
+<h3>Which statistic? Look at the input type, then the output type</h3>
+<div class="tw"><table class="wide"><tr><th>Input (feature)</th><th>Output (target)</th><th>Statistic</th><th>Example</th></tr>
+<tr><td>Numerical</td><td>Numerical</td><td><b>Pearson's, Spearman's</b></td><td>study hours → marks</td></tr>
+<tr><td>Numerical</td><td>Categorical</td><td><b>ANOVA, Kendall's</b></td><td>blood sugar → diabetic Yes/No</td></tr>
+<tr><td>Categorical</td><td>Numerical</td><td><b>ANOVA, Kendall's</b></td><td>city → house price</td></tr>
+<tr><td>Categorical</td><td>Categorical</td><td><b>Chi-squared, mutual information</b></td><td>gender → product category</td></tr></table></div>
+
+<h3>Mutual information (MI)</h3>
+<p>How much knowing one variable tells us about another. <b>0 = independent</b>; larger = more relevant; never negative in total.</p>
+<div class="eq">MI(X; Y) = Σ<sub>x</sub> Σ<sub>y</sub> P(x, y) · log<sub>2</sub> ( <span class="frac"><span>P(x, y)</span><span>P(x) P(y)</span></span> )</div>
+<p>P(x, y) = cell count ÷ total; P(x), P(y) = row and column totals ÷ total. The slide gives no log base; here base 2 (the base never changes the ranking). A cell with P(x, y) = 0 adds 0.</p>
+<div class="ex"><span class="lbl">Example: 10 patients. BMI High: 4 Yes, 1 No. BMI Normal: 1 Yes, 4 No</span>
+All totals are 5, so P(x) P(y) = 0.5 × 0.5 = 0.25 in every cell.
+<div class="tw"><table><tr><th>Cells</th><th>P(x, y)</th><th>Ratio</th><th>log<sub>2</sub></th><th>Term = P(x, y) × log<sub>2</sub></th></tr>
+<tr><td>High–Yes, Normal–No</td><td class="r">0.4</td><td class="r">0.4 / 0.25 = 1.6</td><td class="r">0.678</td><td class="r">0.271 each</td></tr>
+<tr><td>High–No, Normal–Yes</td><td class="r">0.1</td><td class="r">0.1 / 0.25 = 0.4</td><td class="r">−1.322</td><td class="r">−0.132 each</td></tr></table></div>
+<div class="ans">Answer: MI = 2(0.271) − 2(0.132) = 0.278. A feature with half Yes, half No in every group has ratio 1, so MI = 0.</div></div>
+
+<h3>mRMR: minimum redundancy, maximum relevance</h3>
+<div class="eq">mRMR(f) = MI(f; Target) − <span class="frac"><span>1</span><span>|S|</span></span> Σ<sub>s ∈ S</sub> MI(f; s) &nbsp; = &nbsp; relevance − average redundancy</div>
+<p>f = candidate feature, S = set of features <b>already selected</b>, |S| = how many. The chosen set is informative and diverse.</p>
+<div class="box recipe"><span class="lbl">Steps</span>(1) S is empty: pick the highest relevance. (2) Score every remaining feature against S. (3) Add the highest score. (4) S changed, so <b>recompute all scores</b> and repeat.</div>
+<div class="ex"><span class="lbl">Example: predict diabetes. MI with target (slide): BMI 0.45, Weight 0.40, Age 0.25</span>
+<b>Assumed</b> values (the slide gives none): MI(Age; BMI) = 0.10, MI(Weight; BMI) = 0.35, MI(Weight; Age) = 0.11.
+<div class="tw"><table><tr><th>Round</th><th>S before</th><th>Scores</th><th>Pick</th></tr>
+<tr><td>1</td><td>{ }</td><td>relevance only: 0.45, 0.40, 0.25</td><td><b>BMI</b></td></tr>
+<tr><td>2</td><td>{BMI}</td><td>Age: 0.25 − 0.10 = <b>0.15</b>; Weight: 0.40 − 0.35 = 0.05</td><td><b>Age</b></td></tr>
+<tr><td>3</td><td>{BMI, Age}</td><td>Weight: 0.40 − (0.35 + 0.11)/2 = 0.40 − 0.23 = 0.17</td><td>Weight</td></tr></table></div>
+<div class="ans">Answer: BMI → Age → Weight. Weight is more relevant than Age but mostly repeats BMI.</div></div>
+
+<div style="break-inside:avoid"><h3>Low variance filter</h3>
+<p>No change = no predictive value. <b>Zero variance (constant): always remove. Quasi-constant: optionally remove.</b></p>
+<div class="eq">σ² = <span class="frac"><span>Σ(x − x̄)²</span><span>n</span></span> &nbsp; (divide by n, as on the slide)</div></div>
+<div class="box recipe"><span class="lbl">Steps</span>(1) Drop ID, set the target aside. (2) <b>Normalise</b>: min-max, x′ = (x − min)/(max − min). (3) Variance of each feature. (4) Keep features with variance above the threshold (slide: 0.006).</div>
+<div class="ex"><span class="lbl">Example: rental bikes, 10 rows, target = count, threshold 0.006</span>
+season, holiday, workingday and f5 each have one value in all rows → σ² = 0 → remove.<br>
+temp: 8.20 (×1), 9.02 (×3), 9.84 (×5), 13.12 (×1) → x′ = 0, 0.1667, 0.3333, 1; mean = 3.1667/10 = 0.3167<br>
+σ²(temp) = 0.6361/10 = 0.0636 &gt; 0.006 → keep. Others: weather 0.0900, atemp 0.0725, humidity 0.1026, wind 0.0900.
+<div class="ans">Answer: keep weather, temp, atemp, humidity, windspeed (9 → 5 features). A 0/1 column with 4 ones in 1,000 rows has σ² = 0.00398 &lt; 0.006 → remove.</div></div>
+<div class="box trap"><span class="lbl">Common mistakes</span><ul><li>Comparing <b>raw</b> variances with 0.006. Raw variance depends on the unit: the same heights give 0.02 in m² and 200 in cm². Z-score does not work here either: it makes every variance 1.</li>
+<li><b>Slide 32</b> prints atemp 73.14, humidity 398.55, windspeed 69.32. These are raw variances, not the normalised ones that were compared with 0.006 (0–1 data can never exceed 0.25). On the slide's full data, temp was removed.</li>
+<li>High variance does not mean useful: an ID varies a lot. The filter never looks at the target.</li></ul></div>
+<div class="row2"><div class="box recipe"><span class="lbl">Filter: advantages</span><ul><li><b>Model-agnostic</b>: works with any algorithm</li><li><b>Dataset-driven</b>: uses only feature statistics</li><li><b>Computationally fast</b>: suits large data</li><li><b>Flexible</b>: many statistical techniques</li></ul></div>
+<div class="box trap"><span class="lbl">Filter: disadvantages</span><ul><li><b>Feature independence</b>: may miss interactions</li><li><b>Overlooks influencers</b>: weak alone, strong together</li><li><b>Does not handle multicollinearity</b> unless done separately (correlation check, mRMR)</li></ul></div></div>
+
+<h2><span class="num">4</span>Wrapper methods</h2>
+<p>A <b>search problem</b>: train a model on a subset → evaluate accuracy → add / remove features → repeat until the best subset.</p>
+<div class="tw"><table class="wide"><tr><th></th><th>Forward selection (slide 16 wrongly says "elimination")</th><th>Backward elimination (selection)</th></tr>
+<tr><td><b>Start</b></td><td>No features { }</td><td>All features</td></tr>
+<tr><td><b>Round</b></td><td>Add the feature that improves performance most</td><td>Remove the least useful feature, retrain, evaluate</td></tr>
+<tr><td><b>Stop</b></td><td>Adding gives little or no improvement</td><td>Any further removal hurts performance</td></tr>
+<tr><td><b>Slide</b></td><td>{ } → {X2} → {X2, X5} → {X2, X5, X7}</td><td>{X1…X5} → {X1, X2, X3, X5} → {X1, X3, X5}</td></tr>
+<tr><td><b>Note</b></td><td>Assumes no missing values, high variance, low correlation between inputs. Can miss a pair that works only together</td><td>Pairs start together, so their joint effect is seen. First models are large and slow</td></tr></table></div>
+<div class="box trap"><span class="lbl">Common mistakes</span>Forward: taking the top 3 of round 1 without retraining. Backward: in an "accuracy after removing X" table, remove the feature with the <b>highest</b> number. The lowest number marks the most useful feature.</div>
+<h3>Exhaustive search</h3>
+<p>Build a model for <b>every</b> subset and take the best: <b>2<sup>n</sup></b> subsets. n = 5 → 32 (31 without the empty set); n = 10 → 1,024; n = 20 → 1,048,576. Each extra feature doubles the work, so it is impractical for large feature sets.</p>
+<div class="ex"><span class="lbl">Example: accuracy (%) for every subset of {A, B, C, D}</span>
+A 70, B 62, C 60, D 55 | AB 74, AC 73, AD 71, <b>BC 84</b>, BD 64, CD 63 | ABC 81, ABD 75, ACD 74, BCD 80 | ABCD 79
+<ul><li><b>Forward:</b> A (70) → AB (74) → ABC (81) → ABCD is 79, lower, stop. Models: 4+3+2+1 = 10.</li>
+<li><b>Backward:</b> ABCD (79) → ABC (81) → BC (84) → B 62, C 60, lower, stop. Models: 1+4+3+2 = 10.</li>
+<li><b>Exhaustive:</b> check all 2<sup>4</sup> = 16 subsets → BC (84).</li></ul>
+<div class="ans">Answer: forward {A, B, C} 81%; backward and exhaustive {B, C} 84%. Forward took A first and never tested BC. Only exhaustive is sure to find the best.</div></div>
+
+<h3>Heuristic / meta-heuristic search: genetic algorithm (GA), simulated annealing</h3>
+<p>Explore subsets without trying all. GA: a subset is a bit string (1 = used, 0 = not used); <b>fitness</b> = accuracy.</p>
+<div class="tw"><table class="wide"><tr><th>GA step</th><th>What happens</th><th>Slide strings (F1…F5)</th></tr>
+<tr><td>1. Initialization</td><td>Random population of subsets</td><td>10101, 11010, 01111, 10001</td></tr>
+<tr><td>2. Selection</td><td>Evaluate fitness, best become parents</td><td>10101 = {F1, F3, F5} 84%; 11010 = {F1, F2, F4} 82% (slide later prints 84%: a slip)</td></tr>
+<tr><td>3. Crossover</td><td>Parents exchange bits (here bit 3)</td><td>offspring 11110 and 10001</td></tr>
+<tr><td>4. Mutation</td><td>A random bit flips</td><td>11110 → 11010</td></tr>
+<tr><td>5. Best subset</td><td>Keep the fittest, or repeat</td><td>slide picture: Age, BMI, Glucose, Blood Pressure</td></tr></table></div>
+<p><b>Advantages:</b> explores a large space efficiently, captures feature interactions, works with any model. <b>Disadvantages:</b> computationally expensive, results vary due to randomness.</p>
+
+<h2><span class="num">5</span>Filter vs wrapper</h2>
+<figure><svg viewBox="0 0 840 152" role="img" aria-label="Filter and wrapper pipelines"><defs><marker id="fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6475"/></marker></defs><text x="60" y="38" font-size="14" fill="#1f4e8c" text-anchor="middle" font-weight="700">Filter</text><rect x="120" y="10" width="120" height="46" rx="7" fill="#fff" stroke="#5b6475" stroke-width="1.5"/><text x="180.0" y="38.0" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">All features</text><polyline points="240,33 278,33" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fw)"/><rect x="280" y="10" width="190" height="46" rx="7" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.5"/><text x="375.0" y="29.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Select the best</text><text x="375.0" y="46.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">(statistics)</text><polyline points="470,33 508,33" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fw)"/><rect x="510" y="10" width="130" height="46" rx="7" fill="#eaf6ee" stroke="#1d6b3a" stroke-width="1.5"/><text x="575.0" y="29.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Learning</text><text x="575.0" y="46.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">algorithm</text><polyline points="640,33 678,33" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fw)"/><rect x="680" y="10" width="150" height="46" rx="7" fill="#fff" stroke="#5b6475" stroke-width="1.5"/><text x="755.0" y="29.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Performance</text><text x="755.0" y="46.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">evaluation</text><text x="60" y="112" font-size="14" fill="#7a3e00" text-anchor="middle" font-weight="700">Wrapper</text><rect x="120" y="84" width="120" height="46" rx="7" fill="#fff" stroke="#5b6475" stroke-width="1.5"/><text x="180.0" y="112.0" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">All features</text><polyline points="240,107 270,107" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fw)"/><rect x="272" y="66" width="376" height="82" rx="8" fill="#fffaf3" stroke="#d98324" stroke-width="2"/><rect x="290" y="84" width="150" height="46" rx="7" fill="#fff4e6" stroke="#d98324" stroke-width="1.5"/><text x="365.0" y="103.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Select features</text><text x="365.0" y="120.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">iteratively</text><rect x="510" y="84" width="122" height="46" rx="7" fill="#fff4e6" stroke="#d98324" stroke-width="1.5"/><text x="571.0" y="103.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Learning</text><text x="571.0" y="120.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">algorithm</text><polyline points="440,97 508,97" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fw)"/><polyline points="510,118 442,118" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fw)"/><text x="475" y="91" font-size="12.5" fill="#1b2230" text-anchor="middle">subset</text><text x="475" y="134" font-size="12.5" fill="#1b2230" text-anchor="middle">accuracy</text><polyline points="648,107 678,107" fill="none" stroke="#5b6475" stroke-width="1.6" marker-end="url(#fw)"/><rect x="680" y="84" width="150" height="46" rx="7" fill="#fff" stroke="#5b6475" stroke-width="1.5"/><text x="755.0" y="103.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">Performance</text><text x="755.0" y="120.5" font-size="14" fill="#1b2230" text-anchor="middle" font-weight="700">evaluation</text></svg></figure>
+<div class="tw"><table class="wide"><tr><th>Point</th><th>Filter</th><th>Wrapper</th></tr>
+<tr><td>Judged by</td><td>Statistics (correlation, MI, variance)</td><td>Accuracy of a trained model</td></tr>
+<tr><td>Model</td><td>Independent of the model</td><td>Subset is tuned to the model used</td></tr>
+<tr><td>Speed</td><td>Fast, scalable</td><td>Slow, many models trained</td></tr>
+<tr><td>Interactions</td><td>May be missed</td><td>Can be captured</td></tr>
+<tr><td>Use when</td><td>Many features, little time</td><td>Accuracy for one model matters (very few features: exhaustive; huge space: GA)</td></tr><tr><td>Both</td><td colspan="2">Large data and high accuracy: filter first to cut the list cheaply, then a wrapper on the short list</td></tr></table></div>
+
+<h2><span class="num">6</span>Quick self-test</h2>
+<div class="row2"><ol start="1"><li>Age from date_of_birth: creation or construction?</li><li>Is PCA selection or extraction?</li><li>Categorical input and output: which statistics?</li><li>What does MI(X; Y) = 0 mean?</li></ol><ol start="5"><li>Relevance 0.46, MI with the two selected features 0.44 and 0.08: mRMR score?</li><li>Why normalise before the low variance filter?</li><li>Exhaustive search on 6 features: how many subsets?</li><li>Decode the GA string 01101.</li></ol></div>
+<div class="box def"><span class="lbl">Answers</span><b>1</b> creation · <b>2</b> extraction · <b>3</b> chi-squared, MI · <b>4</b> independent · <b>5</b> 0.46 − 0.26 = 0.20 · <b>6</b> variance depends on the unit · <b>7</b> 64 · <b>8</b> {F2, F3, F5}</div>
+
+</main></body></html>

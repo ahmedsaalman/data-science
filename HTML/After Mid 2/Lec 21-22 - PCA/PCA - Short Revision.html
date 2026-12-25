@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCA - Short Revision</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+/* ---------- short revision sheet: compact ---------- */
+html{font-size:14px}
+main{padding:28px 34px 60px}
+.cover{padding-bottom:8px;margin-bottom:12px;border-bottom-width:2px}
+.cover h1{font-size:1.6rem;margin:2px 0 4px}
+.cover .sub{font-size:.9rem}
+h2{font-size:1.2rem;margin:20px 0 6px;padding-bottom:3px}
+h2 .num{font-size:.85rem;padding:1px 5px;margin-right:8px;vertical-align:2px}
+h3{font-size:1rem;margin:12px 0 4px}
+p{margin:5px 0} ul,ol{margin:5px 0;padding-left:20px} li{margin:1px 0}
+.box{padding:7px 12px;margin:8px 0;border-radius:8px}
+.eq{margin:6px 0;padding:2px 0}
+.tw{margin:7px 0} table{font-size:.86rem;margin:7px 0} th,td{padding:3px 7px}
+figure{margin:8px 0} figcaption{font-size:.8rem;margin-top:3px}
+.ex{border:1px solid var(--q-line);border-left:4px solid #d98324;border-radius:8px;background:#fffaf3;padding:7px 12px;margin:8px 0;break-inside:avoid}
+.ex>.lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--q);margin-bottom:2px}
+.ex .ans{margin:5px 0 2px;padding:4px 10px}
+.row2{gap:12px} .row2>*>:first-child{margin-top:0}
+@media print{
+  @page{size:A4;margin:12mm 12mm 13mm}
+  html{font-size:12.5px} main{padding:0}
+  h2{break-before:auto;break-after:avoid;margin-top:16px}
+  h3,.lbl{break-after:avoid}
+  .eq,.tw,tr,li,figure,.ex{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
+@media(max-width:640px){main{padding:18px 14px 50px}.row2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+
+<div class="cover"><div class="course">Data Science · Short revision</div><h1>Principal Component Analysis (PCA)</h1><p class="sub">Lectures 21–22 · Convention: variance and covariance divide by <b>n</b> (as in the slides), not n − 1</p></div>
+
+<h2><span class="num">1</span>Linear algebra you need</h2>
+<div class="tw"><table class="wide">
+<tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Scalar</b></td><td>One number: magnitude only, no direction</td><td>30 °C, 25 years, k = 3</td></tr>
+<tr><td><b>Vector</b></td><td>Ordered list of numbers: a point, direction or magnitude</td><td>(3, 2) = 3 across, 2 up; not the same as (2, 3)</td></tr>
+<tr><td><b>Matrix transformation</b></td><td><span class="m">y = Ax</span>: maps input x to output y; can change length, direction or both</td><td><span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>2</span><span>0</span><span>0</span><span>1</span></span><span class="m" style="display:inline-grid;grid-template-columns:repeat(1,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>3</span><span>2</span></span> = <span class="m" style="display:inline-grid;grid-template-columns:repeat(1,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>2·3 + 0·2</span><span>0·3 + 1·2</span></span> = <span class="m" style="display:inline-grid;grid-template-columns:repeat(1,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>6</span><span>2</span></span></td></tr>
+<tr><td><b>Unit vector</b> (normalisation)</td><td>Same direction, length exactly 1: <span class="m">u = x / ‖x‖</span>, where <span class="m">‖x‖ = √<span class="sqrt">x<sub>1</sub>² + x<sub>2</sub>²</span></span></td><td>(3, 4): length √<span class="sqrt">9 + 16</span> = 5, so u = (0.6, 0.8). Check: 0.36 + 0.64 = 1</td></tr>
+</table></div>
+
+<h3>Types of matrix transformation</h3>
+<div class="tw"><table class="wide">
+<tr><th>Type</th><th>What it does</th><th>Matrix</th><th>Example</th><th>Length</th></tr>
+<tr><td><b>Scale</b></td><td>Stretches or shrinks</td><td><span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>2</span><span>0</span><span>0</span><span>0.5</span></span></td><td style="white-space:nowrap">(2, 2) → (4, 1)</td><td>changes</td></tr>
+<tr><td><b>Rotate</b></td><td>Turns around the origin</td><td><span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>0</span><span>−1</span><span>1</span><span>0</span></span> 90° anticlockwise</td><td style="white-space:nowrap">(2, 0) → (0, 2)</td><td>same</td></tr>
+<tr><td><b>Reflect</b></td><td>Flips across an axis or line</td><td><span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>1</span><span>0</span><span>0</span><span>−1</span></span> across the x-axis</td><td style="white-space:nowrap">(2, 2) → (2, −2)</td><td>same</td></tr>
+<tr><td><b>Shear</b></td><td>Slants the shape; angles change, area stays (for this matrix)</td><td><span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>1</span><span>1</span><span>0</span><span>1</span></span> x′ = x + y</td><td style="white-space:nowrap">(4, 2) → (6, 2)</td><td>changes</td></tr>
+<tr><td><b>Project</b></td><td>Maps onto a line or lower-dimensional subspace</td><td><span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>1</span><span>0</span><span>0</span><span>0</span></span> onto the x-axis</td><td style="white-space:nowrap">(3, 2) → (3, 0)</td><td>part lost</td></tr>
+<tr><td><b>Combine features</b></td><td>Creates new coordinates from existing features</td><td colspan="3">This is what PCA does: PC = a<sub>1</sub>X<sub>1</sub> + a<sub>2</sub>X<sub>2</sub> + …</td></tr>
+</table></div>
+
+<h3>Projection</h3>
+<div class="row2"><div>
+<p>Represents a vector along a chosen direction: how much of it lies that way. The part at right angles is discarded.</p>
+<div class="eq">onto the x-axis: Px, &nbsp;P = <span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>1</span><span>0</span><span>0</span><span>0</span></span></div>
+<div class="eq">onto any direction: x<sub>proj</sub> = (xᵀu) u</div>
+<p><b>u must be a unit vector.</b> xᵀu is one number: the length of x along u.</p>
+<div class="ex"><span class="lbl">Example</span>x = (3, 2) onto (3, 4): u = (0.6, 0.8).<br>xᵀu = 3(0.6) + 2(0.8) = 3.4<div class="ans">x<sub>proj</sub> = 3.4(0.6, 0.8) = (2.04, 2.72)</div></div>
+</div><figure><svg viewBox="0 0 420 235" role="img" aria-label="Projection of (3,2) on the x-axis and on u"><line x1="50.0" y1="215.0" x2="392.0" y2="215.0" stroke="#5b6475" stroke-width="1.5"/><polygon points="400.0,215.0 392.0,218.6 392.0,211.4" fill="#5b6475"/><line x1="50.0" y1="215.0" x2="50.0" y2="22.0" stroke="#5b6475" stroke-width="1.5"/><polygon points="50.0,14.0 53.6,22.0 46.4,22.0" fill="#5b6475"/><line x1="50.0" y1="215.0" x2="228.5" y2="24.6" stroke="#d98324" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="305.0" y1="79.0" x2="305.0" y2="215.0" stroke="#5b6475" stroke-width="1.3" stroke-dasharray="3 3"/><line x1="305.0" y1="79.0" x2="223.4" y2="30.0" stroke="#5b6475" stroke-width="1.3" stroke-dasharray="3 3"/><line x1="50.0" y1="215.0" x2="295.0" y2="215.0" stroke="#1d6b3a" stroke-width="4"/><polygon points="305.0,215.0 295.0,219.5 295.0,210.5" fill="#1d6b3a"/><line x1="50.0" y1="215.0" x2="216.6" y2="37.3" stroke="#d98324" stroke-width="3"/><polygon points="223.4,30.0 219.8,40.4 213.3,34.3" fill="#d98324"/><line x1="50.0" y1="215.0" x2="296.2" y2="83.7" stroke="#1f4e8c" stroke-width="3"/><polygon points="305.0,79.0 298.3,87.7 294.1,79.7" fill="#1f4e8c"/><text x="313.0" y="83.0" font-size="14" fill="#1f4e8c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">x = (3, 2)</text><text x="233.4" y="28.0" font-size="14" fill="#7a3e00" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">(2.04, 2.72) on u</text><text x="313.0" y="207.0" font-size="14" fill="#1d6b3a" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">(3, 0)</text><text x="64.0" y="65.4" font-size="13" fill="#7a3e00" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">direction u</text></svg><figcaption>Dashed drops meet the direction at 90°.</figcaption></figure></div>
+
+<h2><span class="num">2</span>Eigenvectors and eigenvalues</h2>
+<div class="box def"><span class="lbl">Definition</span>
+<span class="m"><b>A v = λ v</b></span>. An <b>eigenvector</b> v is a <b>nonzero</b> vector that stays on its own line when the square matrix A transforms it. Its <b>eigenvalue</b> λ (a scalar) says how much it is scaled.</div>
+<div class="tw"><table class="wide">
+<tr><th>λ &gt; 1</th><th>0 &lt; λ &lt; 1</th><th>λ &lt; 0</th><th>λ = 0</th></tr>
+<tr><td>Longer</td><td>Shorter</td><td>Direction reverses, length scaled by |λ|</td><td>Becomes the zero vector</td></tr>
+</table></div>
+<p><b>Test a vector:</b> compute Av. If it is one number times v, v is an eigenvector. For A = <span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>2</span><span>0</span><span>0</span><span>1</span></span>: (1, 0) → (2, 0), yes, λ = 2; &nbsp;(0, 1) → (0, 1), yes, λ = 1; &nbsp;(1, 1) → (2, 1), no.</p>
+<div class="row2">
+<div class="box recipe"><span class="lbl">Method for a 2 × 2 matrix</span><ol>
+<li>Characteristic equation: <span class="m">det(A − λI) = 0</span>. For <span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>a</span><span>b</span><span>c</span><span>d</span></span>: <span class="m">(a − λ)(d − λ) − bc = 0</span></li>
+<li>Solve the quadratic for λ<sub>1</sub>, λ<sub>2</sub>.</li>
+<li>For each λ, one row of <span class="m">(A − λI)v = 0</span> gives y in terms of x. Let x = 1.</li>
+<li>Divide by the length to get the unit eigenvector.</li></ol></div>
+<div class="ex"><span class="lbl">Example</span>A = <span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>4</span><span>1</span><span>2</span><span>3</span></span><br>
+(4 − λ)(3 − λ) − 2 = λ² − 7λ + 10 = 0, so λ = 5, 2<br>
+λ = 5: −x + y = 0, v = (1, 1), length √<span class="sqrt">2</span><br>
+λ = 2: 2x + y = 0, v = (1, −2), length √<span class="sqrt">5</span>
+<div class="ans">λ<sub>1</sub> = 5: (0.7071, 0.7071)<br>λ<sub>2</sub> = 2: (0.4472, −0.8944)</div></div></div>
+<p><b>Quick checks:</b> λ<sub>1</sub> + λ<sub>2</sub> = a + d (sum of the diagonal); λ<sub>1</sub>λ<sub>2</sub> = ad − bc. If the two rows of (A − λI)v = 0 disagree, λ is wrong.</p>
+
+<h2><span class="num">3</span>What PCA is, and its five steps</h2>
+<div class="box def"><span class="lbl">Definition</span><b>PCA</b> is a dimensionality-reduction technique. It transforms correlated variables into a smaller number of uncorrelated <b>principal components</b>, preserving as much of the data’s variance as possible.</div>
+<p>X<sub>1</sub>…X<sub>5</sub> can become two new variables: PC1 = a<sub>1</sub>X<sub>1</sub> + … + a<sub>5</sub>X<sub>5</sub> and PC2 = b<sub>1</sub>X<sub>1</sub> + … + b<sub>5</sub>X<sub>5</sub>. The coefficients are the entries of the unit eigenvectors.</p>
+<div class="tw"><table class="wide">
+<tr><th>Step</th><th>Purpose</th><th>Calculation</th></tr>
+<tr><td><b>1. Standardise or centre</b></td><td>Prepare the values. Large-range variables would dominate and bias the result; on one scale each contributes fairly</td><td>D = value − column mean</td></tr>
+<tr><td><b>2. Covariance matrix</b></td><td>Measure how features vary together; find redundancy</td><td>A, with entries Σ(a − Ā)(b − B̄) / n</td></tr>
+<tr><td><b>3. Eigenvectors, eigenvalues</b></td><td>Eigenvectors = principal directions; eigenvalues = variance along them (importance)</td><td>det(A − λI) = 0, then (A − λI)v = 0</td></tr>
+<tr><td><b>4. Select</b></td><td>Keep the directions with the largest eigenvalues</td><td>% of variance = λ<sub>k</sub> / Σλ × 100</td></tr>
+<tr><td><b>5. Project</b></td><td>Represent the data with fewer dimensions</td><td>scores = D · v′ (one unit eigenvector per column)</td></tr>
+</table></div>
+<div class="row2">
+<div><h3>Covariance</h3>
+<div class="eq">Cov(A, B) = <span class="frac"><span>Σ (a<sub>i</sub> − Ā)(b<sub>i</sub> − B̄)</span><span>n</span></span></div>
+<ul><li><b>Positive:</b> increase or decrease together (correlated)</li><li><b>Negative:</b> one rises as the other falls (inversely correlated)</li></ul></div>
+<div><h3>Covariance matrix</h3>
+<ul><li>p × p and <b>symmetric</b> (p = number of features; 3 variables give 3 × 3)</li><li>Diagonal: Cov(a, a) = Var(a). Off-diagonal: Cov(a, b) = Cov(b, a)</li><li>Correlated variables = redundant information; uncorrelated = unique contribution</li></ul></div></div>
+<p><b>Properties of principal components:</b> linear combinations of the original features; uncorrelated with each other; most information is in the first few (ordered by eigenvalue, PC1 the largest).</p>
+
+<h2 style="break-before:page"><span class="num">4</span>Full PCA by hand (the slides’ blood pressure data)</h2>
+<div class="ex" style="break-inside:auto"><span class="lbl">Example</span>
+<p>Systolic X = 126, 128, 128, 130, 130, 132; diastolic Y = 78, 80, 82, 82, 84, 86. Reduce to one dimension.</p>
+<p><b>Step 1, centre.</b> X̄ = 774/6 = 129, Ȳ = 492/6 = 82. Subtract (table below). Each centred column must add to 0.</p>
+<p><b>Step 2, covariance.</b> Σx² = 22, Σy² = 40, Σxy = 28; divide each by n = 6:</p>
+<div class="eq">A = <span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>22/6</span><span>28/6</span><span>28/6</span><span>40/6</span></span> = <span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>3.67</span><span>4.67</span><span>4.67</span><span>6.67</span></span> &nbsp; Cov &gt; 0: X and Y rise together, so they are redundant</div>
+<p><b>Step 3, eigen.</b> Keep 4 decimals while working: (3.6667 − λ)(6.6667 − λ) − 4.6667² = 0</p>
+<div class="eq">λ² − 10.3333λ + 2.6667 = 0 &nbsp;→&nbsp; λ = <span class="frac"><span>10.3333 ± 9.8036</span><span>2</span></span> &nbsp;→&nbsp; λ<sub>1</sub> = 10.0685, &nbsp;λ<sub>2</sub> = 0.2649</div>
+<ul><li>λ<sub>1</sub>: (3.6667 − 10.0685)x + 4.6667y = 0, y = 1.3718x, v<sub>1</sub> = (1, 1.3718), length 1.6976, <b>v′<sub>1</sub> = (0.589, 0.808)</b></li>
+<li>λ<sub>2</sub>: (3.6667 − 0.2649)x + 4.6667y = 0, y = −0.7290x, v<sub>2</sub> = (1, −0.7290), length 1.2375, <b>v′<sub>2</sub> = (0.808, −0.589)</b></li></ul>
+<p><b>Step 4, select.</b> PC1 holds 10.0685 / 10.3333 = <b>97.4%</b> of the variance, PC2 only 2.6%. Keep PC1.</p>
+<p><b>Step 5, project</b> (slide coefficients). PC1 = 0.5890X + 0.8081Y, &nbsp;PC2 = 0.8081X − 0.5890Y, with <b>centred</b> X, Y.<br>Row 1: PC1 = 0.5890(−3) + 0.8081(−4) = −4.9994; &nbsp;PC2 = 0.8081(−3) − 0.5890(−4) = −0.0683.</p>
+<div class="row2"><div class="tw"><table class="wide">
+<tr><th class="r">X − 129</th><th class="r">Y − 82</th><th class="r">PC1 score</th><th class="r">PC2 score</th></tr>
+<tr><td class="r">−3</td><td class="r">−4</td><td class="r hl">−4.9994</td><td class="r">−0.0683</td></tr>
+<tr><td class="r">−1</td><td class="r">−2</td><td class="r hl">−2.2052</td><td class="r">0.3699</td></tr>
+<tr><td class="r">−1</td><td class="r">0</td><td class="r hl">−0.5890</td><td class="r">−0.8081</td></tr>
+<tr><td class="r">1</td><td class="r">0</td><td class="r hl">0.5890</td><td class="r">0.8081</td></tr>
+<tr><td class="r">1</td><td class="r">2</td><td class="r hl">2.2052</td><td class="r">−0.3699</td></tr>
+<tr><td class="r">3</td><td class="r">4</td><td class="r hl">4.9994</td><td class="r">0.0683</td></tr>
+</table><p>Check: variance of the PC1 scores (÷ 6) = 10.07 = λ<sub>1</sub>.</p></div>
+<figure><svg viewBox="0 0 420 246" role="img" aria-label="Centred data with PC1 and PC2"><line x1="60.0" y1="125.0" x2="362.0" y2="125.0" stroke="#5b6475" stroke-width="1.3"/><polygon points="370.0,125.0 362.0,128.6 362.0,121.4" fill="#5b6475"/><line x1="210.0" y1="240.0" x2="210.0" y2="18.0" stroke="#5b6475" stroke-width="1.3"/><polygon points="210.0,10.0 213.6,18.0 206.4,18.0" fill="#5b6475"/><text x="374.0" y="130.0" font-size="14" fill="#5b6475" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">X</text><text x="218.0" y="20.0" font-size="14" fill="#5b6475" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Y</text><line x1="132.2" y1="231.7" x2="287.8" y2="18.3" stroke="#d98324" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="144.0" y1="213.0" x2="145.2" y2="213.9" stroke="#5b6475" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="188.0" y1="169.0" x2="181.4" y2="164.2" stroke="#5b6475" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="188.0" y1="125.0" x2="202.4" y2="135.5" stroke="#5b6475" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="232.0" y1="125.0" x2="217.6" y2="114.5" stroke="#5b6475" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="232.0" y1="81.0" x2="238.6" y2="85.8" stroke="#5b6475" stroke-width="1.2" stroke-dasharray="2 2"/><line x1="276.0" y1="37.0" x2="274.8" y2="36.1" stroke="#5b6475" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="144.0" cy="213.0" r="5.5" fill="#1d6b3a" stroke="#fff" stroke-width="1.2"/><circle cx="188.0" cy="169.0" r="5.5" fill="#1d6b3a" stroke="#fff" stroke-width="1.2"/><circle cx="188.0" cy="125.0" r="5.5" fill="#1d6b3a" stroke="#fff" stroke-width="1.2"/><circle cx="232.0" cy="125.0" r="5.5" fill="#1d6b3a" stroke="#fff" stroke-width="1.2"/><circle cx="232.0" cy="81.0" r="5.5" fill="#1d6b3a" stroke="#fff" stroke-width="1.2"/><circle cx="276.0" cy="37.0" r="5.5" fill="#1d6b3a" stroke="#fff" stroke-width="1.2"/><line x1="210.0" y1="125.0" x2="235.2" y2="90.4" stroke="#9b1c1c" stroke-width="3.5"/><polygon points="241.1,82.3 238.9,93.1 231.6,87.8" fill="#9b1c1c"/><line x1="210.0" y1="125.0" x2="244.6" y2="150.2" stroke="#1f4e8c" stroke-width="3.5"/><polygon points="252.7,156.1 241.9,153.9 247.2,146.6" fill="#1f4e8c"/><text x="288.0" y="43.0" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">PC1: along cloud</text><text x="260.7" y="168.1" font-size="14" fill="#1f4e8c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">PC2: across it</text><text x="20.0" y="40.0" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">PC1: 97.4% of</text><text x="20.0" y="58.0" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">the variance</text></svg></figure></div>
+<div class="ans">Answer: each patient becomes one number, the PC1 score (highlighted column); 97.4% of the variance is kept.</div></div>
+<div class="box trap"><span class="lbl">Slide errors to know</span>Slides 31–34 print λ<sub>2</sub> = 0.2638 / 0.2639 and λ<sub>1</sub> = 10.0695. The correct values are <b>10.0685 and 0.2649</b> (their product must equal the determinant, 2.6667). Starting from the rounded 3.67, 4.67, 6.67 gives 10.0750 and 0.2650, also fine. Slide 34 labels the centred data “A”; it is D. In the slide plots PC2 points the opposite way to the table: both are valid, because −v is an eigenvector whenever v is.</div>
+
+<h2><span class="num">5</span>How many components to keep?</h2>
+<p>Only the first: large variance, but may miss information. All: 100% of the variance, but no reduction. Balance the two with three criteria:</p>
+<div class="tw"><table class="wide">
+<tr><th>Criterion</th><th>Rule</th><th>Notes</th></tr>
+<tr><td><b>Eigenvalue</b></td><td>Keep components with eigenvalue ≥ 1</td><td>1 ≈ one variable’s worth of variability. <b>Under 20 variables:</b> may keep too few. <b>Over 50:</b> may keep too many</td></tr>
+<tr><td><b>Proportion of variance explained</b></td><td>Add components one by one until the cumulative % reaches the target</td><td>The analyst sets the target, e.g. 80–90%</td></tr>
+<tr><td><b>Scree plot</b> (eigenvalue against component number)</td><td>Keep up to the elbow, just before the plot levels into a horizontal line</td><td>Gives an <b>upper bound</b>. Shape: starts high, drops quickly, flattens. No clear elbow: use the other two</td></tr>
+</table></div>
+<div class="ex"><span class="lbl">Example: 8 variables, eigenvalues add to 8, target 85%</span>
+<div class="row2"><div><div class="tw"><table class="wide">
+<tr><th>PC</th><th class="r">Eigenvalue</th><th class="r">% of var.</th><th class="r">Cumul. %</th></tr>
+<tr><td>1</td><td class="r hl">3.901</td><td class="r">48.767</td><td class="r">48.767</td></tr>
+<tr><td>2</td><td class="r hl">1.910</td><td class="r">23.881</td><td class="r">72.648</td></tr>
+<tr><td>3</td><td class="r hl">1.073</td><td class="r">13.409</td><td class="r hl">86.057</td></tr>
+<tr><td>4</td><td class="r">0.825</td><td class="r">10.311</td><td class="r">96.368</td></tr>
+<tr><td>5</td><td class="r">0.148</td><td class="r">1.847</td><td class="r">98.215</td></tr>
+<tr><td>6–8</td><td class="r">0.143</td><td class="r">1.785</td><td class="r">100.000</td></tr>
+</table></div>
+<ul><li>Eigenvalue ≥ 1: keep <b>3</b></li><li>Target 85%: 86.057% at PC3, keep <b>3</b> (a 90% target needs 4)</li><li>Scree: levels from 5, keep <b>at most 4</b></li></ul></div>
+<figure><svg viewBox="0 0 420 248" role="img" aria-label="Scree plot of eight eigenvalues"><rect x="246" y="181" width="146" height="24" fill="#fff4e6"/><line x1="45.0" y1="205.0" x2="400.0" y2="205.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="408.0,205.0 400.0,208.6 400.0,201.4" fill="#5b6475"/><line x1="45.0" y1="205.0" x2="45.0" y2="20.0" stroke="#5b6475" stroke-width="1.4"/><polygon points="45.0,12.0 48.6,20.0 41.4,20.0" fill="#5b6475"/><text x="54.0" y="20.0" font-size="14" fill="#5b6475" text-anchor="start" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Eigenvalue</text><text x="62.0" y="222.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">1</text><text x="108.0" y="222.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">2</text><text x="154.0" y="222.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">3</text><text x="200.0" y="222.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">4</text><text x="246.0" y="222.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">5</text><text x="292.0" y="222.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">6</text><text x="338.0" y="222.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">7</text><text x="384.0" y="222.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">8</text><text x="38.0" y="167.0" font-size="13" fill="#5b6475" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">1</text><text x="38.0" y="124.0" font-size="13" fill="#5b6475" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">2</text><text x="38.0" y="81.0" font-size="13" fill="#5b6475" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">3</text><text x="38.0" y="38.0" font-size="13" fill="#5b6475" text-anchor="end" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">4</text><text x="215.0" y="241.0" font-size="13" fill="#5b6475" text-anchor="middle" font-weight="400" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">Component number</text><line x1="45.0" y1="162.0" x2="392.0" y2="162.0" stroke="#1f4e8c" stroke-width="1.6" stroke-dasharray="6 4"/><text x="400.0" y="154.0" font-size="14" fill="#1f4e8c" text-anchor="end" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">eigenvalue = 1</text><polyline fill="none" stroke="#9b1c1c" stroke-width="2.5" points="62.0,37.3 108.0,122.9 154.0,158.9 200.0,169.5 246.0,198.6 292.0,201.5 338.0,203.0 384.0,204.4"/><circle cx="62.0" cy="37.3" r="5.5" fill="#9b1c1c" stroke="#fff" stroke-width="1.2"/><circle cx="108.0" cy="122.9" r="5.5" fill="#9b1c1c" stroke="#fff" stroke-width="1.2"/><circle cx="154.0" cy="158.9" r="5.5" fill="#9b1c1c" stroke="#fff" stroke-width="1.2"/><circle cx="200.0" cy="169.5" r="5.5" fill="#9b1c1c" stroke="#fff" stroke-width="1.2"/><circle cx="246.0" cy="198.6" r="5.5" fill="#9b1c1c" stroke="#fff" stroke-width="1.2"/><circle cx="292.0" cy="201.5" r="5.5" fill="#9b1c1c" stroke="#fff" stroke-width="1.2"/><circle cx="338.0" cy="203.0" r="5.5" fill="#9b1c1c" stroke="#fff" stroke-width="1.2"/><circle cx="384.0" cy="204.4" r="5.5" fill="#9b1c1c" stroke="#fff" stroke-width="1.2"/><text x="74.0" y="41.3" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">3.901</text><text x="118.0" y="120.9" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">1.910</text><text x="152.0" y="146.9" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">1.073</text><text x="194.0" y="191.5" font-size="14" fill="#9b1c1c" text-anchor="end" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">0.825</text><line x1="276.0" y1="112.5" x2="252.9" y2="181.1" stroke="#7a3e00" stroke-width="2"/><polygon points="250.0,189.6 249.0,179.8 256.7,182.4" fill="#7a3e00"/><text x="226.0" y="104.5" font-size="14" fill="#7a3e00" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">levels off from 5: keep ≤ 4</text></svg></figure></div>
+<div class="ans">Answer: keep 3 components (86.057% of the variance).</div></div>
+<p><b>Slide check:</b> slide 39 says ≥ 1, slide 41 says &gt; 1; they differ only if an eigenvalue is exactly 1. On slide 48 the scree arrow points at component 5, the first flat point; the written rule (“just before the plot levels”) gives 4.</p>
+
+<div class="box trap"><span class="lbl">Common mistakes</span><ul>
+<li>Dividing by n − 1 (this deck uses n), or putting covariances on the diagonal.</li>
+<li>Subtracting λ from every entry: only the diagonal changes. Forgetting “− bc”.</li>
+<li>Projecting raw data instead of centred data, or using (1, 1.3718) instead of the unit vector.</li>
+<li>Thinking centring fixes different ranges. It only moves the mean to 0; different units or ranges need standardising.</li>
+<li>Saying PCA picks some original features. Each component is a new variable built from <b>all</b> of them.</li></ul></div>
+
+<h2><span class="num">6</span>Quick self-test</h2>
+<ol>
+<li>Give the unit vector of (5, 12).</li>
+<li>Which two transformations keep a vector’s length?</li>
+<li>v = (2, 1) has λ = −2. What is Av?</li>
+<li>Find the eigenvalues of <span class="m" style="display:inline-grid;grid-template-columns:repeat(2,auto);column-gap:10px;line-height:1.25;vertical-align:middle;text-align:center;border-left:1.6px solid;border-right:1.6px solid;border-radius:6px;padding:0 6px;margin:0 3px"><span>8</span><span>8</span><span>8</span><span>20</span></span> and the variance share of PC1.</li>
+<li>What do eigenvectors and eigenvalues of the covariance matrix mean in PCA?</li>
+<li>Why standardise before PCA?</li>
+<li>Eigenvalues 2.7, 1.5, 0.9, 0.5, 0.3, 0.1: how many to keep by eigenvalue ≥ 1, and for an 85% target?</li>
+</ol>
+<p><b>Answers:</b> (1) (5/13, 12/13) = (0.3846, 0.9231). (2) Rotation and reflection. (3) (−4, −2). (4) λ² − 28λ + 96 = 0, so 24 and 4; 24/28 = 85.71%. (5) Directions of the components; variance along each. (6) Large-range variables would dominate. (7) 2 components (70%); 3 components (exactly 85%).</p>
+
+</main></body></html>

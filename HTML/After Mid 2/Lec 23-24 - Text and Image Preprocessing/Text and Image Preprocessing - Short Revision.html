@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text and Image Preprocessing - Short Revision</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+/* ---------- short revision sheet: compact ---------- */
+html{font-size:14px}
+main{padding:28px 34px 60px}
+.cover{padding-bottom:8px;margin-bottom:12px;border-bottom-width:2px}
+.cover h1{font-size:1.6rem;margin:2px 0 4px}
+.cover .sub{font-size:.9rem}
+h2{font-size:1.2rem;margin:20px 0 6px;padding-bottom:3px}
+h2 .num{font-size:.85rem;padding:1px 5px;margin-right:8px;vertical-align:2px}
+h3{font-size:1rem;margin:12px 0 4px}
+p{margin:5px 0} ul,ol{margin:5px 0;padding-left:20px} li{margin:1px 0}
+.box{padding:7px 12px;margin:8px 0;border-radius:8px}
+.eq{margin:6px 0;padding:2px 0}
+.tw{margin:7px 0} table{font-size:.86rem;margin:7px 0} th,td{padding:3px 7px}
+figure{margin:8px 0} figcaption{font-size:.8rem;margin-top:3px}
+.ex{border:1px solid var(--q-line);border-left:4px solid #d98324;border-radius:8px;background:#fffaf3;padding:7px 12px;margin:8px 0;break-inside:avoid}
+.ex>.lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--q);margin-bottom:2px}
+.ex .ans{margin:5px 0 2px;padding:4px 10px}
+.row2{gap:12px} .row2>*>:first-child{margin-top:0}
+@media print{
+  @page{size:A4;margin:12mm 12mm 13mm}
+  html{font-size:12.5px} main{padding:0}
+  h2{break-before:auto;break-after:avoid;margin-top:16px}
+  h3,.lbl{break-after:avoid}
+  .eq,.tw,tr,li,figure,.ex{break-inside:avoid}
+  p{orphans:3;widows:3}
+}
+@media(max-width:640px){main{padding:18px 14px 50px}.row2{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="cover"><div class="course">Data Science · Short revision</div><h1>Text and Image Preprocessing</h1><p class="sub">Lectures 23–24</p></div>
+
+<h2><span class="num">1</span>Why preprocess, and the general pipeline</h2>
+<p><b>Garbage in, garbage out:</b> a model learns only from what we give it. Preprocessing turns raw data into clean, consistent numbers. Three reasons:</p>
+<ol>
+<li><b>Models need numbers:</b> "great" → [0, 0, 1, 0].</li>
+<li><b>Consistency:</b> the same meaning must look the same (Great = GREAT = great; every photo 224 × 224).</li>
+<li><b>Less noise, lower cost:</b> 12,000,000 px → 50,176 px saves time and memory and improves accuracy.</li>
+</ol>
+<div class="tw"><table class="wide"><tr><th>Stage</th><th>Purpose</th><th>Text</th><th>Image</th></tr>
+<tr><td><b>Clean</b></td><td>remove noise and errors</td><td>remove HTML, URLs, symbols</td><td>remove noise and specks</td></tr>
+<tr><td><b>Transform</b></td><td>standardise the form</td><td>lowercase, tokenise, stem</td><td>resize, grayscale, normalise</td></tr>
+<tr><td><b>Numbers</b></td><td>vectors and tensors</td><td>vectors (BoW, TF-IDF)</td><td>tensor H × W × C</td></tr></table></div>
+
+<h2><span class="num">2</span>Text pipeline: steps 1 to 5</h2>
+<p><b>Textual data:</b> written or spoken language in a machine-readable format. Slides 7–8 list splitting first; slides 9–15 clean and lowercase first. If the question gives no order, use this table.</p>
+<div class="tw"><table class="wide"><tr><th>Step</th><th>What it does</th><th>Example</th><th>Be careful</th></tr>
+<tr><td><b>1. Clean</b></td><td>remove HTML tags, URLs, emojis, punctuation, extra spaces (each would be a useless feature)</td><td>&lt;p&gt;Great!!!&lt;/p&gt; → Great</td><td>emojis and "!!!" matter for sentiment: keep, or replace by a word (sad_emoji)</td></tr>
+<tr><td><b>2. Normalise</b></td><td>one meaning, one form: lowercase, expand contractions, fix slang and typos, remove accents. Shrinks the vocabulary</td><td>can't → cannot; gr8 → great; café → cafe</td><td>US / us, Apple / apple. Fix gr8 before deleting digits</td></tr>
+<tr><td><b>3. Tokenise</b></td><td>split into units (tokens); tokens define the vocabulary</td><td>[the, acting, was, great]</td><td>hard cases below</td></tr>
+<tr><td style="white-space:nowrap"><b>4. Stop words</b></td><td>drop common words with little meaning (the, is, and)</td><td>[loved, movies, acting, great]</td><td>Removing "not" turns "not good" into "good"</td></tr>
+<tr><td><b>5. Stem / lemma</b></td><td>merge word forms so counts are not split</td><td>love, loved, loving → love</td><td>A stem may not be a real word</td></tr></table></div>
+
+<div class="ex"><span class="lbl">Example: full pipeline</span>
+<code>&lt;p&gt;I LOVED the movies!!! The acting was GREAT :) http://bit.ly/x1&lt;/p&gt;</code><br>
+Clean: I LOVED the movies The acting was GREAT → lowercase → 8 tokens [i, loved, the, movies, the, acting, was, great] → stop words out: [loved, movies, acting, great] → stem: [love, movi, act, great]
+<div class="ans">Vocabulary [act, great, love, movi] → vector [1, 1, 1, 1]</div></div>
+
+<div class="row2"><div>
+<h3>Tokenisation levels and hard cases</h3>
+<div class="tw"><table class="wide"><tr><th>Level / case</th><th>Correct tokens</th></tr>
+<tr><td>Sentence; word</td><td>["I loved it.", "Great!"]; [i, loved, it]</td></tr>
+<tr><td>Subword</td><td>[un, happi, ness]</td></tr>
+<tr><td>Character</td><td>[c, a, t]</td></tr>
+<tr><td>Prefix: $20</td><td>[$, 20] (split)</td></tr>
+<tr><td>Suffix: 10Km</td><td>[10, Km] (split)</td></tr>
+<tr><td>Infix: U.S.A, New York</td><td>[U.S.A, New York] (keep whole)</td></tr>
+<tr><td>Two sentences</td><td>one token list per sentence</td></tr></table></div>
+</div><div>
+<h3>Stemming or lemmatisation</h3>
+<div class="tw"><table class="wide"><tr><th></th><th>Stemming</th><th>Lemmatisation</th></tr>
+<tr><td>How</td><td>chops suffixes</td><td>dictionary form, uses context</td></tr>
+<tr><td>Output</td><td>may be a non-word</td><td>real word</td></tr>
+<tr><td>movies</td><td>movi</td><td>movie</td></tr>
+<tr><td>studies</td><td>studi</td><td>study</td></tr>
+<tr><td>happiness</td><td>happi</td><td>happiness</td></tr>
+<tr><td>better</td><td>better</td><td class="hl">good</td></tr>
+<tr><td>ran</td><td>ran</td><td class="hl">run</td></tr></table></div>
+</div></div>
+
+<h2><span class="num">3</span>Step 6: Vectorisation (text → numbers)</h2>
+<div class="tw"><table class="wide"><tr><th>Method</th><th>One vector per</th><th>Values</th><th>Good for</th><th>Weakness</th></tr>
+<tr><td><b>One-hot</b></td><td>word</td><td>1 at the word's own position, 0 elsewhere</td><td>simple</td><td>length = vocabulary size; no similarity</td></tr>
+<tr><td style="white-space:nowrap"><b>Bag of Words</b></td><td>document</td><td>count of each vocabulary word</td><td>simple counts</td><td>order lost; frequent words dominate</td></tr>
+<tr><td><b>N-grams</b></td><td>(features)</td><td>sequences of N consecutive words</td><td>phrases: "not good"</td><td>sees only N words at a time</td></tr>
+<tr><td><b>TF-IDF</b></td><td>document</td><td>TF × IDF</td><td>finding keywords</td><td>similar words still unrelated</td></tr>
+<tr><td><b>Embeddings</b></td><td>word (average for a document)</td><td>short list, often 100–300 numbers</td><td>similar meanings are nearby</td><td>averaging loses order and context</td></tr></table></div>
+
+<p><b>Symbols:</b> corpus C = all documents; vocabulary V = unique terms; document D = one text; word W = one token.
+<b>Corpus used below:</b> D1 = cats chase mice, D2 = dogs chase cats, D3 = cats eat fish, D4 = dogs eat fish. V = [cats, chase, mice, dogs, eat, fish], size 6.</p>
+<ul>
+<li><b>One-hot:</b> cats = [1,0,0,0,0,0], dogs = [0,0,0,1,0,0]. <b>BoW:</b> D1 = [1,1,1,0,0,0], the sum of its one-hot vectors.</li>
+<li><b>N-grams</b> of D1: unigrams cats | chase | mice; bigrams cats chase | chase mice; trigram cats chase mice. A text of L words has <b>L − N + 1</b> N-grams.</li>
+</ul>
+<div class="ex"><span class="lbl">Example: Bag of Words</span>
+Doc 1: The movie was GREAT!!! I loved the acting. Doc 2: The movie was terrible, I hated the acting. Doc 3: Great acting, great story, loved it.
+<div class="tw"><table class="wide"><tr><th></th><th>acting</th><th>great</th><th>hated</th><th>it</th><th>loved</th><th>movie</th><th>story</th><th>terrible</th><th>the</th><th>was</th><th>Sum</th></tr>
+<tr><td>Doc 1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="hl">2</td><td>1</td><td>7</td></tr>
+<tr><td>Doc 2</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td class="hl">2</td><td>1</td><td>7</td></tr>
+<tr><td>Doc 3</td><td>1</td><td class="hl">2</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>6</td></tr></table></div>
+Clean and lowercase, list unique words in a fixed order, count (0 if absent). Check: row sum = tokens counted. The slide drops "I" without saying so; in an exam, state which words you drop.</div>
+
+<h2><span class="num">4</span>TF-IDF</h2>
+<div class="box def"><span class="lbl">Formulas (natural log)</span>
+<div class="eq">TF(t, d) = <span class="frac"><span>times t appears in d</span><span>total terms in d</span></span> &nbsp;&nbsp;&nbsp; IDF(t) = ln <span class="frac"><span>N</span><span>n<sub>t</sub></span></span> &nbsp;&nbsp;&nbsp; TF-IDF = TF × IDF</div>
+<p>N = number of documents; n<sub>t</sub> = number of <b>documents</b> containing t (DF). IDF measures how rare t is in the corpus.</p>
+<p><b>High</b> = frequent here, rare elsewhere → keyword. <b>Low</b> = in many documents → less informative. In all docs → ln(1) = 0.</p></div>
+<div class="ex"><span class="lbl">Example: D1 to D4 (N = 4, every TF = 1/3)</span>
+<div class="row2"><div class="tw"><table class="wide"><tr><th>Word</th><th>n<sub>t</sub></th><th>IDF</th><th>× 1/3</th></tr>
+<tr><td>cats</td><td>3</td><td style="white-space:nowrap">ln(4/3) = 0.2877</td><td>0.0959</td></tr>
+<tr><td>mice</td><td>1</td><td>ln(4) = 1.3863</td><td class="hl">0.4621</td></tr>
+<tr><td style="white-space:nowrap">the other 4</td><td>2</td><td>ln(2) = 0.6931</td><td>0.2310</td></tr></table></div>
+<div class="tw"><table class="wide"><tr><th></th><th>cats</th><th>chase</th><th>mice</th><th>dogs</th><th>eat</th><th>fish</th></tr>
+<tr><td>D1</td><td>.0959</td><td>.2310</td><td class="hl">.4621</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>D2</td><td>.0959</td><td>.2310</td><td>0</td><td>.2310</td><td>0</td><td>0</td></tr>
+<tr><td>D3</td><td>.0959</td><td>0</td><td>0</td><td>0</td><td>.2310</td><td>.2310</td></tr>
+<tr><td>D4</td><td>0</td><td>0</td><td>0</td><td>.2310</td><td>.2310</td><td>.2310</td></tr></table></div></div>
+<div class="ans">Keyword of D1: mice (in only 1 document). Least informative: cats (in 3 of 4).</div></div>
+<div class="box trap"><span class="lbl">Common mistakes in TF-IDF</span>
+Counting occurrences instead of documents for n<sub>t</sub>. Using log base 10. Dividing TF by the vocabulary size: divide by all terms in that document, repeats included ("python data python code": TF of python = 2/4).</div>
+
+<h2><span class="num">5</span>Word embeddings</h2>
+<div class="row2"><div>
+<p>Each word becomes a short list of numbers; similar meanings get nearby points. Counts cannot do this: "happy" and "joyful" are unrelated BoW columns.</p>
+<ul><li><b>Word2Vec, GloVe:</b> one fixed vector per word.</li><li><b>BERT, GPT:</b> the vector depends on the sentence.</li></ul>
+<p><b>Document vector</b> = average of its word vectors, one dimension at a time.</p>
+<div class="ex"><span class="lbl">Example: D1</span>
+cats [0.80, 0.20], chase [0.10, 0.90], mice [0.70, 0.30]<br>
+[(0.80 + 0.10 + 0.70)/3, (0.20 + 0.90 + 0.30)/3]
+<div class="ans">D1 = [0.5333, 0.4667]</div>
+D2 = [0.5500, 0.4500], D3 = [0.4333, 0.5667], D4 = [0.4167, 0.5833]. Output: 4 documents × 2 dimensions = 4 × 2 matrix.</div>
+</div><figure><svg viewBox="0 0 420 230" role="img" aria-label="Word vectors and document averages"><line x1="50.0" y1="206.0" x2="400.0" y2="206.0" stroke="#5b6475" stroke-width="1.4" /><line x1="50.0" y1="206.0" x2="50.0" y2="10.0" stroke="#5b6475" stroke-width="1.4" /><text x="50.0" y="223.0" font-size="13" fill="#1b2230" text-anchor="middle">0</text><text x="42.0" y="210.0" font-size="13" fill="#1b2230" text-anchor="end">0</text><text x="220.0" y="223.0" font-size="13" fill="#1b2230" text-anchor="middle">0.5</text><text x="42.0" y="115.0" font-size="13" fill="#1b2230" text-anchor="end">0.5</text><text x="390.0" y="223.0" font-size="13" fill="#1b2230" text-anchor="middle">1</text><text x="42.0" y="20.0" font-size="13" fill="#1b2230" text-anchor="end">1</text><circle cx="322.0" cy="168.0" r="5" fill="#1f4e8c"/><text x="331.0" y="182.0" font-size="13" fill="#1f4e8c" text-anchor="start">cats</text><circle cx="84.0" cy="35.0" r="5" fill="#1f4e8c"/><text x="93.0" y="32.0" font-size="13" fill="#1f4e8c" text-anchor="start">chase</text><circle cx="288.0" cy="149.0" r="5" fill="#1f4e8c"/><text x="279.0" y="144.0" font-size="13" fill="#1f4e8c" text-anchor="end">mice</text><circle cx="305.0" cy="158.5" r="5" fill="#1f4e8c"/><text x="295.0" y="172.5" font-size="13" fill="#1f4e8c" text-anchor="end">dogs</text><circle cx="152.0" cy="73.0" r="5" fill="#1f4e8c"/><text x="161.0" y="70.0" font-size="13" fill="#1f4e8c" text-anchor="start">eat</text><circle cx="118.0" cy="54.0" r="5" fill="#1f4e8c"/><text x="127.0" y="51.0" font-size="13" fill="#1f4e8c" text-anchor="start">fish</text><path d="M231.3 110.3l7 7l-7 7l-7 -7z" fill="#d98324"/><text x="222.3" y="133.3" font-size="13" fill="#7a3e00" text-anchor="end" font-weight="700">D1</text><path d="M237.0 113.5l7 7l-7 7l-7 -7z" fill="#d98324"/><text x="248.0" y="122.5" font-size="13" fill="#7a3e00" text-anchor="start" font-weight="700">D2</text><path d="M197.3 91.3l7 7l-7 7l-7 -7z" fill="#d98324"/><text x="208.3" y="98.3" font-size="13" fill="#7a3e00" text-anchor="start" font-weight="700">D3</text><path d="M191.7 88.2l7 7l-7 7l-7 -7z" fill="#d98324"/><text x="181.7" y="103.2" font-size="13" fill="#7a3e00" text-anchor="end" font-weight="700">D4</text></svg><figcaption>Circles: word vectors. Diamonds: document averages. D1 is near D2, D3 is near D4.</figcaption></figure></div>
+
+<h2><span class="num">6</span>Image pipeline</h2>
+<p><b>An image is a grid of numbers</b>, 0 = black to 255 = white. Grayscale: H × W. Colour: three grids (R, G, B), H × W × 3. So 224 × 224 colour = 150,528 numbers; gray = 50,176.</p>
+<div class="tw"><table class="wide"><tr><th>Step</th><th>What it does</th><th>Why</th><th>Be careful</th></tr>
+<tr><td><b>1. Resize</b></td><td>same width and height (224 × 224 ResNet, ViT; 28 × 28 MNIST)</td><td>models need fixed-size input</td><td>squashing distorts: crop first, then resize</td></tr>
+<tr><td style="white-space:nowrap"><b>2. Grayscale</b></td><td>3 channels become 1</td><td>3 times less data</td><td>optional: keep colour if it carries the answer (ripe / unripe fruit)</td></tr>
+<tr><td><b>3. Denoise</b></td><td>smooth out specks with a filter</td><td>noise creates false edges and patterns</td><td>averaging also blurs edges</td></tr>
+<tr><td><b>4. Contrast</b></td><td>histogram equalisation spreads brightness over 0–255</td><td>shows details in dark or washed-out areas</td><td>can boost noise; CLAHE works on small tiles to limit this</td></tr>
+<tr><td style="white-space:nowrap"><b>5. Normalise</b></td><td>scale to 0–1, then centre</td><td>gradient descent is faster and more stable</td><td>changes the numbers, not the look</td></tr>
+<tr><td><b>6. Augment</b></td><td>flip, rotate, crop and zoom, brightness, add noise</td><td>more variety without new photos; less overfitting</td><td>keep the label true: a mirrored letter is a different letter</td></tr></table></div>
+<div class="row2"><figure><svg viewBox="0 0 420 166" role="img" aria-label="Squash or crop"><rect x="6.0" y="34.0" width="135.3" height="90.0" fill="#e8eff9" stroke="#1f4e8c" stroke-width="1.4" /><circle cx="73.6" cy="79" r="30.0" fill="#d98324"/><rect x="28.6" y="35.0" width="90.0" height="88.0" fill="none" stroke="#1d6b3a" stroke-width="1.8" stroke-dasharray="6 4"/><text x="74.0" y="24.0" font-size="13" fill="#1b2230" text-anchor="middle" font-weight="700">451 × 300</text><text x="74.0" y="142.0" font-size="13" fill="#1d6b3a" text-anchor="middle">dashed: centre crop</text><text x="74.0" y="158.0" font-size="13" fill="#1d6b3a" text-anchor="middle">300 × 300</text><text x="178.0" y="86.0" font-size="20" fill="#5b6475" text-anchor="middle">→</text><rect x="202.0" y="40.0" width="77.3" height="77.3" fill="#fdeeee" stroke="#9b1c1c" stroke-width="1.4" /><ellipse cx="240.6" cy="78.6" rx="17.1" ry="25.8" fill="#d98324"/><text x="240.6" y="24.0" font-size="13" fill="#9b1c1c" text-anchor="middle" font-weight="700">Squash</text><text x="240.6" y="136.0" font-size="13" fill="#1b2230" text-anchor="middle">width × 0.497</text><text x="240.6" y="152.0" font-size="13" fill="#1b2230" text-anchor="middle">height × 0.747</text><rect x="316.0" y="40.0" width="77.3" height="77.3" fill="#eaf6ee" stroke="#1d6b3a" stroke-width="1.4" /><circle cx="354.6" cy="78.6" r="25.8" fill="#d98324"/><text x="354.6" y="24.0" font-size="13" fill="#1d6b3a" text-anchor="middle" font-weight="700">Crop first</text><text x="354.6" y="136.0" font-size="13" fill="#1b2230" text-anchor="middle">both × 0.747</text><text x="354.6" y="152.0" font-size="13" fill="#5b6475" text-anchor="middle">(sides lost)</text></svg><figcaption>Both to 224 × 224. Unequal scale factors distort shapes.</figcaption></figure><figure><svg viewBox="0 0 420 144" role="img" aria-label="Histogram before and after equalisation"><line x1="12.0" y1="120.0" x2="192.0" y2="120.0" stroke="#5b6475" stroke-width="1.4" /><text x="12.0" y="137.0" font-size="13" fill="#1b2230" text-anchor="middle">0</text><text x="192.0" y="137.0" font-size="13" fill="#1b2230" text-anchor="middle">255</text><text x="102.0" y="18.0" font-size="13" fill="#9b1c1c" text-anchor="middle" font-weight="700">Before: bunched</text><rect x="28.0" y="112.0" width="6.0" height="8.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><rect x="35.0" y="98.0" width="6.0" height="22.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><rect x="42.0" y="60.0" width="6.0" height="60.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><rect x="49.0" y="38.0" width="6.0" height="82.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><rect x="56.0" y="50.0" width="6.0" height="70.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><rect x="63.0" y="72.0" width="6.0" height="48.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><rect x="70.0" y="54.0" width="6.0" height="66.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><rect x="77.0" y="32.0" width="6.0" height="88.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><rect x="84.0" y="80.0" width="6.0" height="40.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><rect x="91.0" y="106.0" width="6.0" height="14.0" fill="#9b1c1c" stroke="#9b1c1c" stroke-width="0" /><line x1="228.0" y1="120.0" x2="408.0" y2="120.0" stroke="#5b6475" stroke-width="1.4" /><text x="228.0" y="137.0" font-size="13" fill="#1b2230" text-anchor="middle">0</text><text x="408.0" y="137.0" font-size="13" fill="#1b2230" text-anchor="middle">255</text><text x="318.0" y="18.0" font-size="13" fill="#1d6b3a" text-anchor="middle" font-weight="700">After: spread 0–255</text><rect x="230.0" y="112.0" width="6.0" height="8.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><rect x="249.0" y="98.0" width="6.0" height="22.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><rect x="268.0" y="60.0" width="6.0" height="60.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><rect x="287.0" y="38.0" width="6.0" height="82.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><rect x="306.0" y="50.0" width="6.0" height="70.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><rect x="325.0" y="72.0" width="6.0" height="48.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><rect x="344.0" y="54.0" width="6.0" height="66.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><rect x="363.0" y="32.0" width="6.0" height="88.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><rect x="382.0" y="80.0" width="6.0" height="40.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><rect x="401.0" y="106.0" width="6.0" height="14.0" fill="#1d6b3a" stroke="#1d6b3a" stroke-width="0" /><text x="210.0" y="75.0" font-size="20" fill="#5b6475" text-anchor="middle">→</text></svg><figcaption>Histogram equalisation (sketch): height = number of pixels at that brightness.</figcaption></figure></div>
+
+<h2><span class="num">7</span>Image calculations</h2>
+<div class="row2"><div>
+<h3>Grayscale</h3>
+<div class="eq">Gray = 0.299 R + 0.587 G + 0.114 B</div>
+<p>(200, 100, 50): 59.8 + 58.7 + 5.7 = 124.2 → <b>124</b>. Green counts most, blue least.</p>
+<h3>Filters: slide a 3 × 3 window, replace the centre</h3>
+<div class="tw"><table class="wide"><tr><th>Filter</th><th>New value</th><th>Effect</th></tr>
+<tr><td>Mean</td><td>sum of 9 ÷ 9</td><td>speck smeared</td></tr>
+<tr><td>Gaussian blur</td><td>average of neighbours</td><td>smooth, but blurs edges</td></tr>
+<tr><td>Median</td><td>middle of the sorted 9</td><td class="hl">removes specks, keeps edges</td></tr></table></div>
+</div><div>
+<h3>Mean and median on one window</h3>
+<figure><svg viewBox="0 0 420 130" role="img" aria-label="3 by 3 window with a speck"><rect x="8.0" y="8.0" width="44.0" height="38.0" fill="#f7f8fa" stroke="#9aa3b2" stroke-width="1" /><text x="30.0" y="32.0" font-size="15" fill="#1b2230" text-anchor="middle">10</text><rect x="52.0" y="8.0" width="44.0" height="38.0" fill="#f7f8fa" stroke="#9aa3b2" stroke-width="1" /><text x="74.0" y="32.0" font-size="15" fill="#1b2230" text-anchor="middle">12</text><rect x="96.0" y="8.0" width="44.0" height="38.0" fill="#f7f8fa" stroke="#9aa3b2" stroke-width="1" /><text x="118.0" y="32.0" font-size="15" fill="#1b2230" text-anchor="middle">11</text><rect x="8.0" y="46.0" width="44.0" height="38.0" fill="#f7f8fa" stroke="#9aa3b2" stroke-width="1" /><text x="30.0" y="70.0" font-size="15" fill="#1b2230" text-anchor="middle">13</text><rect x="52.0" y="46.0" width="44.0" height="38.0" fill="#9b1c1c" stroke="#9aa3b2" stroke-width="1" /><text x="74.0" y="70.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">255</text><rect x="96.0" y="46.0" width="44.0" height="38.0" fill="#f7f8fa" stroke="#9aa3b2" stroke-width="1" /><text x="118.0" y="70.0" font-size="15" fill="#1b2230" text-anchor="middle">12</text><rect x="8.0" y="84.0" width="44.0" height="38.0" fill="#f7f8fa" stroke="#9aa3b2" stroke-width="1" /><text x="30.0" y="108.0" font-size="15" fill="#1b2230" text-anchor="middle">11</text><rect x="52.0" y="84.0" width="44.0" height="38.0" fill="#f7f8fa" stroke="#9aa3b2" stroke-width="1" /><text x="74.0" y="108.0" font-size="15" fill="#1b2230" text-anchor="middle">14</text><rect x="96.0" y="84.0" width="44.0" height="38.0" fill="#f7f8fa" stroke="#9aa3b2" stroke-width="1" /><text x="118.0" y="108.0" font-size="15" fill="#1b2230" text-anchor="middle">10</text><text x="158.0" y="72.0" font-size="20" fill="#5b6475" text-anchor="middle">→</text><text x="180.0" y="30.0" font-size="14" fill="#9b1c1c" text-anchor="start" font-weight="700">Mean = 348 / 9 = 38.67 ≈ 39</text><text x="180.0" y="48.0" font-size="13" fill="#5b6475" text-anchor="start">speck smeared, not removed</text><text x="180.0" y="82.0" font-size="14" fill="#1d6b3a" text-anchor="start" font-weight="700">Median = 5th of 9 sorted = 12</text><text x="180.0" y="100.0" font-size="13" fill="#5b6475" text-anchor="start">speck gone, edges kept</text></svg><figcaption>Sorted: 10, 10, 11, 11, <b>12</b>, 12, 13, 14, 255</figcaption></figure>
+<p>On an edge with rows 20, 20, 200: mean = 720/9 = 80 (blurred), median = 20 (still sharp).</p>
+</div></div>
+<div class="ex"><span class="lbl">Example: pixel normalisation of 40, 80, 80, 80, 100, 100, 140, 180</span>
+<b>A. Scale</b> x / 255 → range 0 to 1: 40 → 0.1569, 180 → 0.7059.<br>
+<b>B. Standardise</b> (x − mean) / std → mean 0, std 1: mean = 800/8 = 100, std = √(12,800/8) = 40 (dividing by n; the slide does not say which).
+<div class="ans">40 → (40 − 100)/40 = −1.5; &nbsp; 80 → −0.5; &nbsp; 100 → 0; &nbsp; 140 → 1; &nbsp; 180 → 2</div></div>
+<div class="row2"><div>
+<h3>Thresholding and edges</h3>
+<p>Simpler pictures make the object stand out. Used in classic methods such as OCR and shape detection.</p>
+<ul><li><b>Thresholding:</b> above the cutoff → white (255), the rest → black (0). A pixel equal to the cutoff is black. <b>Otsu</b> picks the cutoff automatically.</li>
+<li><b>Canny edges:</b> keeps only places where brightness changes sharply, which are object outlines.</li></ul>
+</div><figure><svg viewBox="0 0 420 140" role="img" aria-label="Threshold and edges of a dark object"><text x="64.0" y="16.0" font-size="13" fill="#1b2230" text-anchor="middle" font-weight="700">Grayscale</text><rect x="8.0" y="24.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="24.0" y="24.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="40.0" y="24.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="56.0" y="24.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="72.0" y="24.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="88.0" y="24.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="104.0" y="24.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="8.0" y="40.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="24.0" y="40.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="40.0" y="40.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="56.0" y="40.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="72.0" y="40.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="88.0" y="40.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="104.0" y="40.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="8.0" y="56.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="24.0" y="56.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="40.0" y="56.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="56.0" y="56.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="72.0" y="56.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="88.0" y="56.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="104.0" y="56.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="8.0" y="72.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="24.0" y="72.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="40.0" y="72.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="56.0" y="72.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="72.0" y="72.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="88.0" y="72.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="104.0" y="72.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="8.0" y="88.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="24.0" y="88.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="40.0" y="88.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="56.0" y="88.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="72.0" y="88.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="88.0" y="88.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="104.0" y="88.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="8.0" y="104.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="24.0" y="104.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="40.0" y="104.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="56.0" y="104.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="72.0" y="104.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="88.0" y="104.0" width="16.0" height="16.0" fill="rgb(40,40,40)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="104.0" y="104.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="8.0" y="120.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="24.0" y="120.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="40.0" y="120.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="56.0" y="120.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="72.0" y="120.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="88.0" y="120.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="104.0" y="120.0" width="16.0" height="16.0" fill="rgb(200,200,200)" stroke="#9aa3b2" stroke-width="0.6" /><text x="210.0" y="16.0" font-size="13" fill="#1b2230" text-anchor="middle" font-weight="700">Threshold</text><rect x="154.0" y="24.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="170.0" y="24.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="186.0" y="24.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="202.0" y="24.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="218.0" y="24.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="234.0" y="24.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="250.0" y="24.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="154.0" y="40.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="170.0" y="40.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="186.0" y="40.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="202.0" y="40.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="218.0" y="40.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="234.0" y="40.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="250.0" y="40.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="154.0" y="56.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="170.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="186.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="202.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="218.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="234.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="250.0" y="56.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="154.0" y="72.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="170.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="186.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="202.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="218.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="234.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="250.0" y="72.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="154.0" y="88.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="170.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="186.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="202.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="218.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="234.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="250.0" y="88.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="154.0" y="104.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="170.0" y="104.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="186.0" y="104.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="202.0" y="104.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="218.0" y="104.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="234.0" y="104.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="250.0" y="104.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="154.0" y="120.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="170.0" y="120.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="186.0" y="120.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="202.0" y="120.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="218.0" y="120.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="234.0" y="120.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="250.0" y="120.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><text x="356.0" y="16.0" font-size="13" fill="#1b2230" text-anchor="middle" font-weight="700">Edges</text><rect x="300.0" y="24.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="316.0" y="24.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="332.0" y="24.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="348.0" y="24.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="364.0" y="24.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="380.0" y="24.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="396.0" y="24.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="300.0" y="40.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="316.0" y="40.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="332.0" y="40.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="348.0" y="40.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="364.0" y="40.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="380.0" y="40.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="396.0" y="40.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="300.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="316.0" y="56.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="332.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="348.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="364.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="380.0" y="56.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="396.0" y="56.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="300.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="316.0" y="72.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="332.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="348.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="364.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="380.0" y="72.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="396.0" y="72.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="300.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="316.0" y="88.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="332.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="348.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="364.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="380.0" y="88.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="396.0" y="88.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="300.0" y="104.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="316.0" y="104.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="332.0" y="104.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="348.0" y="104.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="364.0" y="104.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="380.0" y="104.0" width="16.0" height="16.0" fill="rgb(255,255,255)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="396.0" y="104.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="300.0" y="120.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="316.0" y="120.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="332.0" y="120.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="348.0" y="120.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="364.0" y="120.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="380.0" y="120.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /><rect x="396.0" y="120.0" width="16.0" height="16.0" fill="rgb(0,0,0)" stroke="#9aa3b2" stroke-width="0.6" /></svg><figcaption>Threshold gives filled regions; edges give only the outline.</figcaption></figure></div>
+
+<h2><span class="num">8</span>Quick self-test</h2>
+<ol>
+<li>Stem and lemma of "studies"?</li>
+<li>How many trigrams are in a 6-word sentence?</li>
+<li>A term appears 2 times in an 8-term document and in 1 of 10 documents. TF-IDF?</li>
+<li>Which embedding gives "apple" different vectors in different sentences: GloVe or BERT?</li>
+<li>How many numbers are in a 64 × 64 colour image?</li>
+<li>Which filter for white and black specks, and why?</li>
+<li>A dark image becomes grainy after equalisation. What do you use instead?</li>
+<li>Name one augmentation that is wrong for handwritten letters.</li>
+</ol>
+<p><b>Answers:</b> 1. studi, study. 2. 6 − 3 + 1 = 4. 3. 0.25 × ln(10) = 0.5756. 4. BERT. 5. 12,288. 6. Median: removes specks, keeps edges. 7. CLAHE. 8. Horizontal flip.</p>
+
+</main></body></html>

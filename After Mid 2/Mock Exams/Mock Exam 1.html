@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Mid 2 – Mock Exam 1</title>
+<style>:root{
+  --ink:#1b2230; --muted:#5b6475; --line:#d9dee7; --bg:#ffffff; --paper:#f7f8fa;
+  --accent:#1f4e8c; --accent-soft:#e8eff9;
+  --q:#7a3e00; --q-soft:#fff4e6; --q-line:#f0c48a;
+  --ok:#1d6b3a; --ok-soft:#eaf6ee; --ok-line:#a8d5b6;
+  --warn:#9b1c1c; --warn-soft:#fdeeee; --warn-line:#f0b4b4;
+  --tip:#5a3d8a; --tip-soft:#f3eefb; --tip-line:#cdbbe8;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:36px 40px 80px}
+
+/* ---------- cover ---------- */
+.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+.cover .course{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover h1{font-size:2.1rem;line-height:1.15;margin:6px 0 8px;color:var(--accent)}
+.cover .sub{color:var(--muted);font-size:1rem;margin:0}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #c7d6ee}
+.pill.out{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+.pill.hot{background:var(--q-soft);color:var(--q);border-color:var(--q-line)}
+
+/* ---------- table of contents ---------- */
+nav.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 30px}
+nav.toc h2{font-size:1rem;margin:0 0 6px;border:0;padding:0;color:var(--ink)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:30px}
+nav.toc li{margin:2px 0;font-size:.92rem;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+
+/* ---------- headings ---------- */
+h2{font-size:1.5rem;color:var(--accent);margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:2.2em;color:#fff;background:var(--accent);border-radius:6px;text-align:center;font-size:1rem;padding:2px 6px;margin-right:10px;vertical-align:3px}
+h3{font-size:1.15rem;margin:26px 0 8px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+p{margin:8px 0}
+.builds{font-size:.88rem;color:var(--muted);margin:-4px 0 12px;font-style:italic}
+.builds::before{content:"Builds on: ";font-weight:600;font-style:normal;color:var(--accent)}
+
+/* ---------- code, grammars ---------- */
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:var(--mono);font-size:.86rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;overflow-x:auto;white-space:pre;margin:10px 0}
+pre.grammar{border-left-color:#6b7a90}
+pre.tac{border-left-color:var(--ok)}
+pre code{background:none;border:0;padding:0}
+.nt{color:var(--accent);font-weight:600}
+.t{color:#a3330b;font-weight:600}
+.act{color:var(--ok)}
+.cm{color:#8a93a3;font-style:italic}
+
+/* ---------- callouts ---------- */
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;break-inside:avoid}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.def{background:var(--accent-soft);border-color:#c7d6ee}
+.def .lbl{color:var(--accent)}
+.tip{background:var(--tip-soft);border-color:var(--tip-line)}
+.tip .lbl{color:var(--tip)}
+.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.trap .lbl{color:var(--warn)}
+.recipe{background:var(--ok-soft);border-color:var(--ok-line)}
+.recipe .lbl{color:var(--ok)}
+.recipe ol{margin:4px 0;padding-left:22px}
+
+/* ---------- exam questions ---------- */
+.q{border:1px solid var(--q-line);border-radius:10px;margin:20px 0 8px;background:var(--q-soft);break-inside:avoid}
+.q .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--q-line);font-weight:700;color:var(--q)}
+.q .qhead .src{font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--q-line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.q .qhead .src.pp{background:var(--q);color:#fff;border-color:var(--q)}
+.q .qbody{padding:10px 14px}
+.q .qbody > :first-child{margin-top:0}
+.q .qbody > :last-child{margin-bottom:0}
+.sol{border:1px solid var(--ok-line);border-left:5px solid var(--ok);border-radius:10px;padding:12px 16px;margin:0 0 22px;background:#fff}
+.sol > .lbl{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+.sol .step{font-weight:700;color:var(--ok);margin-top:12px}
+.answer{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;margin:10px 0 0;font-weight:600}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:10px 0;font-size:.88rem;break-inside:avoid}
+th,td{border:1px solid #c9d0db;padding:4px 9px;text-align:left;vertical-align:top}
+th{background:#eef1f6;font-weight:700}
+table.ptab td,table.ptab th{text-align:center;font-family:var(--mono);min-width:38px}
+table.ptab th.grp{background:var(--accent);color:#fff}
+table.ptab td.c{background:#ffe0e0;color:var(--warn);font-weight:700}
+table.trace td{font-family:var(--mono);white-space:nowrap}
+table.trace td:first-child{text-align:right;color:var(--muted)}
+table.mono td{font-family:var(--mono)}
+table.wide{width:100%}
+.scroll{overflow-x:auto}
+
+/* ---------- diagrams ---------- */
+figure{margin:14px 0;text-align:center;break-inside:avoid}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tree,.graph{display:block;margin:0 auto;font-size:0}
+.tree svg,.graph svg{font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row2 > *{min-width:0}
+
+/* ---------- summary ---------- */
+.cheat{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px;background:#fbfcfe}
+.cheat h2{margin-top:0;border:0}
+ul.tight li{margin:2px 0}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:14mm 13mm 16mm}
+@media print{
+  html{font-size:12.5px}
+  main{max-width:none;padding:0}
+  h2{break-before:page;margin-top:0}
+  h2.nobreak{break-before:auto}
+  nav.toc{break-after:page}
+  nav.toc h2{break-before:auto}
+  .cover + nav.toc{break-after:page}
+  h3,h4{break-after:avoid}
+  .q,.box,figure,table,pre{break-inside:avoid}
+  .sol{break-inside:auto}
+  a{color:inherit;text-decoration:none}
+}
+
+/* ---------- data science additions ---------- */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.95em}
+.frac>span:first-child{border-bottom:1.3px solid currentColor;padding:0 4px 1px}
+.frac>span:last-child{padding:1px 4px 0}
+.sqrt{border-top:1.3px solid currentColor;padding:1px 3px 0;margin-left:1px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.08rem;text-align:center;margin:12px 0;overflow-x:auto;padding:4px 0}
+.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.tw{overflow-x:auto;margin:12px 0}
+.tw table{margin:0}
+figure{margin:16px 0;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figure svg text{font-family:var(--sans)}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px;text-align:center}
+.ans{background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:6px;padding:6px 12px;font-weight:600;margin:10px 0}
+.slide{font-size:.75rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.marks{font-weight:700;white-space:nowrap;color:var(--q)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+td.hl{background:#fff4c2;font-weight:700}
+.opts{list-style:upper-alpha;padding-left:26px;margin:6px 0}
+@media(max-width:640px){main{padding:20px 16px 60px}nav.toc ol{columns:1}.cover h1{font-size:1.6rem}.q .qhead{flex-wrap:wrap}}
+</style></head>
+<body><main>
+<header class="cover"><div class="course">Data Science</div><h1>Mock Exam 1</h1><p class="sub">After Mid 2 material (for the final): PCA, text and image preprocessing, machine learning and regression, class imbalance</p><div class="scope"><span class="pill">Lectures 21–28</span><span class="pill hot">Total: 100 marks</span><span class="pill hot">Time: 3 hours</span></div></header>
+<div class="tw"><table><tr><th class="">Section</th><th class="">Content</th><th class="">Marks</th><th class="">Suggested time</th></tr><tr><td class="">A</td><td class="">Q1 MCQs (15), Q2 true/false with reason (10)</td><td class="">25</td><td class="">35 min</td></tr><tr><td class="">B</td><td class="">Q3–Q8 short questions</td><td class="">31</td><td class="">50 min</td></tr><tr><td class="">C</td><td class="">Q9–Q13 numerical and long questions</td><td class="">44</td><td class="">80 min</td></tr><tr><td class=""></td><td class="">Checking</td><td class=""></td><td class="">15 min</td></tr><tr><td class="">Total</td><td class=""></td><td class="">100</td><td class="">180 min</td></tr></table></div><div class="box def"><span class="lbl">Instructions</span><ul class="tight"><li>Attempt all questions. A calculator is allowed.</li><li>Show all working in Section C. Marks are given for method.</li><li>Covariance and variance use <b>n</b> in the denominator (not n − 1), as in the lectures.</li><li>IDF uses the <b>natural log</b>: IDF(t) = ln(N / n<sub>t</sub>), and TF = count of the term ÷ total terms in the document.</li><li>Fraud, disease or any other rare class is the <b>positive</b> class.</li><li>Round final values to 4 decimals unless told otherwise.</li></ul></div>
+<h2 class="nobreak"><span class="num">A</span>Objective questions (25 marks)</h2>
+<h3 id="q1">Q1. Multiple choice: one correct option each <span class="marks">[15 × 1 = 15]</span></h3><div style="break-inside:avoid;margin:14px 0"><p><b>1.</b> Which of the following is a scalar?</p><ol class="opts"><li>The ordered list [4, 1]</li><li>A 2 × 2 transformation matrix</li><li>A patient’s age of 42 years</li><li>An arrow from the origin to the point (3, 5)</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>2.</b> A matrix has an eigenvector <span class="m">v</span> with eigenvalue λ = −0.5. What does the matrix do to <span class="m">v</span>?</p><ol class="opts"><li>Reverses its direction and halves its length</li><li>Halves its length and keeps its direction</li><li>Reverses its direction and keeps its length</li><li>Turns it through 90°</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>3.</b> The covariance between price and units sold is −12. This means that</p><ol class="opts"><li>price and units sold are unrelated</li><li>one tends to increase when the other decreases</li><li>both tend to increase together</li><li>price has a negative variance</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>4.</b> A dataset has 4 numeric variables. Its covariance matrix is</p><ol class="opts"><li>4 × 4, with every entry equal to a variance</li><li>3 × 3, because one variable is lost by centring</li><li>4 × 4, with 4 variances and 12 different covariances</li><li>4 × 4, with 4 variances and 6 different covariances</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>5.</b> The eigenvalues from a PCA are 2.5, 1.2, 0.7, 0.4 and 0.2. What is the smallest number of components that explains at least 85% of the variance?</p><ol class="opts"><li>1</li><li>2</li><li>3</li><li>4</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>6.</b> Which model gives the word “bank” a <i>different</i> vector in “river bank” and “bank loan”?</p><ol class="opts"><li>Word2Vec</li><li>GloVe</li><li>One-hot encoding</li><li>BERT</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>7.</b> How many bigrams are in “students like very short exams”?</p><ol class="opts"><li>3</li><li>4</li><li>5</li><li>10</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>8.</b> A photo has isolated black and white specks. Which filter removes the specks and keeps the edges sharp?</p><ol class="opts"><li>Median filter</li><li>Gaussian blur</li><li>Grayscale conversion</li><li>Scaling by 1/255</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>9.</b> Which example shows the <b>consistency</b> reason for preprocessing?</p><ol class="opts"><li>Turning “great” into [0, 0, 1, 0]</li><li>Reducing 12,000,000 pixels to 50,176 pixels</li><li>Turning GREAT, Great and great into great</li><li>Collecting more photos of each class</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>10.</b> What is the correct order of the general preprocessing pipeline?</p><ol class="opts"><li>Raw data → Transform → Numbers → Clean → Model</li><li>Raw data → Clean → Transform → Numbers → Model</li><li>Raw data → Numbers → Clean → Transform → Model</li><li>Raw data → Clean → Numbers → Model → Transform</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>11.</b> Which task is an example of <b>structured prediction</b>?</p><ol class="opts"><li>Deciding if an email is spam or not</li><li>Grouping customers without labels</li><li>Predicting the price of a flat</li><li>Producing the parse tree of a sentence</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>12.</b> In the simple linear regression model <span class="m">y = b<sub>0</sub> + b<sub>1</sub>x + ε</span>, the term ε is</p><ol class="opts"><li>the slope of the line</li><li>the y-intercept</li><li>a random variable called the error term</li><li>the predicted value of y</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>13.</b> A regression line is <span class="m">ŷ = 40 − 2.5x</span>. Which statement is correct?</p><ol class="opts"><li>ŷ falls by 2.5 for each extra unit of x</li><li>ŷ falls by 40 for each extra unit of x</li><li>The line crosses the y-axis at −2.5</li><li>There is no relationship between x and y</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>14.</b> A dataset has 4,600 normal and 200 faulty parts. The imbalance ratio (majority : minority) is</p><ol class="opts"><li>1 : 23</li><li>22 : 1</li><li>24 : 1</li><li>23 : 1</li></ol></div><div style="break-inside:avoid;margin:14px 0"><p><b>15.</b> “Out of all actual fraudulent transactions, how many did the model identify?” This question defines</p><ol class="opts"><li>precision</li><li>recall</li><li>accuracy</li><li>F1-score</li></ol></div><h3 id="q2">Q2. Write True or False and give a one-line reason <span class="marks">[5 × 2 = 10]</span></h3><p>1 mark for the correct verdict, 1 mark for the reason.</p><p><b>(a)</b> PCA works by keeping the original variables with the largest variance and deleting the others.</p><p><b>(b)</b> If income is in rupees (0 to 500,000) and age is in years (18 to 70), the data should be standardised before PCA.</p><p><b>(c)</b> Converting text to lowercase never loses information.</p><p><b>(d)</b> Horizontal flipping is a safe augmentation for every image-classification task.</p><p><b>(e)</b> The normal equation finds the regression parameters without needing a learning rate.</p><h2><span class="num">B</span>Short questions (31 marks)</h2>
+<div class="q" id="q3"><div class="qhead"><span>Q3. Unit vector, projection and eigenvectors</span><span class="src">6 marks</span></div><div class="qbody"><p>Given <span class="m">A</span> = <span style="display:inline-grid;grid-template-columns:repeat(2,auto);gap:1px 12px;border:solid currentColor;border-width:0 1.5px;border-radius:7px;padding:2px 8px;vertical-align:middle;text-align:right;margin:0 3px"><span>4</span><span>1</span><span>2</span><span>3</span></span>, <span class="m">p</span> = <span style="display:inline-grid;grid-template-columns:repeat(1,auto);gap:1px 12px;border:solid currentColor;border-width:0 1.5px;border-radius:7px;padding:2px 8px;vertical-align:middle;text-align:right;margin:0 3px"><span>8</span><span>6</span></span> and <span class="m">x</span> = <span style="display:inline-grid;grid-template-columns:repeat(1,auto);gap:1px 12px;border:solid currentColor;border-width:0 1.5px;border-radius:7px;padding:2px 8px;vertical-align:middle;text-align:right;margin:0 3px"><span>10</span><span>5</span></span>.</p><p><b>(a)</b> Find the unit vector <span class="m">u</span> in the direction of <span class="m">p</span> and check that its length is 1. <span class="marks">[2]</span></p><p><b>(b)</b> Project <span class="m">x</span> onto the direction <span class="m">u</span> and give the projected vector. <span class="marks">[2]</span></p><p><b>(c)</b> Decide whether <span class="m">v</span> = <span style="display:inline-grid;grid-template-columns:repeat(1,auto);gap:1px 12px;border:solid currentColor;border-width:0 1.5px;border-radius:7px;padding:2px 8px;vertical-align:middle;text-align:right;margin:0 3px"><span>1</span><span>−2</span></span> and <span class="m">w</span> = <span style="display:inline-grid;grid-template-columns:repeat(1,auto);gap:1px 12px;border:solid currentColor;border-width:0 1.5px;border-radius:7px;padding:2px 8px;vertical-align:middle;text-align:right;margin:0 3px"><span>1</span><span>0</span></span> are eigenvectors of <span class="m">A</span>. Give the eigenvalue where one exists. <span class="marks">[2]</span></p></div></div>
+<div class="q" id="q4"><div class="qhead"><span>Q4. What it means for a program to learn</span><span class="src">5 marks</span></div><div class="qbody"><p>A bank builds a program that decides whether a loan applicant will repay or default. It learns from past loans that are already labelled “repaid” or “defaulted”. When the number of past loans is raised from 20,000 to 60,000, the share of correct decisions on new applicants rises from 78% to 86%.</p><p><b>(a)</b> Identify the task T, the experience E and the performance measure P in this problem. <span class="marks">[3]</span></p><p><b>(b)</b> Using Tom Mitchell’s definition, has the program “learned”? Give the reason. <span class="marks">[1]</span></p><p><b>(c)</b> How would a traditional program for the same job be different? <span class="marks">[1]</span></p></div></div>
+<div class="q" id="q5"><div class="qhead"><span>Q5. Data science lifecycle</span><span class="src">4 marks</span></div><div class="qbody"><p>A hospital wants to predict which patients will be admitted again. The team’s activities are listed below in the wrong order.</p><div class="tw"><table><tr><th class="">No.</th><th class="">Activity</th></tr><tr><td class="">(i)</td><td class="">Draw plots to form hypotheses about why patients come back.</td></tr><tr><td class="">(ii)</td><td class="">Pull patient records from the hospital database and an API.</td></tr><tr><td class="">(iii)</td><td class="">Train models, evaluate them and use the best one to make predictions.</td></tr><tr><td class="">(iv)</td><td class="">Meet the managers and define the goal of the project.</td></tr><tr><td class="">(v)</td><td class="">Share the findings with managers in an interactive chart.</td></tr><tr><td class="">(vi)</td><td class="">Clean wrong entries and transform the data.</td></tr><tr><td class="">(vii)</td><td class="">Choose the essential features and build “days since last visit”.</td></tr></table></div><p><b>(a)</b> Name the data science lifecycle stage of each activity. <span class="marks">[3½]</span></p><p><b>(b)</b> Write the activity numbers in the correct lifecycle order. <span class="marks">[½]</span></p></div></div>
+<div class="q" id="q6"><div class="qhead"><span>Q6. Text preprocessing pipeline</span><span class="src">7 marks</span></div><div class="qbody"><p>Raw review:</p><pre>&lt;p&gt;The Stories were AMAZING!!! :) I enjoyed the songs http://t.co/z9&lt;/p&gt;</pre><p>Stop-word list: {the, were, i, a, is}. Stemming rule: change the ending “ies” to “i”; otherwise remove the ending “ing”, “ed” or “s”.</p><p><b>(a)</b> Show the text after each step: clean, lowercase, tokenise, remove stop words, stem, and a count vector with the vocabulary in alphabetical order. <span class="marks">[4]</span></p><p><b>(b)</b> Compare stemming and lemmatisation. Use the words “stories” and “better” in your answer. <span class="marks">[2]</span></p><p><b>(c)</b> The review is for a sentiment task. Why might removing “:)” and “!!!” be a mistake, and what can be done instead? <span class="marks">[1]</span></p></div></div>
+<div class="q" id="q7"><div class="qhead"><span>Q7. Image size, cropping and grayscale</span><span class="src">5 marks</span></div><div class="qbody"><p>A shop’s product photo is a colour image, 1200 pixels wide and 800 pixels high. A network needs 224 × 224 inputs.</p><p><b>(a)</b> How many numbers does the raw photo hold? <span class="marks">[1]</span></p><p><b>(b)</b> How many numbers does it hold after conversion to grayscale, and how many times smaller is it? <span class="marks">[1]</span></p><p><b>(c)</b> A student resizes 1200 × 800 straight to 224 × 224. What goes wrong? Describe the better method, with the size of the crop. <span class="marks">[2]</span></p><p><b>(d)</b> Give one situation where the grayscale step should be skipped, with the reason. <span class="marks">[1]</span></p></div></div>
+<div class="q" id="q8"><div class="qhead"><span>Q8. Types of learning and loss functions</span><span class="src">4 marks</span></div><div class="qbody"><p>For each task, name the type of learning problem (regression, classification or clustering). If it is supervised, also name <b>one</b> suitable loss function from the lectures.</p><p><b>(a)</b> Predict the monthly rent of a flat from its area. <span class="marks">[1]</span></p><p><b>(b)</b> Predict whether an X-ray is normal (0) or abnormal (1). <span class="marks">[1]</span></p><p><b>(c)</b> Group shoppers by buying habits when no group names are given. <span class="marks">[1]</span></p><p><b>(d)</b> Recognise which of the ten digits 0–9 is written in an image. <span class="marks">[1]</span></p></div></div>
+<h2><span class="num">C</span>Numerical and long questions (44 marks)</h2>
+<div class="q" id="q9"><div class="qhead"><span>Q9. Principal component analysis from raw data</span><span class="src">14 marks</span></div><div class="qbody"><p>A company records advertising spend X and enquiries Y (both in suitable units) for four weeks:</p><div class="tw"><table><tr><th class="c">Week</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th></tr><tr><td class="c">X</td><td class="c">2</td><td class="c">4</td><td class="c">6</td><td class="c">8</td></tr><tr><td class="c">Y</td><td class="c">4</td><td class="c">6</td><td class="c">8</td><td class="c">6</td></tr></table></div><p>Carry out PCA. Centre the data but do not divide by the standard deviation.</p><p><b>(a)</b> Centre the data and write the centred matrix D. <span class="marks">[2]</span></p><p><b>(b)</b> Compute the 2 × 2 covariance matrix A. <span class="marks">[3]</span></p><p><b>(c)</b> Write the characteristic equation and find both eigenvalues. <span class="marks">[3]</span></p><p><b>(d)</b> Find the unit eigenvectors for both eigenvalues. <span class="marks">[3]</span></p><p><b>(e)</b> Write the equation of PC1 and compute the PC1 score of each week. <span class="marks">[2]</span></p><p><b>(f)</b> What percentage of the total variance does PC1 explain? <span class="marks">[1]</span></p></div></div>
+<div class="q" id="q10"><div class="qhead"><span>Q10. Bag of Words and TF-IDF</span><span class="src">9 marks</span></div><div class="qbody"><p>A corpus of four phone reviews is given. Use whitespace tokens, with no stop-word removal and no stemming. List the vocabulary in order of first appearance.</p><div class="tw"><table><tr><th class="">Document</th><th class="">Text</th></tr><tr><td class="">D1</td><td class="">good phone good battery</td></tr><tr><td class="">D2</td><td class="">bad phone weak battery</td></tr><tr><td class="">D3</td><td class="">good phone camera</td></tr><tr><td class="">D4</td><td class="">phone screen cracked</td></tr></table></div><p><b>(a)</b> Write the vocabulary and the Bag of Words vectors of D1 and D2. <span class="marks">[3]</span></p><p><b>(b)</b> Give the document frequency and IDF of every vocabulary word. <span class="marks">[2]</span></p><p><b>(c)</b> Compute the TF-IDF vectors of D1 and D2. <span class="marks">[3]</span></p><p><b>(d)</b> “phone” is in every review. What is its TF-IDF, and what does that tell you? <span class="marks">[1]</span></p></div></div>
+<div class="q" id="q11"><div class="qhead"><span>Q11. Simple linear regression by least squares</span><span class="src">9 marks</span></div><div class="qbody"><p>A tutor records the hours x that five students practised and their quiz marks y:</p><div class="tw"><table><tr><td class="c">Hours x</td><td class="c">1</td><td class="c">2</td><td class="c">4</td><td class="c">5</td><td class="c">8</td></tr><tr><td class="c">Marks y</td><td class="c">9</td><td class="c">14</td><td class="c">21</td><td class="c">18</td><td class="c">28</td></tr></table></div><p><b>(a)</b> Name the dependent and the independent variable. Is this simple or multiple regression, and why? <span class="marks">[1]</span></p><p><b>(b)</b> Find <span class="m">b<sub>1</sub></span> by the least squares method. <span class="marks">[3]</span></p><p><b>(c)</b> Find <span class="m">b<sub>0</sub></span> and write the estimated regression equation. <span class="marks">[1]</span></p><p><b>(d)</b> State what <span class="m">b<sub>1</sub></span> means here and predict the mark for 6 hours. <span class="marks">[1]</span></p><p><b>(e)</b> A friend suggests the line <span class="m">ŷ = 6 + 3x</span>. Compute the error <span class="m">d<sub>1</sub>² + d<sub>2</sub>² + …</span> for your line and for the friend’s line. Which line is better? <span class="marks">[3]</span></p></div></div>
+<div class="q" id="q12"><div class="qhead"><span>Q12. Evaluating a model on imbalanced data</span><span class="src">7 marks</span></div><div class="qbody"><p>A test for a rare disease is tried on 2,100 people. 100 of them have the disease.</p><div class="tw"><table><tr><th class="c">Actual / Predicted</th><th class="c">Predicted disease</th><th class="c">Predicted healthy</th></tr><tr><td class="c">Actual disease</td><td class="c">75</td><td class="c">25</td></tr><tr><td class="c">Actual healthy</td><td class="c">50</td><td class="c">1,950</td></tr></table></div><p><b>(a)</b> Give the imbalance ratio. What accuracy and what recall would a model get if it called everyone healthy? <span class="marks">[2]</span></p><p><b>(b)</b> Compute the precision, recall and F1-score of the test. <span class="marks">[3]</span></p><p><b>(c)</b> The hospital reports only the accuracy. Compute it and explain why it is a poor summary here. <span class="marks">[1]</span></p><p><b>(d)</b> Name four approaches from the lectures that deal with class imbalance. <span class="marks">[1]</span></p></div></div>
+<div class="q" id="q13"><div class="qhead"><span>Q13. Pixel calculations</span><span class="src">5 marks</span></div><div class="qbody"><p><b>(a)</b> A pixel has R = 200, G = 100, B = 50. Convert it to one grayscale value with 0.299R + 0.587G + 0.114B, to the nearest whole number. <span class="marks">[1]</span></p><p><b>(b)</b> The 3 × 3 window below has a dark speck in the centre. Find the new centre value with the mean filter and with the median filter. Which is better here, and why? <span class="marks">[2]</span></p><div class="tw"><table><tr><td class="c">52</td><td class="c">50</td><td class="c">49</td></tr><tr><td class="c">51</td><td class="c">0</td><td class="c">53</td></tr><tr><td class="c">50</td><td class="c">54</td><td class="c">52</td></tr></table></div><p><b>(c)</b> A pixel has value 153. Scale it to the range 0 to 1. Then standardise the scaled value using a mean of 0.45 and a standard deviation of 0.30. Why are pixels normalised? <span class="marks">[2]</span></p></div></div>
+<p style="text-align:center;color:var(--muted);margin-top:30px">End of paper</p>
+</main></body></html>
